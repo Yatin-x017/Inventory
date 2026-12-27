@@ -2,7 +2,9 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
+import { NotFound } from './components/ErrorScreens'
 
+const Errors = lazy(() => import('./pages/Errors'))
 const Login = lazy(() => import('./pages/Login'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const MissingItems = lazy(() => import('./pages/MissingItems'))
@@ -135,6 +137,15 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/errors"
+          element={
+            <ProtectedRoute requireManage>
+              <Layout><Errors /></Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<ProtectedRoute><Layout><NotFound /></Layout></ProtectedRoute>} />
       </Routes>
     </Suspense>
   )

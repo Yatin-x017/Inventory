@@ -102,7 +102,7 @@ export default function ImportCustomersModal({ onClose, onDone }) {
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-2">
             <FileSpreadsheet size={16} className="text-accent" />
-            <h2 className="text-[15px] font-semibold">Import retailers from Excel</h2>
+            <h2 className="text-[17px] font-semibold">Import retailers from Excel</h2>
           </div>
           {stage !== 'importing' && (
             <button
@@ -118,26 +118,26 @@ export default function ImportCustomersModal({ onClose, onDone }) {
         <div className="flex flex-col gap-5 px-5 py-5">
           {stage === 'upload' && (
             <>
-              <p className="rounded-lg bg-accent-soft/50 px-3 py-2 text-[12.5px] text-muted">
+              <p className="rounded-lg bg-accent-soft/50 px-3 py-2 text-[14px] text-muted">
                 No fixed template needed — upload any .xlsx, .xls, or .csv file with a name column
                 (e.g. "Name", "Customer Name", "Retailer") and, optionally, Phone/Mobile, Address,
                 Notes, and Assigned To columns. Other columns are ignored.
               </p>
               <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-border py-10 text-center hover:border-accent/40">
                 <UploadCloud size={28} className="text-muted" />
-                <span className="text-[13.5px] font-medium">Click to choose a .xlsx, .xls, or .csv file</span>
-                <span className="text-[12px] text-muted">Any sheet with a name column will work</span>
+                <span className="text-[15px] font-medium">Click to choose a .xlsx, .xls, or .csv file</span>
+                <span className="text-[14px] text-muted">Any sheet with a name column will work</span>
                 <input type="file" accept=".xlsx,.xls,.csv" className="hidden" onChange={handleFile} />
               </label>
-              {parseError && <p className="text-[13px] text-danger">{parseError}</p>}
+              {parseError && <p className="text-[15px] text-danger">{parseError}</p>}
             </>
           )}
 
           {stage === 'review' && (
             <>
               <div className="flex flex-col gap-1">
-                <p className="text-[13.5px] font-medium">{fileName}</p>
-                <p className="text-[12.5px] text-muted">
+                <p className="text-[15px] font-medium">{fileName}</p>
+                <p className="text-[14px] text-muted">
                   Will create <strong>{toCreate.length}</strong> retailer{toCreate.length === 1 ? '' : 's'}
                 </p>
               </div>
@@ -145,7 +145,7 @@ export default function ImportCustomersModal({ onClose, onDone }) {
               {toCreate.length > 0 && (
                 <div className="flex max-h-48 flex-col gap-1.5 overflow-y-auto rounded-lg border border-border p-2">
                   {toCreate.map((r, i) => (
-                    <div key={i} className="flex items-center justify-between rounded-md px-2 py-1.5 text-[12.5px]">
+                    <div key={i} className="flex items-center justify-between rounded-md px-2 py-1.5 text-[14px]">
                       <span className="truncate">{r.name}</span>
                       <span className="text-muted">{r.phone || '—'}</span>
                     </div>
@@ -155,19 +155,19 @@ export default function ImportCustomersModal({ onClose, onDone }) {
 
               {rowErrors.length > 0 && (
                 <div className="flex flex-col gap-1.5 rounded-lg border border-danger/30 bg-danger-soft/40 p-3">
-                  <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-danger">
+                  <p className="flex items-center gap-1.5 text-[14px] font-semibold text-danger">
                     <AlertTriangle size={14} /> {rowErrors.length} row{rowErrors.length === 1 ? '' : 's'} will be skipped
                   </p>
                   <div className="flex max-h-32 flex-col gap-1 overflow-y-auto">
                     {rowErrors.map((e, i) => (
-                      <p key={i} className="text-[12px] text-muted">{e.reason}</p>
+                      <p key={i} className="text-[14px] text-muted">{e.reason}</p>
                     ))}
                   </div>
                 </div>
               )}
 
               {toCreate.length === 0 && (
-                <p className="text-[13px] text-danger">Nothing to import — fix the rows above and re-upload.</p>
+                <p className="text-[15px] text-danger">Nothing to import — fix the rows above and re-upload.</p>
               )}
             </>
           )}
@@ -177,29 +177,29 @@ export default function ImportCustomersModal({ onClose, onDone }) {
               <div className="h-2 w-full overflow-hidden rounded-full bg-border">
                 <div className="h-full bg-accent transition-all" style={{ width: `${progress}%` }} />
               </div>
-              <p className="text-[13px] text-muted">Creating retailers… {progress}%</p>
+              <p className="text-[15px] text-muted">Creating retailers… {progress}%</p>
             </div>
           )}
 
           {stage === 'results' && (
             <>
-              <div className="flex items-center gap-2 rounded-lg bg-success-soft/50 px-3 py-2.5 text-[13.5px] text-success">
+              <div className="flex items-center gap-2 rounded-lg bg-success-soft/50 px-3 py-2.5 text-[15px] text-success">
                 <CheckCircle2 size={16} /> {results.succeeded.length} retailer{results.succeeded.length === 1 ? '' : 's'} created
               </div>
               {results.failed.length > 0 && (
                 <div className="flex flex-col gap-2 rounded-lg border border-danger/30 bg-danger-soft/40 p-3">
-                  <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-danger">
+                  <p className="flex items-center gap-1.5 text-[14px] font-semibold text-danger">
                     <AlertTriangle size={14} /> {results.failed.length} retailer{results.failed.length === 1 ? '' : 's'} failed
                   </p>
                   <div className="flex max-h-32 flex-col gap-1 overflow-y-auto">
                     {results.failed.map((f, i) => (
-                      <p key={i} className="text-[12px] text-muted">{f.reason}</p>
+                      <p key={i} className="text-[14px] text-muted">{f.reason}</p>
                     ))}
                   </div>
                   <button
                     type="button"
                     onClick={() => exportFailedCustomerRows(results.failed)}
-                    className="flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-border py-2 text-[12.5px] font-medium text-muted hover:border-accent/40 hover:text-accent"
+                    className="flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-border py-2 text-[14px] font-medium text-muted hover:border-accent/40 hover:text-accent"
                   >
                     <Download size={14} /> Download failed rows
                   </button>

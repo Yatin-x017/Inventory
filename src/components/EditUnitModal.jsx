@@ -6,7 +6,7 @@ import { useStore } from '../store/useStore'
 import Button from './ui/Button'
 
 const inputClass =
-  'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent'
+  'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent'
 
 function identifiersOf(unit) {
   const byType = {}
@@ -83,8 +83,8 @@ export default function EditUnitModal({ unit, product, onClose, onSaved }) {
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h2 className="text-[15px] font-semibold">Edit unit details</h2>
-            <p className="mt-0.5 text-[12px] text-muted">
+            <h2 className="text-[17px] font-semibold">Edit unit details</h2>
+            <p className="mt-0.5 text-[14px] text-muted">
               {product?.brand} {product?.model} {product?.color || ''}
             </p>
           </div>
@@ -100,7 +100,7 @@ export default function EditUnitModal({ unit, product, onClose, onSaved }) {
         <form onSubmit={handleSubmit}>
           <div className="flex flex-col gap-5 px-5 py-5">
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold text-muted">
+              <label className="text-[14px] font-semibold text-muted">
                 IMEI / Serial
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -133,7 +133,7 @@ export default function EditUnitModal({ unit, product, onClose, onSaved }) {
             </section>
 
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold text-muted">
+              <label className="text-[14px] font-semibold text-muted">
                 Location
               </label>
               <select
@@ -151,29 +151,29 @@ export default function EditUnitModal({ unit, product, onClose, onSaved }) {
             </section>
 
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold text-muted">
+              <label className="text-[14px] font-semibold text-muted">
                 Purchase price
               </label>
               <div className="flex items-center gap-1 rounded-lg border border-border bg-bg px-3 py-2.5 focus-within:border-accent">
-                <span className="text-[12px] text-muted">₹</span>
+                <span className="text-[14px] text-muted">₹</span>
                 <input
                   type="number"
                   min="0"
                   placeholder="0"
                   value={purchasePrice}
                   onChange={(e) => setPurchasePrice(e.target.value)}
-                  className="w-full bg-transparent text-[13.5px] outline-none placeholder:text-muted"
+                  className="w-full bg-transparent text-[15px] outline-none placeholder:text-muted"
                 />
               </div>
             </section>
 
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold text-muted">
+              <label className="text-[14px] font-semibold text-muted">
                 Warranty window
               </label>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="mb-1 block px-0.5 text-[11px] text-muted">Start</label>
+                  <label className="mb-1 block px-0.5 text-[14px] text-muted">Start</label>
                   <input
                     type="date"
                     value={warrantyStartDate}
@@ -182,7 +182,7 @@ export default function EditUnitModal({ unit, product, onClose, onSaved }) {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block px-0.5 text-[11px] text-muted">End</label>
+                  <label className="mb-1 block px-0.5 text-[14px] text-muted">End</label>
                   <input
                     type="date"
                     value={warrantyEndDate}
@@ -193,7 +193,7 @@ export default function EditUnitModal({ unit, product, onClose, onSaved }) {
               </div>
             </section>
 
-            {error && <p className="text-[13px] text-danger">{error}</p>}
+            {error && <p className="text-[15px] text-danger">{error}</p>}
           </div>
 
           <div className="flex justify-end gap-2.5 border-t border-border px-5 py-4">

@@ -154,7 +154,7 @@ export default function SearchBar({ items, products = [], inventoryUnits = [], q
         onChange={(e) => setQuery(e.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setTimeout(() => setFocused(false), 150)}
-        className={`w-full rounded-xl border bg-surface py-3 pl-10 pr-11 text-[13.5px] text-text shadow-card outline-none transition-colors placeholder:text-muted focus:border-accent sm:py-2.5 ${
+        className={`w-full rounded-xl border bg-surface py-3 pl-10 pr-11 text-[15px] text-text shadow-card outline-none transition-colors placeholder:text-muted focus:border-accent sm:py-2.5 ${
           voiceState === 'listening' ? 'border-accent' : 'border-border'
         }`}
       />
@@ -195,10 +195,10 @@ export default function SearchBar({ items, products = [], inventoryUnits = [], q
                 setQuery(labelOf(entry))
                 onPickResult?.(entry)
               }}
-              className="cursor-pointer rounded-lg px-3 py-2 text-[13px] transition-colors hover:bg-accent-soft hover:text-accent"
+              className="cursor-pointer rounded-lg px-3 py-2 text-[15px] transition-colors hover:bg-accent-soft hover:text-accent"
             >
               {labelOf(entry)}
-              {entry.kind === 'serialized' && <span className="ml-1.5 text-[11px] text-muted">IMEI tracked</span>}
+              {entry.kind === 'serialized' && <span className="ml-1.5 text-[14px] text-muted">IMEI tracked</span>}
             </li>
           ))}
         </ul>

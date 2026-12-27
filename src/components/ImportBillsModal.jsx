@@ -124,7 +124,7 @@ export default function ImportBillsModal({ onClose, onDone }) {
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-2">
             <FileSpreadsheet size={16} className="text-accent" />
-            <h2 className="text-[15px] font-semibold">Import bills from Excel</h2>
+            <h2 className="text-[17px] font-semibold">Import bills from Excel</h2>
           </div>
           {stage !== 'importing' && (
             <button
@@ -140,7 +140,7 @@ export default function ImportBillsModal({ onClose, onDone }) {
         <div className="flex flex-col gap-5 px-5 py-5">
           {stage === 'upload' && (
             <>
-              <p className="rounded-lg bg-accent-soft/50 px-3 py-2 text-[12.5px] text-muted">
+              <p className="rounded-lg bg-accent-soft/50 px-3 py-2 text-[14px] text-muted">
                 Only standard inventory items can be imported this way (not serialized IMEI
                 products, which need a specific unit picked per sale). Each row needs at least an
                 item SKU or name that already exists in your catalog.
@@ -148,25 +148,25 @@ export default function ImportBillsModal({ onClose, onDone }) {
               <button
                 type="button"
                 onClick={downloadBillsImportTemplate}
-                className="flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-border py-2.5 text-[12.5px] font-medium text-muted hover:border-accent/40 hover:text-accent"
+                className="flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-border py-2.5 text-[14px] font-medium text-muted hover:border-accent/40 hover:text-accent"
               >
                 <Download size={14} /> Download template
               </button>
               <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-border py-10 text-center hover:border-accent/40">
                 <UploadCloud size={28} className="text-muted" />
-                <span className="text-[13.5px] font-medium">Click to choose a .xlsx or .csv file</span>
-                <span className="text-[12px] text-muted">Filled out from the template above</span>
+                <span className="text-[15px] font-medium">Click to choose a .xlsx or .csv file</span>
+                <span className="text-[14px] text-muted">Filled out from the template above</span>
                 <input type="file" accept=".xlsx,.xls,.csv" className="hidden" onChange={handleFile} />
               </label>
-              {parseError && <p className="text-[13px] text-danger">{parseError}</p>}
+              {parseError && <p className="text-[15px] text-danger">{parseError}</p>}
             </>
           )}
 
           {stage === 'review' && (
             <>
               <div className="flex flex-col gap-1">
-                <p className="text-[13.5px] font-medium">{fileName}</p>
-                <p className="text-[12.5px] text-muted">
+                <p className="text-[15px] font-medium">{fileName}</p>
+                <p className="text-[14px] text-muted">
                   Will create <strong>{groups.length}</strong> bill{groups.length === 1 ? '' : 's'} ·{' '}
                   {totalLines} line item{totalLines === 1 ? '' : 's'}
                 </p>
@@ -175,7 +175,7 @@ export default function ImportBillsModal({ onClose, onDone }) {
               {groups.length > 0 && (
                 <div className="flex max-h-48 flex-col gap-1.5 overflow-y-auto rounded-lg border border-border p-2">
                   {groups.map((g) => (
-                    <div key={g.key} className="flex items-center justify-between rounded-md px-2 py-1.5 text-[12.5px]">
+                    <div key={g.key} className="flex items-center justify-between rounded-md px-2 py-1.5 text-[14px]">
                       <span className="truncate">
                         {g.customerName} · {g.cartLines.length} item{g.cartLines.length === 1 ? '' : ''}
                       </span>
@@ -189,19 +189,19 @@ export default function ImportBillsModal({ onClose, onDone }) {
 
               {rowErrors.length > 0 && (
                 <div className="flex flex-col gap-1.5 rounded-lg border border-danger/30 bg-danger-soft/40 p-3">
-                  <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-danger">
+                  <p className="flex items-center gap-1.5 text-[14px] font-semibold text-danger">
                     <AlertTriangle size={14} /> {rowErrors.length} row{rowErrors.length === 1 ? '' : 's'} will be skipped
                   </p>
                   <div className="flex max-h-32 flex-col gap-1 overflow-y-auto">
                     {rowErrors.map((e, i) => (
-                      <p key={i} className="text-[12px] text-muted">{e.reason}</p>
+                      <p key={i} className="text-[14px] text-muted">{e.reason}</p>
                     ))}
                   </div>
                 </div>
               )}
 
               {groups.length === 0 && (
-                <p className="text-[13px] text-danger">
+                <p className="text-[15px] text-danger">
                   Nothing to import — fix the rows above and re-upload.
                 </p>
               )}
@@ -213,29 +213,29 @@ export default function ImportBillsModal({ onClose, onDone }) {
               <div className="h-2 w-full overflow-hidden rounded-full bg-border">
                 <div className="h-full bg-accent transition-all" style={{ width: `${progress}%` }} />
               </div>
-              <p className="text-[13px] text-muted">Creating bills… {progress}%</p>
+              <p className="text-[15px] text-muted">Creating bills… {progress}%</p>
             </div>
           )}
 
           {stage === 'results' && (
             <>
-              <div className="flex items-center gap-2 rounded-lg bg-success-soft/50 px-3 py-2.5 text-[13.5px] text-success">
+              <div className="flex items-center gap-2 rounded-lg bg-success-soft/50 px-3 py-2.5 text-[15px] text-success">
                 <CheckCircle2 size={16} /> {results.succeeded.length} bill{results.succeeded.length === 1 ? '' : 's'} created
               </div>
               {results.failed.length > 0 && (
                 <div className="flex flex-col gap-2 rounded-lg border border-danger/30 bg-danger-soft/40 p-3">
-                  <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-danger">
+                  <p className="flex items-center gap-1.5 text-[14px] font-semibold text-danger">
                     <AlertTriangle size={14} /> {results.failed.length} bill{results.failed.length === 1 ? '' : 's'} failed
                   </p>
                   <div className="flex max-h-32 flex-col gap-1 overflow-y-auto">
                     {results.failed.map((f, i) => (
-                      <p key={i} className="text-[12px] text-muted">{f.reason}</p>
+                      <p key={i} className="text-[14px] text-muted">{f.reason}</p>
                     ))}
                   </div>
                   <button
                     type="button"
                     onClick={() => exportFailedRows(results.failed)}
-                    className="flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-border py-2 text-[12.5px] font-medium text-muted hover:border-accent/40 hover:text-accent"
+                    className="flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-border py-2 text-[14px] font-medium text-muted hover:border-accent/40 hover:text-accent"
                   >
                     <Download size={14} /> Download failed rows
                   </button>

@@ -1,3 +1,4 @@
+import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Clock, Search, ArrowUpRight, Wallet, Users as UsersIcon } from 'lucide-react'
@@ -9,7 +10,7 @@ import StatCard from '../components/ui/StatCard'
 function Initials({ name }) {
   const initials = (name || '?').split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-white">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-[15px] font-semibold text-white">
       {initials}
     </div>
   )
@@ -59,7 +60,7 @@ export default function PayLaterCustomers() {
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-[22px] font-semibold tracking-tight">Pay Later Customers</h1>
-        <p className="mt-1 text-[13.5px] text-muted">
+        <p className="mt-1 text-[15px] text-muted">
           Everyone with an EMI / pay-later balance still outstanding from a sale.
         </p>
       </div>
@@ -83,11 +84,11 @@ export default function PayLaterCustomers() {
           placeholder="Search by name or phone…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent"
+          className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent"
         />
       </div>
 
-      {loading && <p className="text-[13px] text-muted">Loading…</p>}
+      {loading && <Skeleton />}
 
       {!loading && filtered.length === 0 && (
         <EmptyState
@@ -113,8 +114,8 @@ export default function PayLaterCustomers() {
               <div className="flex min-w-0 items-center gap-3">
                 <Initials name={c.name} />
                 <div className="min-w-0">
-                  <div className="truncate text-[14px] font-medium">{c.name}</div>
-                  <div className="truncate text-[12.5px] text-muted">
+                  <div className="truncate text-[16px] font-medium">{c.name}</div>
+                  <div className="truncate text-[14px] text-muted">
                     {c.phone || 'No phone on file'}
                     {c.last_transaction_date && ` · since ${new Date(c.last_transaction_date).toLocaleDateString('en-IN')}`}
                   </div>
@@ -122,7 +123,7 @@ export default function PayLaterCustomers() {
               </div>
               <div className="flex shrink-0 flex-col items-end gap-1">
                 <Badge tone="danger">{formatMoney(c.balance)} due</Badge>
-                <span className="flex items-center gap-1 text-[11.5px] text-muted opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="flex items-center gap-1 text-[14px] text-muted opacity-0 transition-opacity group-hover:opacity-100">
                   Record payment <ArrowUpRight size={12} />
                 </span>
               </div>

@@ -17,7 +17,7 @@ function ChartTooltip({ active, payload }) {
   if (!active || !payload?.length) return null
   const p = payload[0]
   return (
-    <div className="rounded-lg border border-border bg-surface px-3 py-2 text-[12px] shadow-card-hover">
+    <div className="rounded-lg border border-border bg-surface px-3 py-2 text-[14px] shadow-card-hover">
       <div className="font-medium">{p.name}</div>
       <div className="text-muted">{p.value} item{p.value === 1 ? '' : 's'}</div>
     </div>

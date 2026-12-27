@@ -81,7 +81,7 @@ export default function StatementModal({ customer, onClose }) {
   }
 
   const inputClass =
-    'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none transition-colors focus:border-accent'
+    'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none transition-colors focus:border-accent'
 
   return createPortal(
     <motion.div
@@ -101,8 +101,8 @@ export default function StatementModal({ customer, onClose }) {
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h2 className="text-[15px] font-semibold">Send statement</h2>
-            <p className="mt-0.5 text-[12px] text-muted">{customer?.name}</p>
+            <h2 className="text-[17px] font-semibold">Send statement</h2>
+            <p className="mt-0.5 text-[14px] text-muted">{customer?.name}</p>
           </div>
           <button
             type="button"
@@ -116,7 +116,7 @@ export default function StatementModal({ customer, onClose }) {
         <div className="flex flex-col gap-3 px-5 py-5">
           <div className="grid grid-cols-2 gap-2.5">
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11.5px] font-medium text-muted">From</span>
+              <span className="text-[14px] font-medium text-muted">From</span>
               <input
                 type="date"
                 value={from}
@@ -129,7 +129,7 @@ export default function StatementModal({ customer, onClose }) {
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11.5px] font-medium text-muted">To</span>
+              <span className="text-[14px] font-medium text-muted">To</span>
               <input
                 type="date"
                 value={to}
@@ -151,7 +151,7 @@ export default function StatementModal({ customer, onClose }) {
           )}
 
           {preview && (
-            <div className="flex flex-col gap-2 rounded-xl border border-border bg-bg p-3.5 text-[13px]">
+            <div className="flex flex-col gap-2 rounded-xl border border-border bg-bg p-3.5 text-[15px]">
               <div className="flex justify-between text-muted">
                 <span>Opening balance</span>
                 <span className="font-medium text-text">
@@ -175,7 +175,7 @@ export default function StatementModal({ customer, onClose }) {
             </div>
           )}
 
-          {error && <p className="text-[13px] text-danger">{error}</p>}
+          {error && <p className="text-[15px] text-danger">{error}</p>}
         </div>
 
         <div className="flex justify-end gap-2.5 border-t border-border px-5 py-4">

@@ -34,7 +34,7 @@ function emptyRow(prev) {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent'
+  'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent'
 
 export default function BulkAddItemModal({ onClose, onAdded }) {
   const { locations, bulkAddSerializedUnits } = useStore()
@@ -193,7 +193,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-2">
             <Layers size={16} className="text-accent" />
-            <h2 className="text-[15px] font-semibold">Bulk add units</h2>
+            <h2 className="text-[17px] font-semibold">Bulk add units</h2>
           </div>
           <button
             type="button"
@@ -206,21 +206,21 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
 
         <form onSubmit={handleSubmit}>
           <div className="flex flex-col gap-5 px-5 py-5">
-            <p className="rounded-lg bg-accent-soft/50 px-3 py-2 text-[12.5px] text-muted">
+            <p className="rounded-lg bg-accent-soft/50 px-3 py-2 text-[14px] text-muted">
               Set the model once below. Then for each unit, only change color / RAM / storage when
               it's different from the row above — everything else carries forward automatically.
             </p>
 
             {/* ── Category ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold text-muted">Category</label>
+              <label className="text-[14px] font-semibold text-muted">Category</label>
               <div className="flex flex-wrap gap-1.5">
                 {CATEGORIES.map((c) => (
                   <button
                     key={c.value}
                     type="button"
                     onClick={() => setCategory(c.value)}
-                    className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+                    className={`rounded-full border px-3 py-1.5 text-[14px] font-medium transition-colors ${
                       category === c.value
                         ? 'border-accent bg-accent-soft text-accent'
                         : 'border-border text-muted hover:text-text'
@@ -234,7 +234,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
 
             {/* ── Base model details ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold text-muted">
+              <label className="text-[14px] font-semibold text-muted">
                 Model (shared across every variant below)
               </label>
               <div className="flex gap-2">
@@ -296,7 +296,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
                   className={inputClass}
                 />
               </div>
-              <p className="text-[12px] text-muted">
+              <p className="text-[14px] text-muted">
                 Cost, HSN, GST and warranty apply to every variant created in this batch. Selling
                 price above is just the default — set a price per unit below to override it for a
                 specific color/variant (e.g. a gold variant priced higher).
@@ -306,10 +306,10 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
             {/* ── Rows: per-unit color/config + identifiers ── */}
             <section className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <label className="text-[11.5px] font-semibold text-muted">
+                <label className="text-[14px] font-semibold text-muted">
                   Units ({rows.length})
                 </label>
-                <span className="flex items-center gap-1 text-[11.5px] text-muted">
+                <span className="flex items-center gap-1 text-[14px] text-muted">
                   <ScanLine size={13} /> Enter jumps to next field
                 </span>
               </div>
@@ -317,7 +317,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
                 {rows.map((row, i) => (
                   <div key={i} className="flex flex-col gap-1.5 rounded-lg border border-border p-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="w-5 shrink-0 text-center text-[11.5px] text-muted">{i + 1}</span>
+                      <span className="w-5 shrink-0 text-center text-[14px] text-muted">{i + 1}</span>
                       <input
                         placeholder="Color"
                         value={row.color}
@@ -407,7 +407,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
               <button
                 type="button"
                 onClick={addRow}
-                className="flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-border py-2 text-[12.5px] font-medium text-muted hover:border-accent/40 hover:text-accent"
+                className="flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-border py-2 text-[14px] font-medium text-muted hover:border-accent/40 hover:text-accent"
               >
                 <Plus size={14} /> Add another unit
               </button>
@@ -416,14 +416,14 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
             {/* ── Variant preview ── */}
             {variantGroups.length > 0 && (
               <section className="flex flex-col gap-1.5 rounded-lg border border-border bg-bg/60 p-3">
-                <p className="text-[11.5px] font-semibold text-muted">
+                <p className="text-[14px] font-semibold text-muted">
                   Will create {variantGroups.length} variant{variantGroups.length > 1 ? 's' : ''} · {totalUnits} unit{totalUnits > 1 ? 's' : ''} total
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {variantGroups.map((g, i) => (
                     <span
                       key={i}
-                      className="rounded-full border border-border bg-surface px-2.5 py-1 text-[12px] text-muted"
+                      className="rounded-full border border-border bg-surface px-2.5 py-1 text-[14px] text-muted"
                     >
                       {[g.color, g.ram, g.storage].filter(Boolean).join(' · ') || 'Base variant'}
                       {g.price ? ` · ₹${g.price}` : ''} — {g.count}
@@ -435,7 +435,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
 
             {/* ── Shared image ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold text-muted">
+              <label className="text-[14px] font-semibold text-muted">
                 Product image (shared across every variant)
               </label>
               <PhoneImagePicker value={imageUrl} onChange={setImageUrl} />
@@ -443,7 +443,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
 
             {/* ── Location ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold text-muted">
+              <label className="text-[14px] font-semibold text-muted">
                 Location (applies to every unit above)
               </label>
               <div className="flex gap-2">
@@ -469,10 +469,10 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
                   <option key={l.id} value={l.label} />
                 ))}
               </datalist>
-              <p className="text-[12px] text-muted">Leave label blank to add later.</p>
+              <p className="text-[14px] text-muted">Leave label blank to add later.</p>
             </section>
 
-            {error && <p className="text-[13px] text-danger">{error}</p>}
+            {error && <p className="text-[15px] text-danger">{error}</p>}
           </div>
 
           <div className="flex justify-end gap-2.5 border-t border-border px-5 py-4">

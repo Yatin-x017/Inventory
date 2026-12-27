@@ -20,7 +20,7 @@ const DOT_TONES = {
 export default function Badge({ children, tone = 'neutral', dot = false, className = '' }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-semibold capitalize leading-none ${TONES[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[14px] font-semibold capitalize leading-none ${TONES[tone]} ${className}`}
     >
       {dot && <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${DOT_TONES[tone]}`} />}
       {children}

@@ -26,7 +26,7 @@ function isCategorySerialized(category) {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent'
+  'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent'
 
 export default function AddItemModal({ item, onClose, onAdded }) {
   const { locations, tags, createItemWithDetails, updateItem, createSerializedProduct } = useStore()
@@ -220,7 +220,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
         className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover sm:max-w-[560px] sm:rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h2 className="text-[15px] font-semibold">{isEdit ? 'Edit item' : 'Add item'}</h2>
+          <h2 className="text-[17px] font-semibold">{isEdit ? 'Edit item' : 'Add item'}</h2>
           <button
             type="button"
             onClick={onClose}
@@ -236,14 +236,14 @@ export default function AddItemModal({ item, onClose, onAdded }) {
             {/* ── Category ── */}
             {!isEdit && (
               <section className="flex flex-col gap-2">
-                <label className="text-[11.5px] font-semibold text-muted">Category</label>
+                <label className="text-[14px] font-semibold text-muted">Category</label>
                 <div className="flex flex-wrap gap-1.5">
                   {CATEGORIES.map((c) => (
                     <button
                       key={c.value}
                       type="button"
                       onClick={() => setCategory(c.value)}
-                      className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+                      className={`rounded-full border px-3 py-1.5 text-[14px] font-medium transition-colors ${
                         category === c.value
                           ? 'border-accent bg-accent-soft text-accent'
                           : 'border-border text-muted hover:text-text'
@@ -254,7 +254,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
                   ))}
                 </div>
                 {serialized && (
-                  <p className="text-[12px] text-muted">
+                  <p className="text-[14px] text-muted">
                     This category is IMEI/serial tracked — one entry will be created per unit scanned below.
                   </p>
                 )}
@@ -263,7 +263,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
 
             {/* ── Details ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold text-muted">Details</label>
+              <label className="text-[14px] font-semibold text-muted">Details</label>
               {serialized ? (
                 <>
                   <div className="flex gap-2">
@@ -401,10 +401,10 @@ export default function AddItemModal({ item, onClose, onAdded }) {
             {serialized && (
               <section className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11.5px] font-semibold text-muted">
+                  <label className="text-[14px] font-semibold text-muted">
                     Scan units ({units.length})
                   </label>
-                  <span className="flex items-center gap-1 text-[11.5px] text-muted">
+                  <span className="flex items-center gap-1 text-[14px] text-muted">
                     <ScanLine size={13} /> Enter jumps to next field
                   </span>
                 </div>
@@ -415,7 +415,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
                       : ['serial', 'barcode']
                     return (
                       <div key={i} className="flex items-center gap-1.5 rounded-lg border border-border p-2">
-                        <span className="w-5 shrink-0 text-center text-[11.5px] text-muted">{i + 1}</span>
+                        <span className="w-5 shrink-0 text-center text-[14px] text-muted">{i + 1}</span>
                         <div className="grid flex-1 grid-cols-2 gap-1.5 sm:grid-cols-3">
                           {category === 'phone' && (
                             <>
@@ -481,7 +481,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
                 <button
                   type="button"
                   onClick={addUnitRow}
-                  className="flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-border py-2 text-[12.5px] font-medium text-muted hover:border-accent/40 hover:text-accent"
+                  className="flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-border py-2 text-[14px] font-medium text-muted hover:border-accent/40 hover:text-accent"
                 >
                   <Plus size={14} /> Add another unit
                 </button>
@@ -490,7 +490,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
 
             {/* ── Product Image ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold text-muted">
+              <label className="text-[14px] font-semibold text-muted">
                 {serialized ? 'Product Image' : 'Phone Image'}
               </label>
               <PhoneImagePicker
@@ -502,13 +502,13 @@ export default function AddItemModal({ item, onClose, onAdded }) {
 
             {/* ── Location & Tags (add only) ── */}
             {isEdit ? (
-              <p className="text-[12.5px] text-muted">
+              <p className="text-[14px] text-muted">
                 Locations and tags are edited directly from the table below.
               </p>
             ) : (
               <>
                 <section className="flex flex-col gap-2">
-                  <label className="text-[11.5px] font-semibold text-muted">
+                  <label className="text-[14px] font-semibold text-muted">
                     {serialized ? 'Location (applies to every unit above)' : 'Location'}
                   </label>
                   <div className="flex gap-2">
@@ -543,12 +543,12 @@ export default function AddItemModal({ item, onClose, onAdded }) {
                       <option key={l.id} value={l.label} />
                     ))}
                   </datalist>
-                  <p className="text-[12px] text-muted">Leave label blank to add later.</p>
+                  <p className="text-[14px] text-muted">Leave label blank to add later.</p>
                 </section>
 
                 {!serialized && (
                   <section className="flex flex-col gap-2">
-                    <label className="text-[11.5px] font-semibold text-muted">Tags</label>
+                    <label className="text-[14px] font-semibold text-muted">Tags</label>
                     <input
                       list="tag-suggestions"
                       placeholder="e.g. iPhone, Samsung, Android — comma separated"
@@ -566,7 +566,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
               </>
             )}
 
-            {error && <p className="text-[13px] text-danger">{error}</p>}
+            {error && <p className="text-[15px] text-danger">{error}</p>}
           </div>
 
           <div className="flex justify-end gap-2.5 border-t border-border px-5 py-4">

@@ -12,9 +12,9 @@ const VARIANTS = {
 }
 
 const SIZES = {
-  sm: 'h-9 px-3.5 text-[12.5px] gap-1.5',
-  md: 'h-11 px-5 text-[13.5px] gap-2',
-  lg: 'h-12 px-6 text-[14.5px] gap-2',
+  sm: 'h-9 px-3.5 text-[14px] gap-1.5',
+  md: 'h-11 px-5 text-[15px] gap-2',
+  lg: 'h-12 px-6 text-[16px] gap-2',
 }
 
 export default function Button({

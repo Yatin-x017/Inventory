@@ -32,7 +32,7 @@ export default function AddSupplierModal({ onClose, onSaved }) {
   }
 
   const inputClass =
-    'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent'
+    'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent'
 
   return createPortal(
     <motion.div
@@ -51,7 +51,7 @@ export default function AddSupplierModal({ onClose, onSaved }) {
         className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover sm:max-w-[440px] sm:rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h2 className="text-[15px] font-semibold">Add supplier</h2>
+          <h2 className="text-[17px] font-semibold">Add supplier</h2>
           <button
             type="button"
             onClick={onClose}
@@ -83,7 +83,7 @@ export default function AddSupplierModal({ onClose, onSaved }) {
               rows={3}
               className={`${inputClass} resize-none`}
             />
-            {error && <p className="text-[13px] text-danger">{error}</p>}
+            {error && <p className="text-[15px] text-danger">{error}</p>}
           </div>
 
           <div className="flex justify-end gap-2.5 border-t border-border px-5 py-4">

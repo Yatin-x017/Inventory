@@ -41,7 +41,7 @@ export default function MobileTabBar({ onOpenMore }) {
             end={item.end}
             className={({ isActive }) =>
               [
-                'flex flex-1 flex-col items-center justify-center gap-1 py-2.5 text-[10.5px] font-medium transition-colors',
+                'flex flex-1 flex-col items-center justify-center gap-1 py-2.5 text-[14px] font-medium transition-colors',
                 isActive ? 'text-accent' : 'text-muted',
               ].join(' ')
             }
@@ -59,7 +59,7 @@ export default function MobileTabBar({ onOpenMore }) {
         type="button"
         onClick={onOpenMore}
         className={[
-          'flex flex-1 flex-col items-center justify-center gap-1 py-2.5 text-[10.5px] font-medium transition-colors',
+          'flex flex-1 flex-col items-center justify-center gap-1 py-2.5 text-[14px] font-medium transition-colors',
           overflowActive ? 'text-accent' : 'text-muted',
         ].join(' ')}
       >

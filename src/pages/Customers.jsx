@@ -1,3 +1,4 @@
+import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -27,7 +28,7 @@ import { exportCustomersToExcel } from '../lib/customersExcel'
 function Initials({ name }) {
   const initials = (name || '?').split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-white">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-[15px] font-semibold text-white">
       {initials}
     </div>
   )
@@ -119,7 +120,7 @@ export default function Customers() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-[22px] font-semibold tracking-tight">Retailers</h1>
-          <p className="mt-1 text-[13.5px] text-muted">
+          <p className="mt-1 text-[15px] text-muted">
             {isTopTierCustomers
               ? 'Udhar ledger across every marketing member\u2019s book.'
               : 'Udhar ledger for your assigned retailers.'}
@@ -140,7 +141,7 @@ export default function Customers() {
 
       {/* Today's activity — the "today's billings" summary */}
       <div>
-        <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">Today</h2>
+        <h2 className="mb-2.5 text-[14px] font-semibold text-muted">Today</h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <StatCard
             icon={Receipt}
@@ -175,7 +176,7 @@ export default function Customers() {
 
       {/* All-time overview */}
       <div>
-        <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">All time</h2>
+        <h2 className="mb-2.5 text-[14px] font-semibold text-muted">All time</h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <StatCard icon={UsersIcon} label="Total Retailers" value={manualCustomers.length} hint="Accounts on file" tone="accent" />
           <StatCard
@@ -205,7 +206,7 @@ export default function Customers() {
               placeholder="Search by name or phone…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent"
+              className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent"
             />
           </div>
 
@@ -213,7 +214,7 @@ export default function Customers() {
             <select
               value={memberFilter}
               onChange={(e) => setMemberFilter(e.target.value)}
-              className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[13px] outline-none transition-colors focus:border-accent"
+              className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[15px] outline-none transition-colors focus:border-accent"
             >
               <option value="all">All marketing members</option>
               <option value="unassigned">Unassigned</option>
@@ -230,14 +231,14 @@ export default function Customers() {
             value={dateFrom}
             onChange={(e) => setDateFrom(e.target.value)}
             title="Last activity from"
-            className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[13px] outline-none transition-colors focus:border-accent"
+            className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[15px] outline-none transition-colors focus:border-accent"
           />
           <input
             type="date"
             value={dateTo}
             onChange={(e) => setDateTo(e.target.value)}
             title="Last activity to"
-            className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[13px] outline-none transition-colors focus:border-accent"
+            className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[15px] outline-none transition-colors focus:border-accent"
           />
 
           {hasFilters && (
@@ -247,18 +248,18 @@ export default function Customers() {
           )}
         </div>
         {(dateFrom || dateTo) && (
-          <p className="text-[12px] text-muted">Filtering by last transaction date{isTopTierCustomers ? ' and marketing member' : ''}.</p>
+          <p className="text-[14px] text-muted">Filtering by last transaction date{isTopTierCustomers ? ' and marketing member' : ''}.</p>
         )}
       </div>
 
       {/* Selected period — real transaction totals for the applied date filter */}
       {(dateFrom || dateTo) && (
         <div>
-          <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">
+          <h2 className="mb-2.5 text-[14px] font-semibold text-muted">
             Selected period{dateFrom && dateTo ? ` \u2022 ${formatDate(dateFrom)} \u2013 ${formatDate(dateTo)}` : ''}
           </h2>
           {rangeSummaryLoading && !rangeSummary ? (
-            <p className="text-[13px] text-muted">Loading period totals…</p>
+            <Skeleton />
           ) : (
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               <StatCard
@@ -296,7 +297,7 @@ export default function Customers() {
         </div>
       )}
 
-      {loading && <p className="text-[13px] text-muted">Loading retailers…</p>}
+      {loading && <Skeleton />}
 
       {!loading && filtered.length === 0 && (
         <EmptyState
@@ -329,8 +330,8 @@ export default function Customers() {
               <div className="flex min-w-0 items-center gap-3">
                 <Initials name={c.name} />
                 <div className="min-w-0">
-                  <div className="truncate text-[14px] font-medium">{c.name}</div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12px] text-muted">
+                  <div className="truncate text-[16px] font-medium">{c.name}</div>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[14px] text-muted">
                     {c.phone && (
                       <span className="flex items-center gap-1">
                         <Phone size={11} /> {c.phone}
@@ -356,7 +357,7 @@ export default function Customers() {
                 ) : (
                   <Badge tone="neutral">Settled</Badge>
                 )}
-                <span className="flex items-center gap-1 text-[11.5px] text-muted opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="flex items-center gap-1 text-[14px] text-muted opacity-0 transition-opacity group-hover:opacity-100">
                   View ledger <ArrowUpRight size={12} />
                 </span>
               </div>

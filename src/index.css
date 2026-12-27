@@ -30,6 +30,7 @@ body {
   margin: 0;
   background: rgb(var(--c-bg));
   color: rgb(var(--c-text));
+  font-size: 15px;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -115,6 +116,12 @@ input, select, textarea, button {
   }
   .print-sheet tr, .print-keep { break-inside: avoid; }
   .print-sheet td { padding-top: 5px; padding-bottom: 5px; }
+}
+
+/* Big enough to tap. :where keeps specificity low so layouts can override. */
+@layer base {
+  :where(button, select, input:not([type='checkbox'], [type='radio'])) { min-height: 44px; }
+  :where(button:has(> svg:only-child)) { min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }
 
 @layer components {

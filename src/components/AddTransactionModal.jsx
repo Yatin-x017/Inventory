@@ -40,7 +40,7 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
   }
 
   const inputClass =
-    'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent'
+    'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent'
 
   return createPortal(
     <motion.div
@@ -59,7 +59,7 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
         className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover sm:max-w-[440px] sm:rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h2 className="text-[15px] font-semibold">Record transaction</h2>
+          <h2 className="text-[17px] font-semibold">Record transaction</h2>
           <button
             type="button"
             onClick={onClose}
@@ -72,12 +72,12 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
         <form onSubmit={handleSubmit}>
           <div className="flex flex-col gap-3 px-5 py-5">
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11.5px] font-medium text-muted">They owe you</span>
+              <span className="text-[14px] font-medium text-muted">They owe you</span>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setType('udhar')}
-                  className={`rounded-lg border px-3 py-2.5 text-[13px] font-medium transition-colors ${
+                  className={`rounded-lg border px-3 py-2.5 text-[15px] font-medium transition-colors ${
                     type === 'udhar'
                       ? 'border-danger bg-danger-soft text-danger'
                       : 'border-border text-muted hover:text-text'
@@ -88,7 +88,7 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
                 <button
                   type="button"
                   onClick={() => setType('payment')}
-                  className={`rounded-lg border px-3 py-2.5 text-[13px] font-medium transition-colors ${
+                  className={`rounded-lg border px-3 py-2.5 text-[15px] font-medium transition-colors ${
                     type === 'payment'
                       ? 'border-success bg-success-soft text-success'
                       : 'border-border text-muted hover:text-text'
@@ -100,12 +100,12 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11.5px] font-medium text-muted">You owe them</span>
+              <span className="text-[14px] font-medium text-muted">You owe them</span>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setType('owed')}
-                  className={`rounded-lg border px-3 py-2.5 text-[13px] font-medium transition-colors ${
+                  className={`rounded-lg border px-3 py-2.5 text-[15px] font-medium transition-colors ${
                     type === 'owed'
                       ? 'border-warning bg-warning-soft text-warning'
                       : 'border-border text-muted hover:text-text'
@@ -116,7 +116,7 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
                 <button
                   type="button"
                   onClick={() => setType('paid_out')}
-                  className={`rounded-lg border px-3 py-2.5 text-[13px] font-medium transition-colors ${
+                  className={`rounded-lg border px-3 py-2.5 text-[15px] font-medium transition-colors ${
                     type === 'paid_out'
                       ? 'border-accent bg-accent-soft text-accent'
                       : 'border-border text-muted hover:text-text'
@@ -149,7 +149,7 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
               onChange={(e) => setDescription(e.target.value)}
               className={inputClass}
             />
-            {error && <p className="text-[13px] text-danger">{error}</p>}
+            {error && <p className="text-[15px] text-danger">{error}</p>}
           </div>
 
           <div className="flex justify-end gap-2.5 border-t border-border px-5 py-4">

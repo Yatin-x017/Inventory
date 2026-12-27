@@ -32,7 +32,7 @@ function identifiersOf(unit) {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent'
+  'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent'
 
 export default function CreateBillModal({ onClose, onCreated, initialQuery = '' }) {
   const { searchCatalog, completeSale, completeSerializedSale } = useStore()
@@ -345,7 +345,7 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
                 <ArrowLeft size={16} />
               </button>
             )}
-            <h2 className="text-[15px] font-semibold">{headerTitle}</h2>
+            <h2 className="text-[17px] font-semibold">{headerTitle}</h2>
           </div>
           <button
             type="button"
@@ -358,7 +358,7 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
 
         {step === 'select' && (
           <div className="flex flex-col gap-3 px-5 py-5">
-            <p className="text-[13px] text-muted">Search by name, SKU, brand — or scan/type an IMEI or serial.</p>
+            <p className="text-[15px] text-muted">Search by name, SKU, brand — or scan/type an IMEI or serial.</p>
             <div className="relative">
               <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
               <input
@@ -374,7 +374,7 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
             {query.trim() ? (
               <div className="flex flex-col gap-2">
                 {results.length === 0 && (
-                  <p className="px-1 text-[13px] text-muted">No matches for "{query}".</p>
+                  <p className="px-1 text-[15px] text-muted">No matches for "{query}".</p>
                 )}
                 {results.map((result) => {
                   if (result.kind === 'legacy') {
@@ -392,15 +392,15 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
                             <Package size={16} />
                           </span>
                           <div>
-                            <div className="text-[13.5px] font-medium">{item.name}</div>
-                            <div className="text-[12px] text-muted">
+                            <div className="text-[15px] font-medium">{item.name}</div>
+                            <div className="text-[14px] text-muted">
                               {item.brand ? `${item.brand} · ` : ''}
                               {stock > 0 ? `${stock} in stock` : 'Out of stock'}
                             </div>
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="text-[13.5px] font-semibold">{formatMoney(item.price)}</span>
+                          <span className="text-[15px] font-semibold">{formatMoney(item.price)}</span>
                           <Plus size={15} className="text-accent" />
                         </div>
                       </button>
@@ -420,14 +420,14 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
                           <Smartphone size={16} />
                         </span>
                         <div>
-                          <div className="text-[13.5px] font-medium">{label}</div>
-                          <div className="text-[12px] text-muted">
+                          <div className="text-[15px] font-medium">{label}</div>
+                          <div className="text-[14px] text-muted">
                             {units.length > 0 ? `${units.length} in stock · IMEI tracked` : 'Out of stock'}
                           </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[13.5px] font-semibold">{formatMoney(product.price)}</span>
+                        <span className="text-[15px] font-semibold">{formatMoney(product.price)}</span>
                         <Plus size={15} className="text-accent" />
                       </div>
                     </button>
@@ -435,18 +435,18 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
                 })}
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-border bg-surface/60 px-4 py-10 text-center text-[13px] text-muted">
+              <div className="rounded-xl border border-dashed border-border bg-surface/60 px-4 py-10 text-center text-[15px] text-muted">
                 Start typing to find a product.
               </div>
             )}
 
-            {error && <p className="text-[13px] text-danger">{error}</p>}
+            {error && <p className="text-[15px] text-danger">{error}</p>}
           </div>
         )}
 
         {step === 'unit' && serializedProduct && (
           <div className="flex flex-col gap-2 px-5 py-5">
-            <p className="text-[13px] text-muted">
+            <p className="text-[15px] text-muted">
               Multiple {serializedProduct.brand} {serializedProduct.model} units in stock — pick the exact one being sold.
             </p>
             {(useStore.getState().inventoryUnits.filter((u) => u.product_id === serializedProduct.id && u.status === 'in_stock')).map((unit) => {
@@ -457,16 +457,16 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
                   onClick={() => pickUnit(unit)}
                   className="flex flex-col gap-0.5 rounded-xl border border-border bg-surface p-3 text-left shadow-card transition-all duration-150 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-card-hover"
                 >
-                  {ids.imei1 && <div className="text-[13px] font-medium">IMEI 1: {ids.imei1}</div>}
-                  {ids.imei2 && <div className="text-[12px] text-muted">IMEI 2: {ids.imei2}</div>}
-                  {ids.serial && <div className="text-[12px] text-muted">Serial: {ids.serial}</div>}
+                  {ids.imei1 && <div className="text-[15px] font-medium">IMEI 1: {ids.imei1}</div>}
+                  {ids.imei2 && <div className="text-[14px] text-muted">IMEI 2: {ids.imei2}</div>}
+                  {ids.serial && <div className="text-[14px] text-muted">Serial: {ids.serial}</div>}
                   {unit.locations?.label && (
-                    <div className="mt-1 text-[11.5px] text-muted">📍 {unit.locations.label}</div>
+                    <div className="mt-1 text-[14px] text-muted">📍 {unit.locations.label}</div>
                   )}
                 </button>
               )
             })}
-            {error && <p className="text-[13px] text-danger">{error}</p>}
+            {error && <p className="text-[15px] text-danger">{error}</p>}
           </div>
         )}
 
@@ -475,8 +475,8 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
             <div className="rounded-xl border border-border p-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="truncate text-[13.5px] font-medium">{selected.item_name}</div>
-                  <div className="text-[12px] text-muted">{selected.location_label}</div>
+                  <div className="truncate text-[15px] font-medium">{selected.item_name}</div>
+                  <div className="text-[14px] text-muted">{selected.location_label}</div>
                 </div>
               </div>
               <div className="mt-3 flex items-center justify-between gap-2">
@@ -487,7 +487,7 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
                   >
                     <Minus size={13} />
                   </button>
-                  <span className="w-7 text-center text-[13.5px] font-medium">{quantity}</span>
+                  <span className="w-7 text-center text-[15px] font-medium">{quantity}</span>
                   <button
                     onClick={() => adjustQty(1)}
                     disabled={quantity >= selected.maxQty}
@@ -497,15 +497,15 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
                   </button>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-[12px] text-muted">₹</span>
+                  <span className="text-[14px] text-muted">₹</span>
                   <input
                     type="number"
                     value={unitPrice}
                     onChange={(e) => setUnitPrice(Math.max(0, Number(e.target.value)))}
-                    className="w-20 rounded-md border border-border bg-bg px-1.5 py-1 text-right text-[13px] outline-none focus:border-accent"
+                    className="w-20 rounded-md border border-border bg-bg px-1.5 py-1 text-right text-[15px] outline-none focus:border-accent"
                   />
                 </div>
-                <span className="text-[13.5px] font-semibold">{formatMoney(unitPrice * quantity)}</span>
+                <span className="text-[15px] font-semibold">{formatMoney(unitPrice * quantity)}</span>
               </div>
             </div>
 
@@ -526,29 +526,29 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
             <div className="flex flex-col gap-1 border-t border-border pt-3">
               {discountValue > 0 && (
                 <>
-                  <div className="flex items-center justify-between text-[12.5px] text-muted">
+                  <div className="flex items-center justify-between text-[14px] text-muted">
                     <span>Subtotal</span>
                     <span>{formatMoney(subtotal)}</span>
                   </div>
-                  <div className="flex items-center justify-between text-[12.5px] text-danger">
+                  <div className="flex items-center justify-between text-[14px] text-danger">
                     <span>Discount</span>
                     <span>-{formatMoney(discountValue)}</span>
                   </div>
                 </>
               )}
               <div className="flex items-center justify-between">
-                <span className="text-[13.5px] font-medium text-muted">Total</span>
+                <span className="text-[15px] font-medium text-muted">Total</span>
                 <span className="text-[19px] font-semibold">{formatMoney(total)}</span>
               </div>
               {dueAmount > 0 && (
-                <div className="flex items-center justify-between text-[12.5px] text-warning">
+                <div className="flex items-center justify-between text-[14px] text-warning">
                   <span>Due (pay later)</span>
                   <span className="font-medium">{formatMoney(dueAmount)}</span>
                 </div>
               )}
             </div>
 
-            {error && <p className="text-[13px] text-danger">{error}</p>}
+            {error && <p className="text-[15px] text-danger">{error}</p>}
           </div>
         )}
 
@@ -556,10 +556,10 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
           <div className="flex flex-col gap-5 px-5 py-5">
             <div className="rounded-xl border border-border p-3">
               <div className="min-w-0">
-                <div className="truncate text-[13.5px] font-medium">
+                <div className="truncate text-[15px] font-medium">
                   {serializedProduct.brand} {serializedProduct.model} {serializedProduct.color || ''}
                 </div>
-                <div className="mt-1 flex flex-col gap-0.5 text-[12px] text-muted">
+                <div className="mt-1 flex flex-col gap-0.5 text-[14px] text-muted">
                   {(() => {
                     const ids = identifiersOf(serializedUnit)
                     return (
@@ -573,14 +573,14 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
                 </div>
               </div>
               <div className="mt-3 flex items-center justify-between gap-2">
-                <span className="text-[12.5px] text-muted">Sale price</span>
+                <span className="text-[14px] text-muted">Sale price</span>
                 <div className="flex items-center gap-1">
-                  <span className="text-[12px] text-muted">₹</span>
+                  <span className="text-[14px] text-muted">₹</span>
                   <input
                     type="number"
                     value={unitPrice}
                     onChange={(e) => setUnitPrice(Math.max(0, Number(e.target.value)))}
-                    className="w-24 rounded-md border border-border bg-bg px-1.5 py-1 text-right text-[13px] outline-none focus:border-accent"
+                    className="w-24 rounded-md border border-border bg-bg px-1.5 py-1 text-right text-[15px] outline-none focus:border-accent"
                   />
                 </div>
               </div>
@@ -603,29 +603,29 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
             <div className="flex flex-col gap-1 border-t border-border pt-3">
               {discountValue > 0 && (
                 <>
-                  <div className="flex items-center justify-between text-[12.5px] text-muted">
+                  <div className="flex items-center justify-between text-[14px] text-muted">
                     <span>Subtotal</span>
                     <span>{formatMoney(subtotal)}</span>
                   </div>
-                  <div className="flex items-center justify-between text-[12.5px] text-danger">
+                  <div className="flex items-center justify-between text-[14px] text-danger">
                     <span>Discount</span>
                     <span>-{formatMoney(discountValue)}</span>
                   </div>
                 </>
               )}
               <div className="flex items-center justify-between">
-                <span className="text-[13.5px] font-medium text-muted">Total</span>
+                <span className="text-[15px] font-medium text-muted">Total</span>
                 <span className="text-[19px] font-semibold">{formatMoney(total)}</span>
               </div>
               {dueAmount > 0 && (
-                <div className="flex items-center justify-between text-[12.5px] text-warning">
+                <div className="flex items-center justify-between text-[14px] text-warning">
                   <span>Due (pay later)</span>
                   <span className="font-medium">{formatMoney(dueAmount)}</span>
                 </div>
               )}
             </div>
 
-            {error && <p className="text-[13px] text-danger">{error}</p>}
+            {error && <p className="text-[15px] text-danger">{error}</p>}
           </div>
         )}
 
@@ -661,7 +661,7 @@ function CustomerFields({
   const dueAmount = Math.max(total - (Number(paidAmount) || 0), 0)
   return (
     <section className="flex flex-col gap-2">
-      <label className="text-[11.5px] font-semibold text-muted">Customer</label>
+      <label className="text-[14px] font-semibold text-muted">Customer</label>
       <input
         placeholder="Customer name *"
         value={customerName}
@@ -686,7 +686,7 @@ function CustomerFields({
       </div>
       {setPurchaseDate && (
         <div>
-          <label className="mb-1 block px-0.5 text-[11.5px] font-medium text-muted">
+          <label className="mb-1 block px-0.5 text-[14px] font-medium text-muted">
             Date of purchase
           </label>
           <input
@@ -701,7 +701,7 @@ function CustomerFields({
       )}
       <div className="flex gap-2">
         <div className="flex flex-1 items-center gap-1 rounded-lg border border-border bg-bg px-3 py-2.5 focus-within:border-accent">
-          <span className="text-[12px] text-muted">₹</span>
+          <span className="text-[14px] text-muted">₹</span>
           <input
             type="number"
             min="0"
@@ -709,7 +709,7 @@ function CustomerFields({
             value={discount}
             onChange={(e) => setDiscount(e.target.value)}
             required
-            className="w-full bg-transparent text-[13.5px] outline-none placeholder:text-muted"
+            className="w-full bg-transparent text-[15px] outline-none placeholder:text-muted"
           />
         </div>
         <select
@@ -737,7 +737,7 @@ function CustomerFields({
       {setPaidAmount && (
         <div>
           <div className="flex flex-1 items-center gap-1 rounded-lg border border-border bg-bg px-3 py-2.5 focus-within:border-accent">
-            <span className="text-[12px] text-muted">₹</span>
+            <span className="text-[14px] text-muted">₹</span>
             <input
               type="number"
               min="0"
@@ -745,10 +745,10 @@ function CustomerFields({
               value={paidAmount}
               onChange={(e) => setPaidAmount(e.target.value)}
               required
-              className="w-full bg-transparent text-[13.5px] outline-none placeholder:text-muted"
+              className="w-full bg-transparent text-[15px] outline-none placeholder:text-muted"
             />
           </div>
-          <p className="mt-1 px-0.5 text-[11.5px] text-muted">
+          <p className="mt-1 px-0.5 text-[14px] text-muted">
             {dueAmount > 0
               ? `₹${dueAmount.toLocaleString('en-IN')} left unpaid — customer will be added to Pay Later Customers.`
               : 'Full amount collected now.'}

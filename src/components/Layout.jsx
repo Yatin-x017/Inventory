@@ -6,6 +6,7 @@ import Sidebar from './Sidebar'
 import MobileTabBar from './MobileTabBar'
 import CreateBillModal from './CreateBillModal'
 import ReceiptModal from './ReceiptModal'
+import { ConnectionBanner, ErrorBoundary } from './ErrorScreens'
 import { useLanguage } from '../context/LanguageContext'
 import { useStore } from '../store/useStore'
 import { useGlobalScanListener } from '../hooks/useScanListener'
@@ -58,7 +59,7 @@ export default function Layout({ children }) {
   return (
     <>
     <div className="relative min-h-screen overflow-x-hidden bg-bg text-text print:hidden">
-      <aside className="rail fixed inset-y-0 left-0 z-30 hidden w-[232px] p-3 lg:block">
+      <aside className="rail fixed inset-y-0 left-0 z-30 hidden w-[256px] p-3 lg:block">
         <Sidebar />
       </aside>
 
@@ -94,8 +95,10 @@ export default function Layout({ children }) {
         )}
       </AnimatePresence>
 
-      <main className="px-4 py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:ml-[232px] lg:px-8 lg:py-8 lg:pb-8">
-        <div className="mx-auto max-w-6xl">{children}</div>
+      <main className="px-4 py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:ml-[256px] lg:px-8 lg:py-8 lg:pb-8">
+        <div className="mx-auto max-w-6xl"><ConnectionBanner />
+          <ErrorBoundary>{children}</ErrorBoundary>
+        </div>
       </main>
 
       <MobileTabBar onOpenMore={() => setMobileOpen(true)} />

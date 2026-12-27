@@ -55,7 +55,7 @@ export default function AddCustomerModal({ customer, onClose, onSaved }) {
   }
 
   const inputClass =
-    'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent'
+    'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent'
 
   return createPortal(
     <motion.div
@@ -74,7 +74,7 @@ export default function AddCustomerModal({ customer, onClose, onSaved }) {
         className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover sm:max-w-[440px] sm:rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h2 className="text-[15px] font-semibold">{isEdit ? 'Edit retailer' : 'Add retailer'}</h2>
+          <h2 className="text-[17px] font-semibold">{isEdit ? 'Edit retailer' : 'Add retailer'}</h2>
           <button
             type="button"
             onClick={onClose}
@@ -108,7 +108,7 @@ export default function AddCustomerModal({ customer, onClose, onSaved }) {
 
             {isTopTierCustomers && (
               <div className="flex flex-col gap-1.5">
-                <span className="text-[11.5px] font-medium text-muted">
+                <span className="text-[14px] font-medium text-muted">
                   Marketing member
                 </span>
                 <select
@@ -127,7 +127,7 @@ export default function AddCustomerModal({ customer, onClose, onSaved }) {
             )}
 
             {isMarketingMember && !isEdit && (
-              <p className="text-[12px] text-muted">This retailer will be added to your book.</p>
+              <p className="text-[14px] text-muted">This retailer will be added to your book.</p>
             )}
 
             <textarea
@@ -137,7 +137,7 @@ export default function AddCustomerModal({ customer, onClose, onSaved }) {
               rows={3}
               className={`${inputClass} resize-none`}
             />
-            {error && <p className="text-[13px] text-danger">{error}</p>}
+            {error && <p className="text-[15px] text-danger">{error}</p>}
           </div>
 
           <div className="flex justify-end gap-2.5 border-t border-border px-5 py-4">

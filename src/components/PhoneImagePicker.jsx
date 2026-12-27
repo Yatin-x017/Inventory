@@ -50,7 +50,7 @@ export default function PhoneImagePicker({ value, onChange }) {
   }
 
   const inputClass =
-    'rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent w-full'
+    'rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent w-full'
 
   return (
     <div className="flex flex-col gap-2">
@@ -63,7 +63,7 @@ export default function PhoneImagePicker({ value, onChange }) {
             className="h-16 w-12 shrink-0 rounded-lg object-contain"
             onError={(e) => { e.target.style.display = 'none' }}
           />
-          <p className="min-w-0 flex-1 truncate text-[12px] text-muted">{value}</p>
+          <p className="min-w-0 flex-1 truncate text-[14px] text-muted">{value}</p>
           <button
             type="button"
             onClick={() => onChange('')}
@@ -73,7 +73,7 @@ export default function PhoneImagePicker({ value, onChange }) {
           </button>
         </div>
       ) : (
-        <div className="flex items-center gap-2 rounded-xl border border-dashed border-border bg-bg px-3 py-3 text-[12.5px] text-muted">
+        <div className="flex items-center gap-2 rounded-xl border border-dashed border-border bg-bg px-3 py-3 text-[14px] text-muted">
           <ImageOff size={14} className="shrink-0" />
           <span>No image selected</span>
         </div>
@@ -91,13 +91,13 @@ export default function PhoneImagePicker({ value, onChange }) {
         type="button"
         onClick={() => fileInputRef.current?.click()}
         disabled={uploading}
-        className="flex items-center justify-center gap-1.5 rounded-lg border border-border bg-bg px-3 py-2.5 text-[13px] font-medium text-text transition-colors hover:border-accent hover:bg-accent-soft disabled:opacity-50"
+        className="flex items-center justify-center gap-1.5 rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] font-medium text-text transition-colors hover:border-accent hover:bg-accent-soft disabled:opacity-50"
       >
         {uploading ? <Loader size={14} className="animate-spin" /> : <Upload size={14} />}
         {uploading ? 'Uploading…' : 'Upload image'}
       </button>
 
-      <div className="flex items-center gap-2 text-[11px] text-muted">
+      <div className="flex items-center gap-2 text-[14px] text-muted">
         <div className="h-px flex-1 bg-border" />
         or
         <div className="h-px flex-1 bg-border" />
@@ -116,7 +116,7 @@ export default function PhoneImagePicker({ value, onChange }) {
       </div>
 
       {error && (
-        <p className="rounded-lg bg-warning-soft/30 px-3 py-2 text-[12.5px] font-medium text-warning">
+        <p className="rounded-lg bg-warning-soft/30 px-3 py-2 text-[14px] font-medium text-warning">
           {error}
         </p>
       )}

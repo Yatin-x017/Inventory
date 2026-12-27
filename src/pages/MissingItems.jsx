@@ -1,3 +1,4 @@
+import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { ClipboardList, Send } from 'lucide-react'
@@ -68,7 +69,7 @@ export default function MissingItems() {
   return (
     <div>
       <h1 className="text-[22px] font-semibold tracking-tight">Missing Items</h1>
-      <p className="mt-1 text-[13px] text-muted">Log items customers asked for that weren't in stock.</p>
+      <p className="mt-1 text-[15px] text-muted">Log items customers asked for that weren't in stock.</p>
 
       <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 shadow-card sm:flex-row">
         <input
@@ -76,21 +77,21 @@ export default function MissingItems() {
           placeholder="Item name"
           value={itemName}
           onChange={(e) => setItemName(e.target.value)}
-          className="flex-1 rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none placeholder:text-muted focus:border-accent"
+          className="flex-1 rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none placeholder:text-muted focus:border-accent"
         />
         <input
           type="text"
           placeholder="Notes (optional)"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="flex-1 rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none placeholder:text-muted focus:border-accent"
+          className="flex-1 rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none placeholder:text-muted focus:border-accent"
         />
         <Button type="submit">
           <Send size={14} /> Log it
         </Button>
       </form>
 
-      {loading && <p className="mt-6 text-[13px] text-muted">Loading…</p>}
+      {loading && <Skeleton />}
 
       {!loading && entries.length === 0 && (
         <div className="mt-6">
@@ -101,9 +102,9 @@ export default function MissingItems() {
       {entries.length > 0 && (
         <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
           <div className="max-h-[560px] overflow-auto">
-            <table className="w-full border-collapse text-[13px]">
+            <table className="w-full border-collapse text-[15px]">
               <thead className="sticky top-0 bg-surface">
-                <tr className="border-b border-border text-left text-[12px] text-muted">
+                <tr className="border-b border-border text-left text-[14px] text-muted">
                   <th className="px-4 py-3 font-medium">Item</th>
                   <th className="px-4 py-3 font-medium">Notes</th>
                   <th className="px-4 py-3 font-medium">Logged by</th>
@@ -128,7 +129,7 @@ export default function MissingItems() {
                         <select
                           value={entry.status}
                           onChange={(e) => updateStatus(entry.id, e.target.value)}
-                          className="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[12.5px]"
+                          className="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[14px]"
                         >
                           <option value="pending">Pending</option>
                           <option value="sourced">Sourced</option>

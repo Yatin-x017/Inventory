@@ -1,3 +1,4 @@
+import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Truck, Plus, Search, Wallet, Receipt, TrendingUp } from 'lucide-react'
@@ -45,7 +46,7 @@ export default function Suppliers() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-[22px] font-semibold tracking-tight">Suppliers</h1>
-          <p className="mt-1 text-[13.5px] text-muted">
+          <p className="mt-1 text-[15px] text-muted">
             Per-supplier ledgers — import daily transaction reports and track totals.
           </p>
         </div>
@@ -72,11 +73,11 @@ export default function Suppliers() {
           placeholder="Search by supplier name or category…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent"
+          className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent"
         />
       </div>
 
-      {loading && <p className="text-[13px] text-muted">Loading suppliers…</p>}
+      {loading && <Skeleton />}
 
       {!loading && filtered.length === 0 && (
         <EmptyState
@@ -112,18 +113,18 @@ export default function Suppliers() {
                     <Truck size={17} />
                   </div>
                   <div className="min-w-0">
-                    <div className="truncate text-[14px] font-semibold">{s.name}</div>
-                    {s.category && <div className="truncate text-[11.5px] text-muted">{s.category}</div>}
+                    <div className="truncate text-[16px] font-semibold">{s.name}</div>
+                    {s.category && <div className="truncate text-[14px] text-muted">{s.category}</div>}
                   </div>
                 </div>
               </div>
-              <div className="flex items-center justify-between border-t border-border pt-3 text-[12.5px]">
+              <div className="flex items-center justify-between border-t border-border pt-3 text-[14px]">
                 <span className="text-muted">{s.txn_count} txns</span>
                 <span className="flex items-center gap-1 font-semibold">
                   <TrendingUp size={13} className="text-accent" /> {formatMoney(s.total_net_amount)}
                 </span>
               </div>
-              <div className="text-[11.5px] text-muted">Last activity: {formatDate(s.last_txn_date)}</div>
+              <div className="text-[14px] text-muted">Last activity: {formatDate(s.last_txn_date)}</div>
             </button>
           ))}
         </div>

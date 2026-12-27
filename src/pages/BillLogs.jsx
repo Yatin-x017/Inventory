@@ -1,3 +1,4 @@
+import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { History, Search, Receipt as ReceiptIcon, IndianRupee, FileText, FileCheck2, FileCog, Download, Upload, Trash2 } from 'lucide-react'
@@ -177,7 +178,7 @@ export default function BillLogs() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-[22px] font-semibold tracking-tight">Bill Logs</h1>
-          <p className="mt-1 text-[13.5px] text-muted">
+          <p className="mt-1 text-[15px] text-muted">
             Every non-voided sale handed out in the past year.
           </p>
         </div>
@@ -225,31 +226,31 @@ export default function BillLogs() {
             placeholder="Search by customer name, phone, or invoice number…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent"
+            className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent"
           />
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
           <div className="flex-1">
-            <label className="mb-1 block px-0.5 text-[11.5px] font-medium text-muted">
+            <label className="mb-1 block px-0.5 text-[14px] font-medium text-muted">
               Filter by Month
             </label>
             <input
               type="month"
               value={filterMonth}
               onChange={(e) => setFilterMonth(e.target.value)}
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-[13.5px] outline-none transition-colors focus:border-accent"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-[15px] outline-none transition-colors focus:border-accent"
             />
           </div>
           <div className="flex-1">
-            <label className="mb-1 block px-0.5 text-[11.5px] font-medium text-muted">
+            <label className="mb-1 block px-0.5 text-[14px] font-medium text-muted">
               Filter by Date
             </label>
             <input
               type="date"
               value={filterDate}
               onChange={(e) => setFilterDate(e.target.value)}
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-[13.5px] outline-none transition-colors focus:border-accent"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-[15px] outline-none transition-colors focus:border-accent"
             />
           </div>
           {(filterMonth || filterDate) && (
@@ -259,7 +260,7 @@ export default function BillLogs() {
                   setFilterMonth('')
                   setFilterDate('')
                 }}
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-[13px] font-medium text-muted transition-colors hover:border-accent hover:text-accent"
+                className="rounded-lg border border-border bg-surface px-3 py-2 text-[15px] font-medium text-muted transition-colors hover:border-accent hover:text-accent"
               >
                 Clear Filters
               </button>
@@ -268,7 +269,7 @@ export default function BillLogs() {
         </div>
       </div>
 
-      {billLogsLoading && <p className="text-[13px] text-muted">Loading…</p>}
+      {billLogsLoading && <Skeleton />}
 
       {!billLogsLoading && filtered.length === 0 && (
         <EmptyState
@@ -291,10 +292,10 @@ export default function BillLogs() {
               style={{ animationDelay: `${Math.min(i, 8) * 30}ms` }}
             >
               <div className="min-w-0">
-                <div className="truncate text-[14px] font-medium">
+                <div className="truncate text-[16px] font-medium">
                   {b.customer_name?.trim() || 'Walk-in customer'}
                 </div>
-                <div className="truncate text-[12.5px] text-muted">
+                <div className="truncate text-[14px] text-muted">
                   {b.invoice_number && `${b.invoice_number} · `}
                   {(b.bill_items ?? []).length} item{(b.bill_items ?? []).length === 1 ? '' : 's'}
                   {b.payment_method ? ` · ${b.payment_method.toUpperCase()}` : ''}
@@ -303,7 +304,7 @@ export default function BillLogs() {
               </div>
 
               <div className="flex shrink-0 flex-wrap items-center gap-2">
-                <span className="text-[13.5px] font-semibold">{formatMoney(b.total)}</span>
+                <span className="text-[15px] font-semibold">{formatMoney(b.total)}</span>
                 {b.due_amount > 0 && <Badge tone="warning">{formatMoney(b.due_amount)} due</Badge>}
                 {b.email_status === 'sent' && <Badge tone="success">Emailed</Badge>}
                 {b.email_status === 'pending' && <Badge tone="warning">Sending…</Badge>}
@@ -314,7 +315,7 @@ export default function BillLogs() {
                       <button
                         onClick={() => handleResendEmail(b)}
                         disabled={resendingId === b.id}
-                        className="rounded-md px-2 py-1 text-[11.5px] font-medium text-accent hover:bg-accent-soft disabled:opacity-50"
+                        className="rounded-md px-2 py-1 text-[14px] font-medium text-accent hover:bg-accent-soft disabled:opacity-50"
                       >
                         {resendingId === b.id ? 'Sending…' : 'Send Again'}
                       </button>
@@ -326,7 +327,7 @@ export default function BillLogs() {
                     onClick={() => handleViewOriginalPdf(b)}
                     disabled={pdfLoadingId === b.id}
                     title="Opens the exact PDF printed/emailed at sale time"
-                    className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11.5px] font-medium text-accent hover:bg-accent-soft disabled:opacity-50"
+                    className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[14px] font-medium text-accent hover:bg-accent-soft disabled:opacity-50"
                   >
                     <FileCheck2 size={13} /> {pdfLoadingId === b.id ? 'Opening…' : 'Original PDF'}
                   </button>
@@ -336,14 +337,14 @@ export default function BillLogs() {
                     onClick={() => handleGeneratePdf(b)}
                     disabled={generatingPdfId === b.id}
                     title="The PDF wasn't saved at checkout time — generate one now from this bill's details"
-                    className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11.5px] font-medium text-muted hover:bg-accent-soft hover:text-accent disabled:opacity-50"
+                    className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[14px] font-medium text-muted hover:bg-accent-soft hover:text-accent disabled:opacity-50"
                   >
                     <FileCog size={13} /> {generatingPdfId === b.id ? 'Generating…' : 'Generate PDF'}
                   </button>
                 )}
                 <button
                   onClick={() => setReceipt(billToReceipt(b))}
-                  className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11.5px] font-medium text-accent hover:bg-accent-soft"
+                  className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[14px] font-medium text-accent hover:bg-accent-soft"
                 >
                   <ReceiptIcon size={13} /> View
                 </button>

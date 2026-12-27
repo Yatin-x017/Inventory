@@ -1,3 +1,4 @@
+import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useState, Fragment } from 'react'
 import { toast } from 'sonner'
 import { MoreHorizontal, Plus, Trash2, MapPin, Package, Smartphone, X, Check, Pencil, ChevronDown, ChevronRight, Layers } from 'lucide-react'
@@ -188,7 +189,7 @@ export default function ManageInventory() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-[22px] font-semibold tracking-tight">Manage inventory</h1>
-          <p className="mt-1 text-[13px] text-muted">
+          <p className="mt-1 text-[15px] text-muted">
             {productGroups.reduce((s, g) => s + g.inStock, 0)} serialized unit{productGroups.reduce((s, g) => s + g.inStock, 0) === 1 ? '' : 's'} in stock ·{' '}
             {items.length} other item{items.length === 1 ? '' : 's'} on record
           </p>
@@ -203,7 +204,7 @@ export default function ManageInventory() {
         </div>
       </div>
 
-      {loading && <p className="text-[13px] text-muted">Loading…</p>}
+      {loading && <Skeleton />}
 
       {brands.length > 0 && (
         <div className="mb-5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by brand">
@@ -214,26 +215,26 @@ export default function ManageInventory() {
               aria-pressed={active === b.key}
               onClick={() => setActive(b.key)}
               title={b.key ? `Ctrl or Alt + ${b.label[0].toUpperCase()}` : 'Esc'}
-              className={`rounded-md border px-3 py-1.5 text-[12.5px] font-medium ${
+              className={`rounded-md border px-3 py-1.5 text-[14px] font-medium ${
                 active === b.key ? 'border-text bg-text text-surface' : 'border-border bg-surface text-muted hover:text-text'
               }`}
             >
               {b.label}
             </button>
           ))}
-          <span className="ml-2 hidden text-[12px] text-muted lg:inline">Ctrl + first letter picks a brand, Esc shows all</span>
+          <span className="ml-2 hidden text-[14px] text-muted lg:inline">Ctrl + first letter picks a brand, Esc shows all</span>
         </div>
       )}
 
       {!loading && shownGroups.length > 0 && (
         <div className="mb-8">
-          <h2 className="mb-3 text-[13.5px] font-semibold text-muted">Serialized products (IMEI / Serial tracked)</h2>
+          <h2 className="mb-3 text-[15px] font-semibold text-muted">Serialized products (IMEI / Serial tracked)</h2>
 
           {/* Desktop table */}
           <div className="hidden overflow-hidden rounded-2xl border border-border bg-surface shadow-card md:block">
-            <table className="w-full border-collapse text-[13px]">
+            <table className="w-full border-collapse text-[15px]">
               <thead>
-                <tr className="border-b border-border text-left text-[12px] text-muted">
+                <tr className="border-b border-border text-left text-[14px] text-muted">
                   <th className="px-4 py-3 font-medium" />
                   <th className="px-4 py-3 font-medium">Product</th>
                   <th className="px-4 py-3 font-medium">Category</th>
@@ -262,7 +263,7 @@ export default function ManageInventory() {
                         <td className="px-4 py-3 text-muted capitalize">{product.category.replace(/_/g, ' ')}</td>
                         <td className="px-4 py-3">{formatMoney(product.price)}</td>
                         <td className="px-4 py-3">
-                          <span className={`rounded-md px-2 py-0.5 text-[11.5px] font-medium ${STATUS_STYLES.in_stock}`}>{inStock}</span>
+                          <span className={`rounded-md px-2 py-0.5 text-[14px] font-medium ${STATUS_STYLES.in_stock}`}>{inStock}</span>
                         </td>
                         <td className="px-4 py-3 text-muted">{sold}</td>
                         <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
@@ -279,7 +280,7 @@ export default function ManageInventory() {
                         <tr className="border-b border-border/70 bg-bg/40">
                           <td colSpan={7} className="px-4 py-3">
                             <div className="flex flex-col gap-1.5">
-                              {units.length === 0 && <p className="text-[12.5px] text-muted">No units yet.</p>}
+                              {units.length === 0 && <p className="text-[14px] text-muted">No units yet.</p>}
                               {units.map((unit) => {
                                 const ids = identifiersOf(unit)
                                 return (
@@ -287,7 +288,7 @@ export default function ManageInventory() {
                                     key={unit.id}
                                     className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-surface px-3 py-2"
                                   >
-                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[12.5px]">
+                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[14px]">
                                       {ids.imei1 && <span>IMEI 1: <span className="font-medium">{ids.imei1}</span></span>}
                                       {ids.imei2 && <span className="text-muted">IMEI 2: {ids.imei2}</span>}
                                       {ids.serial && <span className="text-muted">Serial: {ids.serial}</span>}
@@ -298,7 +299,7 @@ export default function ManageInventory() {
                                       )}
                                     </div>
                                     <div className="flex items-center gap-2">
-                                      <span className={`rounded-md px-2 py-0.5 text-[11px] font-medium capitalize ${STATUS_STYLES[unit.status] ?? 'bg-bg text-muted'}`}>
+                                      <span className={`rounded-md px-2 py-0.5 text-[14px] font-medium capitalize ${STATUS_STYLES[unit.status] ?? 'bg-bg text-muted'}`}>
                                         {unit.status}
                                       </span>
                                       <button
@@ -344,10 +345,10 @@ export default function ManageInventory() {
                     <div className="flex items-start gap-2">
                       <Smartphone size={16} className="mt-0.5 shrink-0 text-accent" />
                       <div>
-                        <div className="text-[14px] font-semibold">
+                        <div className="text-[16px] font-semibold">
                           {product.brand} {product.model} {product.color}
                         </div>
-                        <div className="text-[12.5px] text-muted">
+                        <div className="text-[14px] text-muted">
                           {formatMoney(product.price)} · {inStock} in stock · {sold} sold
                         </div>
                       </div>
@@ -361,7 +362,7 @@ export default function ManageInventory() {
                         return (
                           <div key={unit.id} className="rounded-lg border border-border p-2">
                             <div className="flex items-center justify-between">
-                              <span className={`rounded-md px-1.5 py-0.5 text-[10.5px] font-medium capitalize ${STATUS_STYLES[unit.status] ?? 'bg-bg text-muted'}`}>
+                              <span className={`rounded-md px-1.5 py-0.5 text-[14px] font-medium capitalize ${STATUS_STYLES[unit.status] ?? 'bg-bg text-muted'}`}>
                                 {unit.status}
                               </span>
                               <div className="flex items-center gap-1">
@@ -378,7 +379,7 @@ export default function ManageInventory() {
                                 )}
                               </div>
                             </div>
-                            <div className="mt-1 flex flex-col gap-0.5 text-[12px] text-muted">
+                            <div className="mt-1 flex flex-col gap-0.5 text-[14px] text-muted">
                               {ids.imei1 && <span>IMEI 1: {ids.imei1}</span>}
                               {ids.imei2 && <span>IMEI 2: {ids.imei2}</span>}
                               {ids.serial && <span>Serial: {ids.serial}</span>}
@@ -388,7 +389,7 @@ export default function ManageInventory() {
                       })}
                       <button
                         onClick={() => handleDeleteProduct(group)}
-                        className="mt-1 self-start text-[12px] font-medium text-danger"
+                        className="mt-1 self-start text-[14px] font-medium text-danger"
                       >
                         Delete product
                       </button>
@@ -401,7 +402,7 @@ export default function ManageInventory() {
         </div>
       )}
 
-      <h2 className="mb-3 text-[13.5px] font-semibold text-muted">Other items</h2>
+      <h2 className="mb-3 text-[15px] font-semibold text-muted">Other items</h2>
 
       {!loading && items.length === 0 && (
         <EmptyState
@@ -421,9 +422,9 @@ export default function ManageInventory() {
           {/* Desktop table */}
           <div className="hidden overflow-hidden rounded-2xl border border-border bg-surface shadow-card md:block">
             <div className="max-h-[640px] overflow-auto">
-              <table className="w-full border-collapse text-[13px]">
+              <table className="w-full border-collapse text-[15px]">
                 <thead className="sticky top-0 z-10 bg-surface">
-                  <tr className="border-b border-border text-left text-[12px] text-muted">
+                  <tr className="border-b border-border text-left text-[14px] text-muted">
                     <th className="px-4 py-3 font-medium">Name</th>
                     <th className="px-4 py-3 font-medium">Brand</th>
                     <th className="px-4 py-3 font-medium">SKU</th>
@@ -459,7 +460,7 @@ export default function ManageInventory() {
                                     className="flex items-center gap-1 rounded-md border border-accent bg-accent-soft px-1.5 py-0.5"
                                   >
                                     <MapPin size={10} className="text-accent" />
-                                    <span className="text-[11.5px] font-medium text-accent">
+                                    <span className="text-[14px] font-medium text-accent">
                                       {l.locations?.label}
                                     </span>
                                     <input
@@ -469,7 +470,7 @@ export default function ManageInventory() {
                                       value={qtyEdit.value}
                                       onChange={(e) => setQtyEdit({ ...qtyEdit, value: e.target.value })}
                                       onKeyDown={(e) => e.key === 'Enter' && handleSaveQty()}
-                                      className="w-12 rounded border border-border bg-surface px-1 py-0.5 text-[11.5px]"
+                                      className="w-12 rounded border border-border bg-surface px-1 py-0.5 text-[14px]"
                                     />
                                     <button
                                       onClick={handleSaveQty}
@@ -501,7 +502,7 @@ export default function ManageInventory() {
                                   onClick={() =>
                                     setQtyEdit({ itemId: item.id, locationId: locId, value: l.quantity })
                                   }
-                                  className="group flex items-center gap-1 rounded-md bg-accent-soft px-2 py-0.5 text-[11.5px] font-medium text-accent transition-colors hover:bg-accent hover:text-white"
+                                  className="group flex items-center gap-1 rounded-md bg-accent-soft px-2 py-0.5 text-[14px] font-medium text-accent transition-colors hover:bg-accent hover:text-white"
                                   title="Click to edit quantity"
                                 >
                                   <MapPin size={10} />
@@ -517,7 +518,7 @@ export default function ManageInventory() {
                             {(item.item_tags ?? []).map((t, i) => (
                               <span
                                 key={i}
-                                className="group flex items-center gap-1 rounded-md bg-bg px-2 py-0.5 text-[12px] font-medium text-text"
+                                className="group flex items-center gap-1 rounded-md bg-bg px-2 py-0.5 text-[14px] font-medium text-text"
                               >
                                 {t.tags?.name}
                                 <button
@@ -537,7 +538,7 @@ export default function ManageInventory() {
                                 onChange={(e) => setTagInput(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && handleAddTag(item.id)}
                                 onBlur={() => handleAddTag(item.id)}
-                                className="w-28 rounded-md border border-accent bg-surface px-2 py-0.5 text-[12px] outline-none"
+                                className="w-28 rounded-md border border-accent bg-surface px-2 py-0.5 text-[14px] outline-none"
                               />
                             ) : (
                               <button
@@ -568,7 +569,7 @@ export default function ManageInventory() {
                                     setEditingItem(item)
                                     setOpenRow(null)
                                   }}
-                                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] hover:bg-accent-soft hover:text-accent"
+                                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-[15px] hover:bg-accent-soft hover:text-accent"
                                 >
                                   <Pencil size={14} /> Edit details
                                 </button>
@@ -577,7 +578,7 @@ export default function ManageInventory() {
                                     setLocationDraftFor(locationDraftFor === item.id ? null : item.id)
                                     setOpenRow(null)
                                   }}
-                                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] hover:bg-accent-soft hover:text-accent"
+                                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-[15px] hover:bg-accent-soft hover:text-accent"
                                 >
                                   <MapPin size={14} /> Add location
                                 </button>
@@ -586,7 +587,7 @@ export default function ManageInventory() {
                                     handleDelete(item)
                                     setOpenRow(null)
                                   }}
-                                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-danger hover:bg-danger-soft"
+                                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-[15px] text-danger hover:bg-danger-soft"
                                 >
                                   <Trash2 size={14} /> Delete
                                 </button>
@@ -602,7 +603,7 @@ export default function ManageInventory() {
                               <select
                                 value={draft.type}
                                 onChange={(e) => setDraft({ ...draft, type: e.target.value })}
-                                className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[13px]"
+                                className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[15px]"
                               >
                                 {LOCATION_TYPES.map((t) => (
                                   <option key={t} value={t}>
@@ -614,14 +615,14 @@ export default function ManageInventory() {
                                 placeholder="Label, e.g. Rack 16"
                                 value={draft.label}
                                 onChange={(e) => setDraft({ ...draft, label: e.target.value })}
-                                className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[13px]"
+                                className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[15px]"
                               />
                               <input
                                 type="number"
                                 min="1"
                                 value={draft.quantity}
                                 onChange={(e) => setDraft({ ...draft, quantity: e.target.value })}
-                                className="w-20 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[13px]"
+                                className="w-20 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[15px]"
                               />
                               <Button onClick={() => handleAddLocation(item.id)}>Save</Button>
                               <Button variant="secondary" onClick={() => setLocationDraftFor(null)}>
@@ -644,8 +645,8 @@ export default function ManageInventory() {
               <div key={item.id} className="rounded-2xl border border-border bg-surface p-4 shadow-card">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="text-[14px] font-semibold">{item.name}</div>
-                    <div className="text-[12.5px] text-muted">{item.brand || '—'} {item.sku && `· ${item.sku}`}</div>
+                    <div className="text-[16px] font-semibold">{item.name}</div>
+                    <div className="text-[14px] text-muted">{item.brand || '—'} {item.sku && `· ${item.sku}`}</div>
                   </div>
                   <div className="flex items-center gap-1">
                     <button
@@ -679,7 +680,7 @@ export default function ManageInventory() {
                             value={qtyEdit.value}
                             onChange={(e) => setQtyEdit({ ...qtyEdit, value: e.target.value })}
                             onKeyDown={(e) => e.key === 'Enter' && handleSaveQty()}
-                            className="w-12 rounded border border-border bg-surface px-1 py-0.5 text-[11.5px]"
+                            className="w-12 rounded border border-border bg-surface px-1 py-0.5 text-[14px]"
                           />
                           <button onClick={handleSaveQty} className="rounded p-0.5 text-success">
                             <Check size={12} />
@@ -700,7 +701,7 @@ export default function ManageInventory() {
                       <button
                         key={i}
                         onClick={() => setQtyEdit({ itemId: item.id, locationId: locId, value: l.quantity })}
-                        className="flex items-center gap-1 rounded-md bg-accent-soft px-2 py-0.5 text-[11.5px] font-medium text-accent"
+                        className="flex items-center gap-1 rounded-md bg-accent-soft px-2 py-0.5 text-[14px] font-medium text-accent"
                       >
                         <MapPin size={10} />
                         {l.locations?.label} ×{l.quantity}
@@ -712,7 +713,7 @@ export default function ManageInventory() {
                   {(item.item_tags ?? []).map((t, i) => (
                     <span
                       key={i}
-                      className="flex items-center gap-1 rounded-md bg-bg px-2 py-0.5 text-[12px] font-medium text-text"
+                      className="flex items-center gap-1 rounded-md bg-bg px-2 py-0.5 text-[14px] font-medium text-text"
                     >
                       {t.tags?.name}
                       <button onClick={() => handleRemoveTag(item.id, t.tags?.id)} className="text-muted">
@@ -728,7 +729,7 @@ export default function ManageInventory() {
                       onChange={(e) => setTagInput(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleAddTag(item.id)}
                       onBlur={() => handleAddTag(item.id)}
-                      className="w-24 rounded-md border border-accent bg-surface px-2 py-0.5 text-[12px] outline-none"
+                      className="w-24 rounded-md border border-accent bg-surface px-2 py-0.5 text-[14px] outline-none"
                     />
                   ) : (
                     <button
@@ -744,7 +745,7 @@ export default function ManageInventory() {
                 </div>
                 <button
                   onClick={() => setLocationDraftFor(locationDraftFor === item.id ? null : item.id)}
-                  className="mt-3 text-[12.5px] font-medium text-accent"
+                  className="mt-3 text-[14px] font-medium text-accent"
                 >
                   + Add location
                 </button>
@@ -753,7 +754,7 @@ export default function ManageInventory() {
                     <select
                       value={draft.type}
                       onChange={(e) => setDraft({ ...draft, type: e.target.value })}
-                      className="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[13px]"
+                      className="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[15px]"
                     >
                       {LOCATION_TYPES.map((t) => (
                         <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)}</option>
@@ -763,14 +764,14 @@ export default function ManageInventory() {
                       placeholder="Label"
                       value={draft.label}
                       onChange={(e) => setDraft({ ...draft, label: e.target.value })}
-                      className="min-w-0 flex-1 rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[13px]"
+                      className="min-w-0 flex-1 rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[15px]"
                     />
                     <input
                       type="number"
                       min="1"
                       value={draft.quantity}
                       onChange={(e) => setDraft({ ...draft, quantity: e.target.value })}
-                      className="w-16 rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[13px]"
+                      className="w-16 rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[15px]"
                     />
                     <Button className="w-full" onClick={() => handleAddLocation(item.id)}>Save location</Button>
                   </div>

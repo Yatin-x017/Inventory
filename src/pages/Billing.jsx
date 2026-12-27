@@ -1,3 +1,4 @@
+import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
 import {
   Search,
@@ -259,7 +260,7 @@ export default function Billing() {
     <div className="flex flex-col gap-6 print:hidden">
       <div>
         <h1 className="text-[22px] font-semibold tracking-tight">Billing</h1>
-        <p className="mt-1 text-[13.5px] text-muted">Ring up a sale and print a receipt.</p>
+        <p className="mt-1 text-[15px] text-muted">Ring up a sale and print a receipt.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.3fr_1fr]">
@@ -272,14 +273,14 @@ export default function Billing() {
               placeholder="Search items by name, SKU, or brand…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent"
+              className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent"
             />
           </div>
 
           {query.trim() && (
             <div className="flex flex-col gap-2">
               {results.length === 0 && (
-                <p className="px-1 text-[13px] text-muted">No items match "{query}".</p>
+                <p className="px-1 text-[15px] text-muted">No items match "{query}".</p>
               )}
               {results.map((result) => {
                 if (result.kind === 'serialized') {
@@ -300,18 +301,18 @@ export default function Billing() {
                           <Package size={16} />
                         </span>
                         <div className="min-w-0">
-                          <div className="truncate text-[13.5px] font-medium">{label}</div>
-                          <div className="text-[12px] text-muted">
+                          <div className="truncate text-[15px] font-medium">{label}</div>
+                          <div className="text-[14px] text-muted">
                             {stock > 0 ? `${stock} in stock · IMEI/serial` : 'Out of stock'}
                           </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-[13.5px] font-semibold">{formatMoney(product?.price)}</span>
+                        <span className="text-[15px] font-semibold">{formatMoney(product?.price)}</span>
                         <button
                           onClick={() => addSerializedToCart(product, units)}
                           disabled={outOfStock}
-                          className="flex items-center gap-1 rounded-lg bg-accent px-2.5 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="flex items-center gap-1 rounded-lg bg-accent px-2.5 py-1.5 text-[14px] font-medium text-white transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50"
                           title="Add to cart"
                         >
                           <ShoppingCart size={13} />
@@ -320,7 +321,7 @@ export default function Billing() {
                         <button
                           onClick={() => openQuickBill(query)}
                           disabled={outOfStock}
-                          className="flex items-center gap-1 rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[12px] font-medium text-muted transition-colors hover:border-accent/40 hover:text-text disabled:cursor-not-allowed disabled:opacity-50"
+                          className="flex items-center gap-1 rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[14px] font-medium text-muted transition-colors hover:border-accent/40 hover:text-text disabled:cursor-not-allowed disabled:opacity-50"
                           title="Quick bill (single item)"
                         >
                           <Zap size={13} />
@@ -345,15 +346,15 @@ export default function Billing() {
                         <Package size={16} />
                       </span>
                       <div>
-                        <div className="text-[13.5px] font-medium">{item.name}</div>
-                        <div className="text-[12px] text-muted">
+                        <div className="text-[15px] font-medium">{item.name}</div>
+                        <div className="text-[14px] text-muted">
                           {item.brand ? `${item.brand} · ` : ''}
                           {stock > 0 ? `${stock} in stock` : 'Out of stock'}
                         </div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[13.5px] font-semibold">{formatMoney(item.price)}</span>
+                      <span className="text-[15px] font-semibold">{formatMoney(item.price)}</span>
                       <Plus size={15} className="text-accent" />
                     </div>
                   </button>
@@ -363,17 +364,17 @@ export default function Billing() {
           )}
 
           {!query.trim() && (
-            <div className="rounded-xl border border-dashed border-border bg-surface/60 px-4 py-10 text-center text-[13px] text-muted">
+            <div className="rounded-xl border border-dashed border-border bg-surface/60 px-4 py-10 text-center text-[15px] text-muted">
               Start typing to find an item and add it to the cart.
             </div>
           )}
 
           {/* Recent sales */}
           <div className="mt-2">
-            <h2 className="mb-2 text-[13.5px] font-semibold">Recent Sales</h2>
-            {billsLoading && <p className="text-[13px] text-muted">Loading…</p>}
+            <h2 className="mb-2 text-[15px] font-semibold">Recent Sales</h2>
+            {billsLoading && <Skeleton />}
             {!billsLoading && bills.length === 0 && (
-              <p className="text-[13px] text-muted">No sales recorded yet.</p>
+              <p className="text-[15px] text-muted">No sales recorded yet.</p>
             )}
             <div className="flex flex-col gap-2">
               {bills.slice(0, 10).map((b) => {
@@ -390,10 +391,10 @@ export default function Billing() {
                     }`}
                   >
                     <div>
-                      <div className="text-[13px] font-medium">
+                      <div className="text-[15px] font-medium">
                         {b.customer_name?.trim() || 'Walk-in customer'}
                       </div>
-                      <div className="text-[12px] text-muted">
+                      <div className="text-[14px] text-muted">
                         {(b.bill_items ?? []).length} item
                         {(b.bill_items ?? []).length === 1 ? '' : 's'}
                         {b.payment_method ? ` · ${b.payment_method.toUpperCase()}` : ''}
@@ -404,7 +405,7 @@ export default function Billing() {
                       {isVoid ? (
                         <Badge tone="neutral">Voided</Badge>
                       ) : (
-                        <span className="text-[13.5px] font-semibold">{formatMoney(b.total ?? lineTotal)}</span>
+                        <span className="text-[15px] font-semibold">{formatMoney(b.total ?? lineTotal)}</span>
                       )}
                       {!isVoid && b.due_amount > 0 && (
                         <Badge tone="warning">{formatMoney(b.due_amount)} due</Badge>
@@ -418,7 +419,7 @@ export default function Billing() {
                             <button
                               onClick={() => handleResendEmail(b)}
                               disabled={resendingId === b.id}
-                              className="rounded-md px-2 py-1 text-[11.5px] font-medium text-accent hover:bg-accent-soft disabled:opacity-50"
+                              className="rounded-md px-2 py-1 text-[14px] font-medium text-accent hover:bg-accent-soft disabled:opacity-50"
                             >
                               {resendingId === b.id ? 'Sending…' : 'Send Again'}
                             </button>
@@ -446,7 +447,7 @@ export default function Billing() {
         <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-card lg:sticky lg:top-4 lg:h-fit">
           <div className="flex items-center gap-2">
             <ShoppingCart size={16} className="text-accent" />
-            <h2 className="text-[14.5px] font-semibold">Cart</h2>
+            <h2 className="text-[16px] font-semibold">Cart</h2>
             {cart.length > 0 && <Badge tone="accent">{cart.length}</Badge>}
           </div>
 
@@ -458,10 +459,10 @@ export default function Billing() {
                 <div key={l.item_id} className="rounded-xl border border-border p-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="truncate text-[13px] font-medium">{l.item_name}</div>
-                      <div className="text-[11.5px] text-muted">{l.location_label}</div>
+                      <div className="truncate text-[15px] font-medium">{l.item_name}</div>
+                      <div className="text-[14px] text-muted">{l.location_label}</div>
                       {(l.imei1 || l.serial) && (
-                        <div className="mt-0.5 text-[11px] font-mono text-muted">
+                        <div className="mt-0.5 text-[14px] font-mono text-muted">
                           {l.imei1 ? `IMEI: ${l.imei1}` : `S/N: ${l.serial}`}
                         </div>
                       )}
@@ -482,7 +483,7 @@ export default function Billing() {
                       >
                         <Minus size={12} />
                       </button>
-                      <span className="w-6 text-center text-[13px] font-medium">{l.quantity}</span>
+                      <span className="w-6 text-center text-[15px] font-medium">{l.quantity}</span>
                       <button
                         onClick={() => updateQty(l.item_id, l.quantity + 1)}
                         disabled={l.quantity >= l.maxQty}
@@ -492,15 +493,15 @@ export default function Billing() {
                       </button>
                     </div>
                     <div className="flex items-center gap-1">
-                      <span className="text-[12px] text-muted">₹</span>
+                      <span className="text-[14px] text-muted">₹</span>
                       <input
                         type="number"
                         value={l.unit_price}
                         onChange={(e) => updatePrice(l.item_id, Number(e.target.value))}
-                        className="w-16 rounded-md border border-border bg-bg px-1.5 py-1 text-right text-[13px] outline-none focus:border-accent"
+                        className="w-16 rounded-md border border-border bg-bg px-1.5 py-1 text-right text-[15px] outline-none focus:border-accent"
                       />
                     </div>
-                    <span className="text-[13px] font-semibold">{formatMoney(l.unit_price * l.quantity)}</span>
+                    <span className="text-[15px] font-semibold">{formatMoney(l.unit_price * l.quantity)}</span>
                   </div>
                 </div>
               ))}
@@ -515,24 +516,24 @@ export default function Billing() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[13px] outline-none placeholder:text-muted focus:border-accent"
+                  className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[15px] outline-none placeholder:text-muted focus:border-accent"
                 />
                 <input
                   type="email"
                   placeholder="Email (optional, sends invoice)"
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[13px] outline-none placeholder:text-muted focus:border-accent"
+                  className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[15px] outline-none placeholder:text-muted focus:border-accent"
                 />
                 <input
                   placeholder="Phone *"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[13px] outline-none placeholder:text-muted focus:border-accent"
+                  className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[15px] outline-none placeholder:text-muted focus:border-accent"
                 />
                 <div>
-                  <label className="mb-1 block px-0.5 text-[11.5px] font-medium text-muted">
+                  <label className="mb-1 block px-0.5 text-[14px] font-medium text-muted">
                     Date of purchase
                   </label>
                   <input
@@ -541,12 +542,12 @@ export default function Billing() {
                     max={new Date().toISOString().slice(0, 10)}
                     onChange={(e) => setPurchaseDate(e.target.value)}
                     required
-                    className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[13px] outline-none placeholder:text-muted focus:border-accent"
+                    className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[15px] outline-none placeholder:text-muted focus:border-accent"
                   />
                 </div>
                 <div className="flex gap-2">
                   <div className="flex flex-1 items-center gap-1 rounded-lg border border-border bg-bg px-3 py-2 focus-within:border-accent">
-                    <span className="text-[12px] text-muted">₹</span>
+                    <span className="text-[14px] text-muted">₹</span>
                     <input
                       type="number"
                       min="0"
@@ -554,14 +555,14 @@ export default function Billing() {
                       value={discount}
                       onChange={(e) => setDiscount(e.target.value)}
                       required
-                      className="w-full bg-transparent text-[13px] outline-none placeholder:text-muted"
+                      className="w-full bg-transparent text-[15px] outline-none placeholder:text-muted"
                     />
                   </div>
                   <select
                     value={paymentMethod}
                     onChange={(e) => setPaymentMethod(e.target.value)}
                     required
-                    className={`flex-1 rounded-lg border border-border bg-bg px-3 py-2 text-[13px] outline-none focus:border-accent ${
+                    className={`flex-1 rounded-lg border border-border bg-bg px-3 py-2 text-[15px] outline-none focus:border-accent ${
                       paymentMethod ? 'text-text' : 'text-muted'
                     }`}
                   >
@@ -578,12 +579,12 @@ export default function Billing() {
                     value={emiCompany}
                     onChange={(e) => setEmiCompany(e.target.value)}
                     required
-                    className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[13px] outline-none placeholder:text-muted focus:border-accent"
+                    className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[15px] outline-none placeholder:text-muted focus:border-accent"
                   />
                 )}
                 <div>
                   <div className="flex items-center gap-1 rounded-lg border border-border bg-bg px-3 py-2 focus-within:border-accent">
-                    <span className="text-[12px] text-muted">₹</span>
+                    <span className="text-[14px] text-muted">₹</span>
                     <input
                       type="number"
                       min="0"
@@ -591,10 +592,10 @@ export default function Billing() {
                       value={paidAmount}
                       onChange={(e) => { setPaidAmountTouched(true); setPaidAmount(e.target.value) }}
                       required
-                      className="w-full bg-transparent text-[13px] outline-none placeholder:text-muted"
+                      className="w-full bg-transparent text-[15px] outline-none placeholder:text-muted"
                     />
                   </div>
-                  <p className="mt-1 px-0.5 text-[11.5px] text-muted">
+                  <p className="mt-1 px-0.5 text-[14px] text-muted">
                     {dueAmount > 0
                       ? `₹${dueAmount.toLocaleString('en-IN')} left unpaid — customer will be added to Pay Later Customers.`
                       : 'Full amount collected now.'}
@@ -604,34 +605,34 @@ export default function Billing() {
                   placeholder="Note (optional)"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[13px] outline-none placeholder:text-muted focus:border-accent"
+                  className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[15px] outline-none placeholder:text-muted focus:border-accent"
                 />
               </div>
 
               <div className="flex flex-col gap-1 border-t border-border pt-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[12.5px] text-muted">Subtotal</span>
-                  <span className="text-[13px]">{formatMoney(subtotal)}</span>
+                  <span className="text-[14px] text-muted">Subtotal</span>
+                  <span className="text-[15px]">{formatMoney(subtotal)}</span>
                 </div>
                 {discountValue > 0 && (
                   <div className="flex items-center justify-between">
-                    <span className="text-[12.5px] text-muted">Discount</span>
-                    <span className="text-[13px] text-danger">-{formatMoney(discountValue)}</span>
+                    <span className="text-[14px] text-muted">Discount</span>
+                    <span className="text-[15px] text-danger">-{formatMoney(discountValue)}</span>
                   </div>
                 )}
                 <div className="flex items-center justify-between">
-                  <span className="text-[13.5px] font-medium text-muted">Total</span>
+                  <span className="text-[15px] font-medium text-muted">Total</span>
                   <span className="text-[19px] font-semibold">{formatMoney(total)}</span>
                 </div>
                 {dueAmount > 0 && (
                   <div className="flex items-center justify-between">
-                    <span className="text-[12.5px] text-warning">Due (pay later)</span>
-                    <span className="text-[13px] font-medium text-warning">{formatMoney(dueAmount)}</span>
+                    <span className="text-[14px] text-warning">Due (pay later)</span>
+                    <span className="text-[15px] font-medium text-warning">{formatMoney(dueAmount)}</span>
                   </div>
                 )}
               </div>
 
-              {error && <p className="text-[13px] text-danger">{error}</p>}
+              {error && <p className="text-[15px] text-danger">{error}</p>}
 
               <Button onClick={handleCheckout} disabled={checkingOut} className="w-full justify-center">
                 {checkingOut ? 'Completing…' : (
@@ -642,7 +643,7 @@ export default function Billing() {
               </Button>
             </>
           )}
-          {cart.length === 0 && error && <p className="text-[13px] text-danger">{error}</p>}
+          {cart.length === 0 && error && <p className="text-[15px] text-danger">{error}</p>}
         </div>
       </div>
     </div>

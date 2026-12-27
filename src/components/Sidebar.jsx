@@ -1,8 +1,9 @@
-import { NavLink, useNavigate } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { LogOut, X, Languages } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useLanguage, LANGUAGES } from '../context/LanguageContext'
-import { NAV_ITEMS } from '../lib/nav'
+import { NAV_ITEMS, NAV_GROUPS } from '../lib/nav'
 
 function Initials({ name }) {
   const initials = (name || '?')
@@ -12,7 +13,7 @@ function Initials({ name }) {
     .join('')
     .toUpperCase()
   return (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white">
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white">
       {initials}
     </div>
   )
@@ -23,6 +24,13 @@ export default function Sidebar({ onNavigate }) {
   const { language, setLanguage, t } = useLanguage()
   const navigate = useNavigate()
 
+  // Keep the current page's link visible on short screens.
+  const { pathname } = useLocation()
+  const navRef = useRef(null)
+  useEffect(() => {
+    navRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' })
+  }, [pathname])
+
   async function handleSignOut() {
     await signOut()
     navigate('/login')
@@ -30,11 +38,11 @@ export default function Sidebar({ onNavigate }) {
 
   return (
     <div className="flex h-full w-full flex-col">
-      <div className="flex items-center justify-between px-2 pb-6 pt-2">
+      <div className="flex items-center justify-between px-2 pb-3 pt-1">
         <div className="flex items-center gap-2.5">
           <div className="min-w-0 leading-tight">
-            <div className="text-headline truncate text-[15px] font-semibold">{t('sidebar.appName')}</div>
-            <div className="truncate text-[11px] font-medium text-muted">{t('sidebar.appTagline')}</div>
+            <div className="text-headline truncate text-[17px] font-semibold">{t('sidebar.appName')}</div>
+            <div className="truncate text-[14px] font-medium text-muted">{t('sidebar.appTagline')}</div>
           </div>
         </div>
         <button
@@ -46,42 +54,51 @@ export default function Sidebar({ onNavigate }) {
         </button>
       </div>
 
-      <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto">
-        {NAV_ITEMS.filter(
-          (item) =>
-            (!item.requireManage || canManageInventory) &&
-            (!item.requireCustomers || canManageCustomers) &&
-            (!item.requireOwner || isOwner)
-        ).map((item) => {
-          const Icon = item.icon
+      <nav ref={navRef} className="flex flex-1 min-h-0 flex-col overflow-y-auto">
+        {NAV_GROUPS.map((group) => {
+          const links = NAV_ITEMS.filter(
+            (item) =>
+              item.group === group &&
+              (!item.requireManage || canManageInventory) &&
+              (!item.requireCustomers || canManageCustomers) &&
+              (!item.requireOwner || isOwner)
+          )
+          if (links.length === 0) return null
           return (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              onClick={onNavigate}
-              className={({ isActive }) =>
-                [
-                  'flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] font-medium',
-                  isActive ? 'bg-accent text-white' : 'text-muted hover:bg-accent-soft hover:text-text',
-                ].join(' ')
-              }
-            >
-              <Icon size={16} />
-              {t(item.labelKey)}
-            </NavLink>
+            <div key={group} role="group" aria-label={t(`navGroups.${group}`)} className="mb-1 flex flex-col">
+              <div className="px-3 pb-1 text-[16px] text-muted">{t(`navGroups.${group}`)}</div>
+              {links.map((item) => {
+                const Icon = item.icon
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    onClick={onNavigate}
+                    className={({ isActive }) =>
+                      `flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-[17px] font-medium ${
+                        isActive ? 'bg-accent text-white' : 'text-text hover:bg-accent-soft'
+                      }`
+                    }
+                  >
+                    <Icon size={20} />
+                    {t(item.labelKey)}
+                  </NavLink>
+                )
+              })}
+            </div>
           )
         })}
       </nav>
 
-      <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
+      <div className="mt-2 flex flex-col border-t border-border pt-2">
 
-        <div className="flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-medium text-muted">
+        <div className="flex items-center justify-between rounded-lg px-3 text-[15px] font-medium text-muted">
           <span className="flex items-center gap-2.5">
             <Languages size={16} />
             {t('sidebar.language')}
           </span>
-          <div className="flex overflow-hidden rounded-full border border-border text-[11.5px] font-semibold">
+          <div className="flex overflow-hidden rounded-full border border-border text-[14px] font-semibold">
             {LANGUAGES.map((lng) => (
               <button
                 key={lng.code}
@@ -97,11 +114,11 @@ export default function Sidebar({ onNavigate }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 rounded-lg px-3 py-2">
+        <div className="flex items-center gap-2.5 rounded-lg px-3">
           <Initials name={profile?.full_name} />
           <div className="min-w-0 flex-1">
-            <div className="truncate text-[13px] font-medium leading-tight">{profile?.full_name || t('common.none')}</div>
-            <div className="truncate text-[11.5px] capitalize leading-tight text-muted">{role}</div>
+            <div className="truncate text-[15px] font-medium leading-tight">{profile?.full_name || t('common.none')}</div>
+            <div className="truncate text-[14px] capitalize leading-tight text-muted">{role}</div>
           </div>
           <button
             onClick={handleSignOut}

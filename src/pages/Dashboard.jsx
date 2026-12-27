@@ -1,15 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import {
-  Package,
-  Users as UsersIcon,
-  AlertTriangle,
-  Boxes,
-  Clock,
-  Wallet,
-  Receipt,
-  IndianRupee,
-  Tag as TagIcon,
-} from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Package, Users as UsersIcon, AlertTriangle, Boxes, Wallet, Receipt, PlusCircle, FilePlus, ClipboardList, ChevronRight, CircleCheck, Tag as TagIcon } from 'lucide-react'
 import { useStore } from '../store/useStore'
 import { useCustomerStore } from '../store/useCustomerStore'
 import { useAuth } from '../context/AuthContext'
@@ -22,17 +13,40 @@ import ItemDetailModal from '../components/ItemDetailModal'
 import AddItemModal from '../components/AddItemModal'
 import StatCard from '../components/ui/StatCard'
 import EmptyState from '../components/ui/EmptyState'
-import AnimatedNumber from '../components/ui/AnimatedNumber'
+import Skeleton from '../components/ui/Skeleton'
 import { CategoryPieChart, LocationBarChart } from '../components/charts/Charts'
 
 const PALETTE = ['#0071E3', '#10B981', '#F97316', '#8B5CF6', '#06B6D4', '#EC4899', '#EF4444', '#84CC16']
 const LOW_STOCK_THRESHOLD = 2
 
+const PANEL = 'rounded-lg border border-border bg-surface p-5'
+const ACTION = 'flex min-h-[64px] items-center gap-3 rounded-lg border px-4 text-left text-[17px] font-semibold'
+const ACTION_PLAIN = `${ACTION} border-border bg-surface hover:border-accent`
+
+function Attention({ to, icon: Icon, title, note }) {
+  const Row = to ? Link : 'div'
+  return (
+    <li>
+      <Row {...(to ? { to } : {})} className="flex min-h-[52px] items-center gap-3 py-2">
+        <Icon size={20} className="shrink-0 text-warning" />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate font-medium">{title}</span>
+          {note && <span className="block text-[16px] text-muted">{note}</span>}
+        </span>
+        {to && <ChevronRight size={20} className="shrink-0 text-muted" />}
+      </Row>
+    </li>
+  )
+}
+
 export default function Dashboard() {
   const { items, products, inventoryUnits, tags, bills, fetchAll, fetchBills, searchItems, loading } = useStore()
   const { customers, fetchCustomers } = useCustomerStore()
   const { profile, isOwner } = useAuth()
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const { canManageInventory, canManageCustomers } = useAuth()
+  const openQuickBill = useStore((st) => st.openQuickBill)
+  const [adding, setAdding] = useState(false)
   const [query, setQuery] = useState('')
   const [tagFilter, setTagFilter] = useState(null)
   const [staffCount, setStaffCount] = useState(null)
@@ -142,17 +156,26 @@ export default function Dashboard() {
     [customers]
   )
 
-  const lowStockCount = useMemo(() => {
-    const legacyLow = items.filter((item) => {
-      const qty = (item.item_locations ?? []).reduce((s, l) => s + (l.quantity || 0), 0)
-      return qty > 0 && qty <= LOW_STOCK_THRESHOLD
-    }).length
-    const serializedLow = products.filter((product) => {
-      const qty = inStockUnits.filter((u) => u.product_id === product.id).length
-      return qty > 0 && qty <= LOW_STOCK_THRESHOLD
-    }).length
-    return legacyLow + serializedLow
+  const lowStock = useMemo(() => {
+    const legacy = items.map((item) => ({
+      key: `i-${item.id}`,
+      name: item.name,
+      qty: (item.item_locations ?? []).reduce((s, l) => s + (l.quantity || 0), 0),
+    }))
+    const serialized = products.map((p) => ({
+      key: `p-${p.id}`,
+      name: [p.brand, p.model, p.color].filter(Boolean).join(' '),
+      qty: inStockUnits.filter((u) => u.product_id === p.id).length,
+    }))
+    return [...serialized, ...legacy]
+      .filter((r) => r.qty > 0 && r.qty <= LOW_STOCK_THRESHOLD)
+      .sort((a, b) => a.qty - b.qty)
   }, [items, products, inStockUnits])
+
+  const topDebtors = useMemo(
+    () => customers.filter((c) => c.balance > 0).sort((a, b) => b.balance - a.balance).slice(0, 3),
+    [customers]
+  )
 
   const tagChartData = useMemo(() => {
     const counts = new Map()
@@ -205,7 +228,7 @@ export default function Dashboard() {
     }))
     const fromBills = activeBills.slice(0, 3).map((b) => ({
       key: `bill-${b.id}`,
-      text: `Invoice created for ${b.customer_name || 'a walk-in customer'}`,
+      text: t('home.invoice', { name: b.customer_name || t('home.walkIn') }),
       at: b.created_at,
     }))
     return [...fromItems, ...fromMissing, ...fromBills]
@@ -214,216 +237,119 @@ export default function Dashboard() {
       .slice(0, 5)
   }, [recentItems, recentMissing, activeBills, t])
 
-  // Real, computed insights — not fabricated AI copy. Only surfaces when
-  // there is something worth saying.
-  const insights = useMemo(() => {
-    const out = []
-    if (tagChartData[0]) {
-      out.push({
-        icon: '•',
-        text: `${tagChartData[0].name} is your most common tag, with ${tagChartData[0].value} item${tagChartData[0].value === 1 ? '' : 's'}.`,
-      })
-    }
-    if (lowStockCount > 0) {
-      out.push({
-        icon: '•',
-        text: `${lowStockCount} item${lowStockCount === 1 ? ' is' : 's are'} running low — ${LOW_STOCK_THRESHOLD} or fewer in stock.`,
-      })
-    }
-    if (outstandingTotal > 0) {
-      out.push({
-        icon: '•',
-        text: `Customers owe ₹${Math.round(outstandingTotal).toLocaleString('en-IN')} in outstanding balances.`,
-      })
-    }
-    return out.slice(0, 3)
-  }, [tagChartData, lowStockCount, outstandingTotal])
-
   const firstName = profile?.full_name?.split(' ')[0] || t('greeting.there')
+
+  const locale = language === 'hi' ? 'hi-IN' : 'en-IN'
+  const money = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`
+  const today = new Date().toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })
+  const stamp = (at) => new Date(at).toLocaleString(locale, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Hero — greeting + the one animated signature moment on this page */}
-      <div className="order-1 flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-headline text-[24px] font-semibold sm:text-[28px]">
-            {t(getGreetingKey())}, {firstName}
-          </h1>
-          <p className="mt-1.5 text-[13.5px] text-muted">{t('dashboard.subtitle')}</p>
+          <h1 className="text-[26px] font-semibold sm:text-[30px]">{t(getGreetingKey())}, {firstName}</h1>
+          <p className="mt-1 text-[17px] text-muted">{today}</p>
         </div>
         <div className="sm:text-right">
-          <div className="text-[13px] text-muted">Today's revenue</div>
-          <div className="text-metric mt-1 text-[34px] leading-none">
-            <AnimatedNumber value={todayRevenue} prefix="₹" />
-          </div>
+          <div className="text-[17px] text-muted">{t('home.revenue')}</div>
+          <div className="text-[40px] font-bold leading-tight tabular-nums">{money(todayRevenue)}</div>
         </div>
-      </div>
+      </header>
 
-      {/* Stat strip — on phones this swipes horizontally instead of stacking
-          into four tall rows, so the page doesn't front-load a huge scroll
-          before anything actionable (search, item list) is reachable. */}
-      <div className="order-3 lg:order-2">
-        <div className="no-scrollbar -mx-4 flex snap-x snap-proximity gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-          <StatCard
-            className="min-w-[46%] shrink-0 snap-start sm:min-w-0 sm:shrink"
-            icon={Boxes}
-            label="Inventory value"
-            value={`₹${inventoryValue.toLocaleString('en-IN')}`}
-            hint="Selling price × stock on hand"
-            tone="accent"
-          />
-          <StatCard
-            className="min-w-[46%] shrink-0 snap-start sm:min-w-0 sm:shrink"
-            icon={Package}
-            label={t('dashboard.totalInventory')}
-            value={totalInventoryCount}
-            hint={t('dashboard.totalInventoryHint')}
-            tone="accent"
-          />
-          <StatCard
-            className="min-w-[46%] shrink-0 snap-start sm:min-w-0 sm:shrink"
-            icon={Receipt}
-            label="Bills today"
-            value={billsToday.length}
-            hint={`${activeBills.length} total invoices`}
-            tone="success"
-          />
-          <StatCard
-            className="min-w-[46%] shrink-0 snap-start sm:min-w-0 sm:shrink"
-            icon={Boxes}
-            label={t('dashboard.totalStock')}
-            value={totalStock}
-            hint={t('dashboard.totalStockHint')}
-            tone="success"
-          />
-          <StatCard
-            className="min-w-[46%] shrink-0 snap-start sm:min-w-0 sm:shrink"
-            icon={AlertTriangle}
-            label={t('dashboard.missingPending')}
-            value={pendingMissing ?? t('common.none')}
-            hint={t('dashboard.missingPendingHint')}
-            tone="warning"
-          />
-          <StatCard
-            className="min-w-[46%] shrink-0 snap-start sm:min-w-0 sm:shrink"
-            icon={Wallet}
-            label="Outstanding"
-            value={`₹${Math.round(outstandingTotal).toLocaleString('en-IN')}`}
-            hint="Owed across all customers"
-            tone="warning"
-          />
-          <StatCard
-            className="min-w-[46%] shrink-0 snap-start sm:min-w-0 sm:shrink"
-            icon={UsersIcon}
-            label="Customers"
-            value={customers.length}
-            hint="On record"
-            tone="accent"
-          />
-          {isOwner ? (
-            <StatCard
-              className="min-w-[46%] shrink-0 snap-start sm:min-w-0 sm:shrink"
-              icon={UsersIcon}
-              label={t('dashboard.staff')}
-              value={staffCount ?? t('common.none')}
-              hint={t('dashboard.staffHint')}
-              tone="accent"
-            />
-          ) : (
-            <StatCard
-              className="min-w-[46%] shrink-0 snap-start sm:min-w-0 sm:shrink"
-              icon={TagIcon}
-              label={t('dashboard.tags')}
-              value={tags.length}
-              hint={t('dashboard.tagsHint')}
-              tone="accent"
-            />
-          )}
-        </div>
-      </div>
+      <section aria-label={t('home.quick')} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <button type="button" onClick={() => openQuickBill('')} className={`${ACTION} border-accent bg-accent text-white`}>
+          <FilePlus size={24} /> {t('home.createBill')}
+        </button>
+        {canManageInventory && (
+          <button type="button" onClick={() => setAdding(true)} className={ACTION_PLAIN}>
+            <PlusCircle size={24} className="text-accent" /> {t('home.addInventory')}
+          </button>
+        )}
+        {canManageCustomers && (
+          <Link to="/customers" className={ACTION_PLAIN}>
+            <UsersIcon size={24} className="text-accent" /> {t('home.viewCustomers')}
+          </Link>
+        )}
+        <Link to="/missing" className={ACTION_PLAIN}>
+          <ClipboardList size={24} className="text-accent" /> {t('home.missing')}
+        </Link>
+      </section>
 
-      <div className="order-5 grid grid-cols-1 gap-4 lg:order-3 lg:grid-cols-5">
-        <div className="glass rounded-2xl border border-border p-5 shadow-card lg:col-span-3">
-          <h2 className="mb-1 text-[14px] font-semibold">{t('dashboard.inventoryByTag')}</h2>
-          <p className="mb-2 text-[12.5px] text-muted">{t('dashboard.inventoryByTagSubtitle')}</p>
-          {tagChartData.length === 0 ? (
-            <p className="py-10 text-center text-[13px] text-muted">{t('dashboard.noTagsYet')}</p>
-          ) : (
-            <div className="flex flex-col items-center gap-4 sm:flex-row">
-              <div className="w-full sm:w-1/2">
-                <CategoryPieChart data={tagChartData} />
+      {loading && items.length === 0 ? (
+        <Skeleton rows={3} />
+      ) : (
+        <>
+          <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard icon={Boxes} label={t('home.value')} value={money(inventoryValue)} hint={t('home.valueHint')} />
+            <StatCard icon={Package} label={t('dashboard.totalStock')} value={totalStock} hint={t('dashboard.totalStockHint')} />
+            <StatCard icon={Wallet} label={t('home.outstanding')} value={money(outstandingTotal)} hint={t('home.outstandingHint')} tone="warning" />
+            <StatCard icon={AlertTriangle} label={t('home.low')} value={lowStock.length} hint={t('home.lowHint')} tone="warning" />
+          </section>
+
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-lg border border-border bg-surface px-4 py-3 sm:grid-cols-3 xl:grid-cols-6">
+            {[
+              [Receipt, t('home.billsToday'), billsToday.length],
+              [Receipt, t('home.allBills'), activeBills.length],
+              [Package, t('dashboard.totalInventory'), totalInventoryCount],
+              [UsersIcon, t('home.customers'), customers.length],
+              [ClipboardList, t('dashboard.missingPending'), pendingMissing ?? t('common.none')],
+              isOwner ? [UsersIcon, t('dashboard.staff'), staffCount ?? t('common.none')] : [TagIcon, t('dashboard.tags'), tags.length],
+            ].map(([Icon, label, value]) => (
+              <div key={label}>
+                <dt className="flex items-center gap-1.5 text-[16px] text-muted"><Icon size={16} /> {label}</dt>
+                <dd className="text-[20px] font-semibold tabular-nums">{value}</dd>
               </div>
-              <ul className="flex w-full flex-col gap-2 sm:w-1/2">
-                {tagChartData.map((d, i) => (
-                  <li key={d.name} className="flex items-center justify-between text-[12.5px]">
-                    <span className="flex items-center gap-2">
-                      <span
-                        className="h-2 w-2 rounded-full"
-                        style={{ background: PALETTE[i % PALETTE.length] }}
-                      />
-                      {d.name}
-                    </span>
-                    <span className="font-medium text-muted">{d.value}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
+            ))}
+          </dl>
+        </>
+      )}
 
-        <div className="glass rounded-2xl border border-border p-5 shadow-card lg:col-span-2">
-          <h2 className="mb-1 text-[14px] font-semibold">{t('dashboard.recentActivity')}</h2>
-          <p className="mb-3 text-[12.5px] text-muted">{t('dashboard.recentActivitySubtitle')}</p>
-          {activity.length === 0 ? (
-            <p className="py-10 text-center text-[13px] text-muted">{t('dashboard.nothingYet')}</p>
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <section className={PANEL}>
+          <h2 className="mb-2 text-[18px] font-semibold">{t('home.attention')}</h2>
+          {lowStock.length === 0 && topDebtors.length === 0 && !pendingMissing ? (
+            <p className="flex items-center gap-2 py-6 text-muted"><CircleCheck size={20} className="text-success" /> {t('home.allGood')}</p>
           ) : (
-            <ul className="flex flex-col gap-3">
+            <ul className="divide-y divide-border">
+              {pendingMissing > 0 && (
+                <Attention to="/missing" icon={ClipboardList} title={t('home.pending', { count: pendingMissing })} />
+              )}
+              {canManageCustomers && topDebtors.map((c) => (
+                <Attention key={c.id} to={`/customers/${c.id}`} icon={Wallet} title={c.name} note={t('home.owes', { amount: money(c.balance) })} />
+              ))}
+              {lowStock.slice(0, 4).map((r) => (
+                <Attention key={r.key} to={canManageInventory ? '/manage' : undefined} icon={AlertTriangle} title={r.name} note={t('home.left', { count: r.qty })} />
+              ))}
+              {lowStock.length > 4 && <li className="py-3 text-[16px] text-muted">{t('home.moreLow', { count: lowStock.length })}</li>}
+            </ul>
+          )}
+        </section>
+
+        <section className={PANEL}>
+          <h2 className="mb-2 text-[18px] font-semibold">{t('dashboard.recentActivity')}</h2>
+          {activity.length === 0 ? (
+            <p className="py-6 text-muted">{t('dashboard.nothingYet')}</p>
+          ) : (
+            <ul className="divide-y divide-border">
               {activity.map((a) => (
-                <li key={a.key} className="flex items-start gap-2.5 text-[13px]">
-                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
-                    <Clock size={11} />
-                  </span>
-                  <span className="leading-snug text-text">{a.text}</span>
+                <li key={a.key} className="py-3">
+                  <p>{a.text}</p>
+                  <time dateTime={a.at} className="text-[16px] text-muted">{stamp(a.at)}</time>
                 </li>
               ))}
             </ul>
           )}
-        </div>
+        </section>
       </div>
 
-      {insights.length > 0 && (
-        <div className="order-6 glass rounded-2xl border border-border p-5 shadow-card lg:order-4">
-          <h2 className="mb-3 text-[14px] font-semibold">Smart insights</h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {insights.map((insight, i) => (
-              <div key={i} className="flex items-start gap-2.5 rounded-xl bg-bg px-3.5 py-3 text-[13px] leading-snug">
-                <span aria-hidden>{insight.icon}</span>
-                <span>{insight.text}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {locationChartData.length > 0 && (
-        <div className="order-7 glass rounded-2xl border border-border p-5 shadow-card lg:order-5">
-          <h2 className="mb-1 text-[14px] font-semibold">{t('dashboard.itemsByLocation')}</h2>
-          <p className="mb-2 text-[12.5px] text-muted">{t('dashboard.itemsByLocationSubtitle')}</p>
-          <LocationBarChart data={locationChartData} />
-        </div>
-      )}
-
-      {/* Find an item — the thing people actually open this app to do. On
-          phones it sits right under the hero, ahead of every stat/chart, so
-          it doesn't take a long scroll to reach; desktop keeps its original
-          spot since there's already room to see everything at once. */}
-      <div className="order-2 lg:order-8">
-        <h2 className="mb-3 text-[15px] font-semibold">{t('dashboard.findAnItem')}</h2>
+      <section id="find">
+        <h2 className="mb-3 text-[17px] font-semibold">{t('dashboard.findAnItem')}</h2>
         <SearchBar items={items} products={products} inventoryUnits={inventoryUnits} query={query} setQuery={setQuery} />
 
         <div className="mb-5 mt-3 flex flex-wrap gap-2">
           <button
-            className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+            className={`rounded-full border px-3 py-1.5 text-[14px] font-medium transition-colors ${
               !tagFilter
                 ? 'border-accent bg-accent-soft text-accent'
                 : 'border-border text-muted hover:text-text'
@@ -435,7 +361,7 @@ export default function Dashboard() {
           {tags.map((tag) => (
             <button
               key={tag.id}
-              className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+              className={`rounded-full border px-3 py-1.5 text-[14px] font-medium transition-colors ${
                 tagFilter === tag.id
                   ? 'border-accent bg-accent-soft text-accent'
                   : 'border-border text-muted hover:text-text'
@@ -447,7 +373,7 @@ export default function Dashboard() {
           ))}
         </div>
 
-        {loading && <p className="text-[13px] text-muted">{t('dashboard.loadingInventory')}</p>}
+        {loading && <Skeleton />}
 
         {!loading && results.length === 0 ? (
           <EmptyState
@@ -471,6 +397,39 @@ export default function Dashboard() {
             })}
           </div>
         )}
+      </section>
+
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <section className={PANEL}>
+          <h2 className="mb-2 text-[18px] font-semibold">{t('dashboard.inventoryByTag')}</h2>
+          {tagChartData.length === 0 ? (
+            <div className="py-6 text-muted">
+              <p>{t('home.noTags')}</p>
+              {canManageInventory && <Link to="/manage" className="mt-2 inline-flex min-h-[44px] items-center font-semibold text-accent underline">{t('home.openInventory')}</Link>}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center gap-4 sm:flex-row">
+              <div className="w-full sm:w-1/2"><CategoryPieChart data={tagChartData} /></div>
+              <ul className="flex w-full flex-col gap-2 sm:w-1/2">
+                {tagChartData.map((d, i) => (
+                  <li key={d.name} className="flex items-center justify-between">
+                    <span className="flex items-center gap-2">
+                      <span className="h-3 w-3 rounded-sm" style={{ background: PALETTE[i % PALETTE.length] }} />
+                      {d.name}
+                    </span>
+                    <span className="font-semibold">{d.value}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+        {locationChartData.length > 0 && (
+          <section className={PANEL}>
+            <h2 className="mb-2 text-[18px] font-semibold">{t('dashboard.itemsByLocation')}</h2>
+            <LocationBarChart data={locationChartData} />
+          </section>
+        )}
       </div>
 
       {selectedResult?.kind === 'legacy' && (
@@ -491,6 +450,8 @@ export default function Dashboard() {
           onClose={() => setSelectedResult(null)}
         />
       )}
+
+      {adding && <AddItemModal onClose={() => setAdding(false)} />}
 
       {editingItem && (
         <AddItemModal item={editingItem} onClose={() => setEditingItem(null)} />

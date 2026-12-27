@@ -1,3 +1,4 @@
+import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -172,7 +173,7 @@ export default function SupplierDetail() {
   const hasDateFilter = dateFrom || dateTo
 
   const inputClass =
-    'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent'
+    'w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent'
 
   return (
     <div className="flex flex-col gap-6">
@@ -186,7 +187,7 @@ export default function SupplierDetail() {
           </button>
           <div>
             <h1 className="text-[22px] font-semibold tracking-tight">{supplier?.name || 'Supplier'}</h1>
-            {supplier?.category && <p className="mt-0.5 text-[13px] text-muted">{supplier.category}</p>}
+            {supplier?.category && <p className="mt-0.5 text-[15px] text-muted">{supplier.category}</p>}
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -205,7 +206,7 @@ export default function SupplierDetail() {
 
       {/* Today's activity */}
       <div>
-        <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">Today</h2>
+        <h2 className="mb-2.5 text-[14px] font-semibold text-muted">Today</h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
           <StatCard icon={Receipt} label="Today's Transactions" value={todaySummary.count} hint="Entries recorded today" tone="accent" />
           <StatCard icon={Wallet} label="Today's Net Amount" value={formatMoney(todaySummary.netAmount)} hint="After 3% commission, rounded to nearest 10" tone="warning" />
@@ -215,7 +216,7 @@ export default function SupplierDetail() {
 
       {/* All-time overview */}
       <div>
-        <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">All time</h2>
+        <h2 className="mb-2.5 text-[14px] font-semibold text-muted">All time</h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
           <StatCard icon={Wallet} label="Total Net Amount" value={formatMoney(totals.totalNetAmount)} hint="After 3% commission, rounded to nearest 10" tone="warning" />
           <StatCard icon={Receipt} label="Transactions" value={totals.count} hint="Imported + manual entries" tone="accent" />
@@ -230,14 +231,14 @@ export default function SupplierDetail() {
           value={dateFrom}
           onChange={(e) => setDateFrom(e.target.value)}
           title="From date"
-          className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[13px] outline-none transition-colors focus:border-accent"
+          className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[15px] outline-none transition-colors focus:border-accent"
         />
         <input
           type="date"
           value={dateTo}
           onChange={(e) => setDateTo(e.target.value)}
           title="To date"
-          className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[13px] outline-none transition-colors focus:border-accent"
+          className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[15px] outline-none transition-colors focus:border-accent"
         />
         {hasDateFilter && (
           <Button
@@ -256,19 +257,19 @@ export default function SupplierDetail() {
       {showAddTxn && (
         <form onSubmit={handleAddManual} className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-card sm:flex-row sm:items-end sm:flex-wrap">
           <div className="flex flex-col gap-1.5">
-            <span className="text-[11.5px] font-medium text-muted">Date</span>
+            <span className="text-[14px] font-medium text-muted">Date</span>
             <input type="date" value={manual.date} onChange={(e) => setManual({ ...manual, date: e.target.value })} className={inputClass} />
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="text-[11.5px] font-medium text-muted">Amount</span>
+            <span className="text-[14px] font-medium text-muted">Amount</span>
             <input type="number" step="0.01" placeholder="0.00" value={manual.amount} onChange={(e) => setManual({ ...manual, amount: e.target.value })} className={inputClass} />
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="text-[11.5px] font-medium text-muted">Reference</span>
+            <span className="text-[14px] font-medium text-muted">Reference</span>
             <input placeholder="Optional" value={manual.reference} onChange={(e) => setManual({ ...manual, reference: e.target.value })} className={inputClass} />
           </div>
           <div className="flex flex-1 flex-col gap-1.5">
-            <span className="text-[11.5px] font-medium text-muted">Description</span>
+            <span className="text-[14px] font-medium text-muted">Description</span>
             <input placeholder="Optional" value={manual.description} onChange={(e) => setManual({ ...manual, description: e.target.value })} className={inputClass} />
           </div>
           <div className="flex gap-2">
@@ -279,11 +280,11 @@ export default function SupplierDetail() {
       )}
 
       <div>
-        <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">
+        <h2 className="mb-2.5 text-[14px] font-semibold text-muted">
           Daily transactions{hasDateFilter ? ' (filtered)' : ''}
         </h2>
 
-        {transactionsLoading && <p className="text-[13px] text-muted">Loading transactions…</p>}
+        {transactionsLoading && <Skeleton />}
 
         {!transactionsLoading && grouped.length === 0 && (
           <EmptyState
@@ -317,15 +318,15 @@ export default function SupplierDetail() {
                   >
                     <div className="flex items-center gap-2.5">
                       {isOpen ? <ChevronDown size={16} className="text-muted" /> : <ChevronRight size={16} className="text-muted" />}
-                      <span className="text-[13.5px] font-semibold">{formatDate(date)}</span>
-                      <span className="text-[12px] text-muted">{rows.length} txn{rows.length === 1 ? '' : 's'}</span>
+                      <span className="text-[15px] font-semibold">{formatDate(date)}</span>
+                      <span className="text-[14px] text-muted">{rows.length} txn{rows.length === 1 ? '' : 's'}</span>
                     </div>
-                    <span className="text-[13.5px] font-semibold">{formatMoney(dayNetTotal)}</span>
+                    <span className="text-[15px] font-semibold">{formatMoney(dayNetTotal)}</span>
                   </button>
 
                   {isOpen && (
                     <div className="overflow-x-auto border-t border-border">
-                      <table className="w-full min-w-[680px] text-[12.5px]">
+                      <table className="w-full min-w-[680px] text-[14px]">
                         <thead>
                           <tr className="border-b border-border text-left text-muted">
                             <th className="px-4 py-2.5 font-medium">Reference</th>

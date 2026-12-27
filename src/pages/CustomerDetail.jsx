@@ -1,3 +1,4 @@
+import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -184,7 +185,7 @@ export default function CustomerDetail() {
     <div className="flex flex-col gap-6">
       <button
         onClick={() => navigate('/customers')}
-        className="flex w-fit items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-text"
+        className="flex w-fit items-center gap-1.5 text-[15px] font-medium text-muted transition-colors hover:text-text"
       >
         <ArrowLeft size={15} /> Back to retailers
       </button>
@@ -192,7 +193,7 @@ export default function CustomerDetail() {
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-border bg-surface p-5 shadow-card">
         <div className="min-w-0">
           <h1 className="text-[20px] font-semibold tracking-tight">{customer?.name ?? '…'}</h1>
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-muted">
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[15px] text-muted">
             {customer?.phone && (
               <span className="flex items-center gap-1.5"><Phone size={13} /> {customer.phone}</span>
             )}
@@ -206,7 +207,7 @@ export default function CustomerDetail() {
                   value={customer?.assigned_to ?? ''}
                   onChange={handleAssign}
                   disabled={assigning}
-                  className="rounded-md border border-border bg-bg px-2 py-1 text-[12.5px] outline-none transition-colors focus:border-accent disabled:opacity-60"
+                  className="rounded-md border border-border bg-bg px-2 py-1 text-[14px] outline-none transition-colors focus:border-accent disabled:opacity-60"
                   title="Assign marketing member"
                 >
                   <option value="">Unassigned (house account)</option>
@@ -219,9 +220,9 @@ export default function CustomerDetail() {
               </span>
             )}
           </div>
-          {customer?.notes && <p className="mt-2 text-[12.5px] text-muted">{customer.notes}</p>}
+          {customer?.notes && <p className="mt-2 text-[14px] text-muted">{customer.notes}</p>}
           {todayActivity > 0 && (
-            <p className="mt-2 text-[12.5px] font-medium text-accent">
+            <p className="mt-2 text-[14px] font-medium text-accent">
               {formatMoney(todayActivity)} in ledger activity today
             </p>
           )}
@@ -229,11 +230,11 @@ export default function CustomerDetail() {
 
         <div className="flex flex-col items-end gap-2">
           {balance > 0 ? (
-            <Badge tone="danger" className="text-[13px]">{formatMoney(balance)} due</Badge>
+            <Badge tone="danger" className="text-[15px]">{formatMoney(balance)} due</Badge>
           ) : balance < 0 ? (
-            <Badge tone="warning" className="text-[13px]">You owe {formatMoney(Math.abs(balance))}</Badge>
+            <Badge tone="warning" className="text-[15px]">You owe {formatMoney(Math.abs(balance))}</Badge>
           ) : (
-            <Badge tone="neutral" className="text-[13px]">Settled</Badge>
+            <Badge tone="neutral" className="text-[15px]">Settled</Badge>
           )}
           <div className="flex gap-2">
             <Button variant="secondary" onClick={() => setShowStatement(true)}>
@@ -266,12 +267,12 @@ export default function CustomerDetail() {
 
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
-          <h2 className="text-[15px] font-semibold">Ledger</h2>
+          <h2 className="text-[17px] font-semibold">Ledger</h2>
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
-              className="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[12.5px] outline-none transition-colors focus:border-accent"
+              className="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[14px] outline-none transition-colors focus:border-accent"
             >
               <option value="all">All types</option>
               <option value="udhar">Udhar given</option>
@@ -284,14 +285,14 @@ export default function CustomerDetail() {
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
               title="From date"
-              className="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[12.5px] outline-none transition-colors focus:border-accent"
+              className="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[14px] outline-none transition-colors focus:border-accent"
             />
             <input
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
               title="To date"
-              className="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[12.5px] outline-none transition-colors focus:border-accent"
+              className="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[14px] outline-none transition-colors focus:border-accent"
             />
             {hasLedgerFilters && (
               <Button variant="ghost" size="sm" onClick={clearLedgerFilters}>
@@ -301,7 +302,7 @@ export default function CustomerDetail() {
           </div>
         </div>
 
-        {transactionsLoading && <p className="text-[13px] text-muted">Loading transactions…</p>}
+        {transactionsLoading && <Skeleton />}
 
         {!transactionsLoading && transactions.length === 0 && (
           <EmptyState
@@ -332,8 +333,8 @@ export default function CustomerDetail() {
                       <Icon size={16} />
                     </span>
                     <div>
-                      <div className="text-[13.5px] font-medium">{meta.label}</div>
-                      <div className="text-[12px] text-muted">
+                      <div className="text-[15px] font-medium">{meta.label}</div>
+                      <div className="text-[14px] text-muted">
                         {formatDate(t.transaction_date)}
                         {t.description ? ` · ${t.description}` : ''}
                         {t.profiles?.full_name ? ` · by ${t.profiles.full_name}` : ''}
@@ -341,7 +342,7 @@ export default function CustomerDetail() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className={`text-[14px] font-semibold ${meta.amountClass}`}>
+                    <span className={`text-[16px] font-semibold ${meta.amountClass}`}>
                       {meta.sign}
                       {formatMoney(t.amount)}
                     </span>

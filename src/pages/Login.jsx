@@ -68,7 +68,7 @@ export default function Login() {
     <div className="grid min-h-screen grid-cols-1 bg-bg lg:grid-cols-2">
       <div className="rail hidden flex-col justify-end p-12 lg:flex">
         <h2 className="text-[40px] font-semibold leading-tight">DR Telecommunication</h2>
-        <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">
+        <p className="mt-3 max-w-sm text-[17px] leading-relaxed text-muted">
           Riddhi Siddhi Tower, Hameerpur, Bansur. Stock, billing and customer accounts.
         </p>
       </div>
@@ -82,17 +82,17 @@ export default function Login() {
           className="w-full max-w-[380px]"
         >
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <span className="text-headline text-[16px] font-semibold">DR Telecommunication</span>
+            <span className="text-headline text-[17px] font-semibold">DR Telecommunication</span>
           </div>
 
           <h1 className="text-headline text-[24px] font-semibold">{t('login.title')}</h1>
-          <p className="mt-1.5 text-[13.5px] text-muted">{t('login.subtitle')}</p>
+          <p className="mt-1.5 text-[15px] text-muted">{t('login.subtitle')}</p>
 
           <button
             type="button"
             onClick={handleGoogleSignIn}
             disabled={googleLoading}
-            className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-xl border border-border bg-surface py-3 text-[13.5px] font-medium text-text transition-colors hover:border-accent/40 hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-xl border border-border bg-surface py-3 text-[15px] font-medium text-text transition-colors hover:border-accent/40 hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
           >
             <GoogleIcon />
             {googleLoading ? t('login.signingIn') : t('login.continueWithGoogle')}
@@ -100,39 +100,39 @@ export default function Login() {
 
           <div className="mt-5 flex items-center gap-3">
             <span className="h-px flex-1 bg-border" />
-            <span className="text-[11.5px] text-muted">{t('login.orContinueWith')}</span>
+            <span className="text-[14px] text-muted">{t('login.orContinueWith')}</span>
             <span className="h-px flex-1 bg-border" />
           </div>
 
           <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[12px] font-medium text-muted">{t('login.email')}</label>
+              <label className="text-[14px] font-medium text-muted">{t('login.email')}</label>
               <input
                 type="email"
                 autoFocus
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="rounded-xl border border-border bg-surface px-3.5 py-3 text-[13.5px] outline-none transition-all placeholder:text-muted focus:border-accent focus:ring-4 focus:ring-accent/10"
+                className="rounded-xl border border-border bg-surface px-3.5 py-3 text-[15px] outline-none transition-all placeholder:text-muted focus:border-accent focus:ring-4 focus:ring-accent/10"
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[12px] font-medium text-muted">{t('login.password')}</label>
+              <label className="text-[14px] font-medium text-muted">{t('login.password')}</label>
               <input
                 type="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="rounded-xl border border-border bg-surface px-3.5 py-3 text-[13.5px] outline-none transition-all placeholder:text-muted focus:border-accent focus:ring-4 focus:ring-accent/10"
+                className="rounded-xl border border-border bg-surface px-3.5 py-3 text-[15px] outline-none transition-all placeholder:text-muted focus:border-accent focus:ring-4 focus:ring-accent/10"
               />
             </div>
-            {error && <p className="text-[12.5px] text-danger">{error}</p>}
+            {error && <p className="text-[14px] text-danger">{error}</p>}
             <Button type="submit" className="mt-2 w-full py-3" disabled={loading}>
               {loading ? t('login.signingIn') : t('login.signIn')}
             </Button>
           </form>
 
-          <p className="mt-8 text-center text-[11.5px] text-muted lg:text-left">Powered by DR Telecommunication</p>
+          <p className="mt-8 text-center text-[14px] text-muted lg:text-left">Powered by DR Telecommunication</p>
         </motion.div>
       </div>
     </div>

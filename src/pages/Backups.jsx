@@ -1,3 +1,4 @@
+import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { DatabaseBackup, Download, RefreshCw, Trash2, Upload, ShieldAlert } from 'lucide-react'
@@ -37,14 +38,14 @@ function RestoreConfirmModal({ summary, onCancel, onConfirm, restoring }) {
       >
         <div className="flex items-center gap-2 text-danger">
           <ShieldAlert size={18} />
-          <h2 className="text-[15px] font-semibold">Restore this backup?</h2>
+          <h2 className="text-[17px] font-semibold">Restore this backup?</h2>
         </div>
-        <p className="mt-2.5 text-[13px] text-muted">
+        <p className="mt-2.5 text-[15px] text-muted">
           This replaces <strong>every</strong> item, product, IMEI, bill, and customer record
           currently in the app with what's in this backup ({formatDate(summary?.generated_at)}).
           Anything created or sold after that snapshot will be gone. This cannot be undone.
         </p>
-        <p className="mt-3 text-[12.5px] text-muted">
+        <p className="mt-3 text-[14px] text-muted">
           Type <strong>RESTORE</strong> to confirm.
         </p>
         <input
@@ -52,7 +53,7 @@ function RestoreConfirmModal({ summary, onCancel, onConfirm, restoring }) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="RESTORE"
-          className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[13.5px] outline-none focus:border-danger"
+          className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-[15px] outline-none focus:border-danger"
         />
         <div className="mt-4 flex justify-end gap-2.5">
           <Button variant="secondary" onClick={onCancel} disabled={restoring}>Cancel</Button>
@@ -167,7 +168,7 @@ export default function Backups() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-[22px] font-semibold tracking-tight">Backups</h1>
-          <p className="mt-1 max-w-[520px] text-[13px] text-muted">
+          <p className="mt-1 max-w-[520px] text-[15px] text-muted">
             A full snapshot of every item, product, bill, customer, and repair ticket runs
             automatically every week. You can also back up on demand, download a copy, or restore
             from any snapshot below (or a file exported from here previously).
@@ -185,16 +186,16 @@ export default function Backups() {
       </div>
 
       <div className="mt-6 flex items-center justify-between">
-        <h2 className="text-[13px] font-semibold text-muted">Weekly snapshots</h2>
+        <h2 className="text-[15px] font-semibold text-muted">Weekly snapshots</h2>
         <button
           onClick={() => fetchBackupsList().catch((err) => toast.error(err.message))}
-          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] text-muted hover:bg-accent-soft hover:text-accent"
+          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[14px] text-muted hover:bg-accent-soft hover:text-accent"
         >
           <RefreshCw size={13} /> Refresh
         </button>
       </div>
 
-      {backupsLoading && <p className="mt-4 text-[13px] text-muted">Loading…</p>}
+      {backupsLoading && <Skeleton />}
 
       {!backupsLoading && backups.length === 0 && (
         <div className="mt-4">
@@ -214,8 +215,8 @@ export default function Backups() {
               className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-3.5 shadow-card"
             >
               <div className="min-w-0">
-                <div className="truncate text-[13.5px] font-medium">{file.name}</div>
-                <div className="mt-0.5 text-[12px] text-muted">
+                <div className="truncate text-[15px] font-medium">{file.name}</div>
+                <div className="mt-0.5 text-[14px] text-muted">
                   {formatDate(file.created_at)} · {formatBytes(file.metadata?.size)}
                 </div>
               </div>

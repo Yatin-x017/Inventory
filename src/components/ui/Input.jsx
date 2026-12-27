@@ -1,8 +1,8 @@
 import { forwardRef } from 'react'
 
 const SIZES = {
-  md: 'h-12 text-[13.5px]',
-  lg: 'h-14 text-[14.5px]',
+  md: 'h-12 text-[15px]',
+  lg: 'h-14 text-[16px]',
 }
 
 // The one input style for the whole app. Every modal currently hand-rolls
@@ -18,7 +18,7 @@ const Input = forwardRef(function Input(
   return (
     <label className={`flex flex-col gap-1.5 ${containerClassName}`}>
       {label && (
-        <span className="text-[11.5px] font-semibold text-muted">{label}</span>
+        <span className="text-[14px] font-semibold text-muted">{label}</span>
       )}
       <div
         className={[
@@ -46,7 +46,7 @@ const Input = forwardRef(function Input(
           {...props}
         />
       </div>
-      {error && <span className="text-[11.5px] font-medium text-danger">{error}</span>}
+      {error && <span className="text-[14px] font-medium text-danger">{error}</span>}
     </label>
   )
 })

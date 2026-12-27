@@ -1,3 +1,4 @@
+import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { Wrench, Plus, Search, CheckCircle2, IndianRupee, Trash2, Pencil } from 'lucide-react'
@@ -104,7 +105,7 @@ export default function Repairs() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-[22px] font-semibold tracking-tight">Repairs</h1>
-          <p className="mt-1 max-w-[520px] text-[13.5px] text-muted">
+          <p className="mt-1 max-w-[520px] text-[15px] text-muted">
             Track every device that comes in for repair — status, parts, and cost, from intake to
             pickup.
           </p>
@@ -140,13 +141,13 @@ export default function Repairs() {
             placeholder="Search by customer, phone, device, IMEI…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[13.5px] outline-none transition-colors placeholder:text-muted focus:border-accent"
+            className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3.5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-accent"
           />
         </div>
         <div className="flex flex-wrap gap-1.5">
           <button
             onClick={() => setStatusFilter('all')}
-            className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+            className={`rounded-full border px-3 py-1.5 text-[14px] font-medium transition-colors ${
               statusFilter === 'all' ? 'border-accent bg-accent-soft text-accent' : 'border-border text-muted hover:text-text'
             }`}
           >
@@ -156,7 +157,7 @@ export default function Repairs() {
             <button
               key={s.value}
               onClick={() => setStatusFilter(s.value)}
-              className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+              className={`rounded-full border px-3 py-1.5 text-[14px] font-medium transition-colors ${
                 statusFilter === s.value ? 'border-accent bg-accent-soft text-accent' : 'border-border text-muted hover:text-text'
               }`}
             >
@@ -166,7 +167,7 @@ export default function Repairs() {
         </div>
       </div>
 
-      {loading && <p className="text-[13px] text-muted">Loading…</p>}
+      {loading && <Skeleton />}
 
       {!loading && filtered.length === 0 && (
         <EmptyState
@@ -190,15 +191,15 @@ export default function Repairs() {
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[14px] font-medium">{r.customer_name}</span>
+                  <span className="text-[16px] font-medium">{r.customer_name}</span>
                   <Badge tone={STATUS_TONE[r.status]} dot>{statusLabel(r.status)}</Badge>
                 </div>
-                <div className="mt-1 truncate text-[12.5px] text-muted">
+                <div className="mt-1 truncate text-[14px] text-muted">
                   {[r.device_brand, r.device_model].filter(Boolean).join(' ') || 'Device not specified'}
                   {r.device_imei && ` · ${r.device_imei}`}
                 </div>
-                <div className="mt-1 truncate text-[12.5px] text-text/80">{r.issue_description}</div>
-                <div className="mt-1.5 text-[11.5px] text-muted">
+                <div className="mt-1 truncate text-[14px] text-text/80">{r.issue_description}</div>
+                <div className="mt-1.5 text-[14px] text-muted">
                   Received {formatDate(r.received_date)}
                   {r.completed_date && ` · Completed ${formatDate(r.completed_date)}`}
                   {(r.final_cost ?? r.estimated_cost) != null &&
@@ -210,7 +211,7 @@ export default function Repairs() {
                 <select
                   value={r.status}
                   onChange={(e) => handleStatusChange(r.id, e.target.value)}
-                  className="rounded-lg border border-border bg-bg px-2.5 py-2 text-[12.5px] outline-none focus:border-accent"
+                  className="rounded-lg border border-border bg-bg px-2.5 py-2 text-[14px] outline-none focus:border-accent"
                 >
                   {STATUSES.map((s) => (
                     <option key={s.value} value={s.value}>{s.label}</option>

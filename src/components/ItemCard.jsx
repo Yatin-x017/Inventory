@@ -66,22 +66,22 @@ function LegacyItemCard({ item, onClick }) {
       <div className="p-4">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <h3 className="truncate text-[14.5px] font-semibold leading-tight">{item.name}</h3>
-            {item.brand && <div className="mt-0.5 truncate text-[12.5px] text-muted">{item.brand}</div>}
+            <h3 className="truncate text-[16px] font-semibold leading-tight">{item.name}</h3>
+            {item.brand && <div className="mt-0.5 truncate text-[14px] text-muted">{item.brand}</div>}
           </div>
           {hasPrice && (
-            <span className="shrink-0 rounded-lg bg-success-soft px-2 py-0.5 text-[13px] font-semibold text-success">
+            <span className="shrink-0 rounded-lg bg-success-soft px-2 py-0.5 text-[15px] font-semibold text-success">
               ₹{Number(item.price).toLocaleString('en-IN')}
             </span>
           )}
         </div>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
-          {locations.length === 0 && <span className="text-[12px] text-muted">No location set</span>}
+          {locations.length === 0 && <span className="text-[14px] text-muted">No location set</span>}
           {locations.map((loc, i) => (
             <span
               key={i}
-              className="flex items-center gap-1 rounded-md bg-accent-soft px-2 py-0.5 text-[11.5px] font-medium text-accent"
+              className="flex items-center gap-1 rounded-md bg-accent-soft px-2 py-0.5 text-[14px] font-medium text-accent"
             >
               <MapPin size={11} />
               {loc.locations?.label} · {loc.quantity}
@@ -91,7 +91,7 @@ function LegacyItemCard({ item, onClick }) {
 
         {totalQty > 0 && (
           <div className="mt-3">
-            <div className="mb-1 flex items-center justify-between text-[11px] text-muted">
+            <div className="mb-1 flex items-center justify-between text-[14px] text-muted">
               <span>Stock</span>
               <span className="font-medium text-text">{totalQty} available</span>
             </div>
@@ -145,14 +145,14 @@ function SerializedProductCard({ product, units, onClick }) {
       <div className="p-4">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <h3 className="truncate text-[14.5px] font-semibold leading-tight">{label}</h3>
-            <div className="mt-0.5 truncate text-[12.5px] text-muted">
+            <h3 className="truncate text-[16px] font-semibold leading-tight">{label}</h3>
+            <div className="mt-0.5 truncate text-[14px] text-muted">
               {product.color ? `${product.color} · ` : ''}
               {product.category?.replace(/_/g, ' ')}
             </div>
           </div>
           {product.price > 0 && (
-            <span className="shrink-0 rounded-lg bg-success-soft px-2 py-0.5 text-[13px] font-semibold text-success">
+            <span className="shrink-0 rounded-lg bg-success-soft px-2 py-0.5 text-[15px] font-semibold text-success">
               {formatMoney(product.price)}
             </span>
           )}
@@ -168,7 +168,7 @@ function SerializedProductCard({ product, units, onClick }) {
 
         {inStock > 0 && (
           <div className="mt-3">
-            <div className="mb-1 flex items-center justify-between text-[11px] text-muted">
+            <div className="mb-1 flex items-center justify-between text-[14px] text-muted">
               <span>Stock</span>
               <span className="font-medium text-text">{inStock} available</span>
             </div>

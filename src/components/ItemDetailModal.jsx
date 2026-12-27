@@ -76,8 +76,8 @@ function LegacyItemDetail({ item, onClose, onEdit }) {
             <Package size={20} strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
-            <h2 className="truncate text-[16px] font-semibold leading-tight">{item.name}</h2>
-            <p className="mt-0.5 truncate text-[12.5px] text-muted">
+            <h2 className="truncate text-[17px] font-semibold leading-tight">{item.name}</h2>
+            <p className="mt-0.5 truncate text-[14px] text-muted">
               {item.brand || 'No brand'} {item.sku && `· SKU ${item.sku}`}
             </p>
           </div>
@@ -92,7 +92,7 @@ function LegacyItemDetail({ item, onClose, onEdit }) {
 
       <div className="flex flex-col gap-5 px-5 py-5">
         <section>
-          <div className="mb-1.5 flex items-center justify-between text-[12px] text-muted">
+          <div className="mb-1.5 flex items-center justify-between text-[14px] text-muted">
             <span>Total stock</span>
             <span className="font-medium text-text">{totalQty} available</span>
           </div>
@@ -102,11 +102,11 @@ function LegacyItemDetail({ item, onClose, onEdit }) {
         </section>
 
         <section>
-          <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-muted">
+          <h3 className="mb-2 flex items-center gap-1.5 text-[14px] font-semibold text-muted">
             <MapPin size={12} /> Where it lives
           </h3>
           {locations.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-border px-3 py-3 text-[13px] text-muted">
+            <p className="rounded-lg border border-dashed border-border px-3 py-3 text-[15px] text-muted">
               No location on record yet — add one from the Inventory page.
             </p>
           ) : (
@@ -116,12 +116,12 @@ function LegacyItemDetail({ item, onClose, onEdit }) {
                   key={i}
                   className="flex items-center justify-between gap-2 rounded-lg border border-border bg-bg/60 px-3 py-2.5"
                 >
-                  <span className="text-[13px] text-text">
+                  <span className="text-[15px] text-text">
                     <span className="font-semibold text-accent">{l.quantity}</span>{' '}
                     {l.quantity === 1 ? item.name : pluralize(item.name)} at{' '}
                     <span className="font-medium">{l.locations?.label || 'unlabeled'}</span>
                   </span>
-                  <span className="shrink-0 rounded-md bg-accent-soft px-2 py-0.5 text-[11px] font-medium capitalize text-accent">
+                  <span className="shrink-0 rounded-md bg-accent-soft px-2 py-0.5 text-[14px] font-medium capitalize text-accent">
                     {l.locations?.type}
                   </span>
                 </li>
@@ -132,12 +132,12 @@ function LegacyItemDetail({ item, onClose, onEdit }) {
 
         {tags.length > 0 && (
           <section>
-            <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-muted">
+            <h3 className="mb-2 flex items-center gap-1.5 text-[14px] font-semibold text-muted">
               <TagIcon size={12} /> Tags
             </h3>
             <div className="flex flex-wrap gap-1.5">
               {tags.map((t, i) => (
-                <span key={i} className="rounded-md bg-bg px-2.5 py-1 text-[12px] font-medium text-text">
+                <span key={i} className="rounded-md bg-bg px-2.5 py-1 text-[14px] font-medium text-text">
                   {t}
                 </span>
               ))}
@@ -150,7 +150,7 @@ function LegacyItemDetail({ item, onClose, onEdit }) {
         <div className="flex justify-end border-t border-border px-5 py-4">
           <button
             onClick={onEdit}
-            className="flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-[13px] font-medium text-white transition-opacity hover:opacity-90"
+            className="flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-[15px] font-medium text-white transition-opacity hover:opacity-90"
           >
             <Pencil size={14} /> Edit details
           </button>
@@ -177,10 +177,10 @@ function SerializedProductDetail({ product, units, onClose }) {
             <Smartphone size={20} strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
-            <h2 className="truncate text-[16px] font-semibold leading-tight">
+            <h2 className="truncate text-[17px] font-semibold leading-tight">
               {label} {product.color && <span className="text-muted">· {product.color}</span>}
             </h2>
-            <p className="mt-0.5 truncate text-[12.5px] text-muted capitalize">
+            <p className="mt-0.5 truncate text-[14px] text-muted capitalize">
               {product.category?.replace(/_/g, ' ')} {product.sku && `· SKU ${product.sku}`}
             </p>
           </div>
@@ -196,34 +196,34 @@ function SerializedProductDetail({ product, units, onClose }) {
       <div className="flex flex-col gap-5 px-5 py-5">
         <section className="flex items-center justify-between gap-3 rounded-xl border border-border bg-bg/60 px-3.5 py-3">
           <div>
-            <div className="text-[11px] text-muted">Selling price</div>
+            <div className="text-[14px] text-muted">Selling price</div>
             <div className="text-[18px] font-semibold">{formatMoney(product.price)}</div>
           </div>
           <div className="flex gap-4 text-right">
             <div>
-              <div className="text-[11px] text-muted">In stock</div>
-              <div className="text-[15px] font-semibold text-success">{inStock.length}</div>
+              <div className="text-[14px] text-muted">In stock</div>
+              <div className="text-[17px] font-semibold text-success">{inStock.length}</div>
             </div>
             <div>
-              <div className="text-[11px] text-muted">Sold</div>
-              <div className="text-[15px] font-semibold text-muted">{sold.length}</div>
+              <div className="text-[14px] text-muted">Sold</div>
+              <div className="text-[17px] font-semibold text-muted">{sold.length}</div>
             </div>
           </div>
         </section>
 
         {(specs.length > 0 || product.warranty_months) && (
           <section>
-            <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-muted">
+            <h3 className="mb-2 flex items-center gap-1.5 text-[14px] font-semibold text-muted">
               <ShieldCheck size={12} /> Specs & warranty
             </h3>
             <div className="flex flex-wrap gap-1.5">
               {specs.map(([k, v]) => (
-                <span key={k} className="rounded-md bg-bg px-2.5 py-1 text-[12px] font-medium capitalize text-text">
+                <span key={k} className="rounded-md bg-bg px-2.5 py-1 text-[14px] font-medium capitalize text-text">
                   {k}: {v}
                 </span>
               ))}
               {product.warranty_months && (
-                <span className="rounded-md bg-bg px-2.5 py-1 text-[12px] font-medium text-text">
+                <span className="rounded-md bg-bg px-2.5 py-1 text-[14px] font-medium text-text">
                   {product.warranty_months} mo warranty
                 </span>
               )}
@@ -232,11 +232,11 @@ function SerializedProductDetail({ product, units, onClose }) {
         )}
 
         <section>
-          <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-muted">
+          <h3 className="mb-2 flex items-center gap-1.5 text-[14px] font-semibold text-muted">
             <Hash size={12} /> Units ({units.length})
           </h3>
           {units.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-border px-3 py-3 text-[13px] text-muted">
+            <p className="rounded-lg border border-dashed border-border px-3 py-3 text-[15px] text-muted">
               No units recorded for this product yet.
             </p>
           ) : (
@@ -246,17 +246,17 @@ function SerializedProductDetail({ product, units, onClose }) {
                 return (
                   <li key={unit.id} className="rounded-lg border border-border bg-bg/60 px-3 py-2.5">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="flex flex-col gap-0.5 text-[12.5px]">
+                      <div className="flex flex-col gap-0.5 text-[14px]">
                         {ids.imei1 && <span>IMEI 1: <span className="font-medium">{ids.imei1}</span></span>}
                         {ids.imei2 && <span className="text-muted">IMEI 2: {ids.imei2}</span>}
                         {ids.serial && <span className="text-muted">Serial: {ids.serial}</span>}
                         {ids.barcode && <span className="text-muted">Barcode: {ids.barcode}</span>}
                       </div>
-                      <span className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-medium capitalize ${STATUS_STYLES[unit.status] ?? 'bg-bg text-muted'}`}>
+                      <span className={`shrink-0 rounded-md px-2 py-0.5 text-[14px] font-medium capitalize ${STATUS_STYLES[unit.status] ?? 'bg-bg text-muted'}`}>
                         {unit.status}
                       </span>
                     </div>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11.5px] text-muted">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[14px] text-muted">
                       {unit.locations?.label && (
                         <span className="flex items-center gap-1">
                           <MapPin size={11} /> {unit.locations.label}
