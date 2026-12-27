@@ -58,25 +58,14 @@ export default function Layout({ children }) {
   return (
     <>
     <div className="relative min-h-screen overflow-x-hidden bg-bg text-text print:hidden">
-      {/* A single, quiet accent glow — restraint over decoration */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-32 -top-32 h-[460px] w-[460px] rounded-full bg-accent/[0.06] blur-[130px]" />
-      </div>
-
-      {/* Desktop floating sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[280px] p-4 lg:block">
-        <div className="glass h-full rounded-3xl border border-border p-4 shadow-float">
-          <Sidebar />
-        </div>
+      <aside className="rail fixed inset-y-0 left-0 z-30 hidden w-[232px] p-3 lg:block">
+        <Sidebar />
       </aside>
 
       {/* Mobile topbar — branding only. Navigation lives in the bottom tab
           bar, within thumb reach, instead of behind a corner hamburger. */}
       <header className="glass sticky top-0 z-20 flex items-center border-b border-border px-4 py-3 lg:hidden">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-sm">
-            📱
-          </div>
           <span className="text-headline text-sm font-semibold">{t('sidebar.appName')}</span>
         </div>
       </header>
@@ -97,7 +86,7 @@ export default function Layout({ children }) {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-              className="fixed inset-y-0 left-0 z-50 w-[260px] overscroll-contain bg-surface p-4 shadow-2xl lg:hidden"
+              className="rail fixed inset-y-0 left-0 z-50 w-[260px] overscroll-contain p-4 shadow-2xl lg:hidden"
             >
               <Sidebar onNavigate={() => setMobileOpen(false)} />
             </motion.div>
@@ -105,8 +94,8 @@ export default function Layout({ children }) {
         )}
       </AnimatePresence>
 
-      <main className="px-4 py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:ml-[280px] lg:px-8 lg:py-8 lg:pb-8">
-        <div className="mx-auto max-w-6xl animate-fade-in">{children}</div>
+      <main className="px-4 py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:ml-[232px] lg:px-8 lg:py-8 lg:pb-8">
+        <div className="mx-auto max-w-6xl">{children}</div>
       </main>
 
       <MobileTabBar onOpenMore={() => setMobileOpen(true)} />

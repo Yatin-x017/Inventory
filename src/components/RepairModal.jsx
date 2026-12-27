@@ -114,7 +114,7 @@ export default function RepairModal({ repair, onClose, onSaved }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onMouseDown={onClose}
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-5"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:items-center sm:p-5"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 8 }}
@@ -122,7 +122,7 @@ export default function RepairModal({ repair, onClose, onSaved }) {
         exit={{ opacity: 0, scale: 0.96 }}
         transition={{ type: 'spring', damping: 24, stiffness: 320 }}
         onMouseDown={(e) => e.stopPropagation()}
-        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover backdrop-blur-xl sm:max-w-[560px] sm:rounded-2xl"
+        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover sm:max-w-[560px] sm:rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="text-[15px] font-semibold">{isEdit ? 'Edit repair ticket' : 'New repair ticket'}</h2>
@@ -138,7 +138,7 @@ export default function RepairModal({ repair, onClose, onSaved }) {
         <form onSubmit={handleSubmit}>
           <div className="flex flex-col gap-5 px-5 py-5">
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">Customer</label>
+              <label className="text-[11.5px] font-semibold text-muted">Customer</label>
               <div className="flex gap-2">
                 <input
                   autoFocus
@@ -157,7 +157,7 @@ export default function RepairModal({ repair, onClose, onSaved }) {
             </section>
 
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">Device</label>
+              <label className="text-[11.5px] font-semibold text-muted">Device</label>
               <div className="flex gap-2">
                 <input
                   placeholder="Brand, e.g. Samsung"
@@ -181,7 +181,7 @@ export default function RepairModal({ repair, onClose, onSaved }) {
             </section>
 
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">Issue</label>
+              <label className="text-[11.5px] font-semibold text-muted">Issue</label>
               <textarea
                 placeholder="What's wrong with the device?"
                 value={issueDescription}
@@ -192,7 +192,7 @@ export default function RepairModal({ repair, onClose, onSaved }) {
             </section>
 
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">Status</label>
+              <label className="text-[11.5px] font-semibold text-muted">Status</label>
               <div className="flex flex-wrap gap-1.5">
                 {STATUSES.map((s) => (
                   <button
@@ -212,7 +212,7 @@ export default function RepairModal({ repair, onClose, onSaved }) {
             </section>
 
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">Dates</label>
+              <label className="text-[11.5px] font-semibold text-muted">Dates</label>
               <div className="flex gap-2">
                 <div className="flex-1">
                   <span className="mb-1 block text-[11px] text-muted">Received</span>
@@ -237,7 +237,7 @@ export default function RepairModal({ repair, onClose, onSaved }) {
 
             <section className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+                <label className="text-[11.5px] font-semibold text-muted">
                   Parts used {partsTotal > 0 && `(₹${partsTotal.toLocaleString('en-IN')})`}
                 </label>
               </div>
@@ -278,7 +278,7 @@ export default function RepairModal({ repair, onClose, onSaved }) {
             </section>
 
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">Cost</label>
+              <label className="text-[11.5px] font-semibold text-muted">Cost</label>
               <div className="flex gap-2">
                 <input
                   type="number" min="0" step="0.01"
@@ -298,7 +298,7 @@ export default function RepairModal({ repair, onClose, onSaved }) {
             </section>
 
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">Technician notes</label>
+              <label className="text-[11.5px] font-semibold text-muted">Technician notes</label>
               <textarea
                 placeholder="Internal notes — diagnosis, parts ordered, anything worth remembering"
                 value={technicianNotes}

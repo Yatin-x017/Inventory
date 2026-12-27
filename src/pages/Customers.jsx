@@ -140,7 +140,7 @@ export default function Customers() {
 
       {/* Today's activity — the "today's billings" summary */}
       <div>
-        <h2 className="mb-2.5 text-[12.5px] font-semibold uppercase tracking-wide text-muted">Today</h2>
+        <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">Today</h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <StatCard
             icon={Receipt}
@@ -175,7 +175,7 @@ export default function Customers() {
 
       {/* All-time overview */}
       <div>
-        <h2 className="mb-2.5 text-[12.5px] font-semibold uppercase tracking-wide text-muted">All time</h2>
+        <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">All time</h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <StatCard icon={UsersIcon} label="Total Retailers" value={manualCustomers.length} hint="Accounts on file" tone="accent" />
           <StatCard
@@ -254,7 +254,7 @@ export default function Customers() {
       {/* Selected period — real transaction totals for the applied date filter */}
       {(dateFrom || dateTo) && (
         <div>
-          <h2 className="mb-2.5 text-[12.5px] font-semibold uppercase tracking-wide text-muted">
+          <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">
             Selected period{dateFrom && dateTo ? ` \u2022 ${formatDate(dateFrom)} \u2013 ${formatDate(dateTo)}` : ''}
           </h2>
           {rangeSummaryLoading && !rangeSummary ? (

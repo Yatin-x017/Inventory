@@ -48,7 +48,7 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onMouseDown={onClose}
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-5"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:items-center sm:p-5"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 8 }}
@@ -56,7 +56,7 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
         exit={{ opacity: 0, scale: 0.96 }}
         transition={{ type: 'spring', damping: 24, stiffness: 320 }}
         onMouseDown={(e) => e.stopPropagation()}
-        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover backdrop-blur-xl sm:max-w-[440px] sm:rounded-2xl"
+        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover sm:max-w-[440px] sm:rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="text-[15px] font-semibold">Record transaction</h2>
@@ -72,7 +72,7 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
         <form onSubmit={handleSubmit}>
           <div className="flex flex-col gap-3 px-5 py-5">
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11.5px] font-medium uppercase tracking-wide text-muted">They owe you</span>
+              <span className="text-[11.5px] font-medium text-muted">They owe you</span>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
@@ -100,7 +100,7 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11.5px] font-medium uppercase tracking-wide text-muted">You owe them</span>
+              <span className="text-[11.5px] font-medium text-muted">You owe them</span>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"

@@ -22,7 +22,6 @@ import ItemDetailModal from '../components/ItemDetailModal'
 import AddItemModal from '../components/AddItemModal'
 import StatCard from '../components/ui/StatCard'
 import EmptyState from '../components/ui/EmptyState'
-import SplitText from '../components/ui/SplitText'
 import AnimatedNumber from '../components/ui/AnimatedNumber'
 import { CategoryPieChart, LocationBarChart } from '../components/charts/Charts'
 
@@ -221,19 +220,19 @@ export default function Dashboard() {
     const out = []
     if (tagChartData[0]) {
       out.push({
-        icon: '🏷',
+        icon: '•',
         text: `${tagChartData[0].name} is your most common tag, with ${tagChartData[0].value} item${tagChartData[0].value === 1 ? '' : 's'}.`,
       })
     }
     if (lowStockCount > 0) {
       out.push({
-        icon: '⚠',
+        icon: '•',
         text: `${lowStockCount} item${lowStockCount === 1 ? ' is' : 's are'} running low — ${LOW_STOCK_THRESHOLD} or fewer in stock.`,
       })
     }
     if (outstandingTotal > 0) {
       out.push({
-        icon: '💰',
+        icon: '•',
         text: `Customers owe ₹${Math.round(outstandingTotal).toLocaleString('en-IN')} in outstanding balances.`,
       })
     }
@@ -245,22 +244,17 @@ export default function Dashboard() {
   return (
     <div className="flex flex-col gap-6">
       {/* Hero — greeting + the one animated signature moment on this page */}
-      <div className="order-1 glass flex flex-col gap-6 rounded-3xl border border-border p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div className="order-1 flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-headline text-[24px] font-semibold sm:text-[28px]">
-            <SplitText text={`${t(getGreetingKey())}, ${firstName} 👋`} />
+            {t(getGreetingKey())}, {firstName}
           </h1>
           <p className="mt-1.5 text-[13.5px] text-muted">{t('dashboard.subtitle')}</p>
         </div>
-        <div className="flex items-center gap-3 rounded-2xl bg-accent-soft px-5 py-4">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-white">
-            <IndianRupee size={18} strokeWidth={2.2} />
-          </span>
-          <div>
-            <div className="text-[12px] font-medium text-muted">Today's revenue</div>
-            <div className="text-headline text-[26px] font-semibold leading-none text-accent">
-              <AnimatedNumber value={todayRevenue} prefix="₹" />
-            </div>
+        <div className="sm:text-right">
+          <div className="text-[13px] text-muted">Today's revenue</div>
+          <div className="text-metric mt-1 text-[34px] leading-none">
+            <AnimatedNumber value={todayRevenue} prefix="₹" />
           </div>
         </div>
       </div>

@@ -103,7 +103,7 @@ export default function MissingItems() {
           <div className="max-h-[560px] overflow-auto">
             <table className="w-full border-collapse text-[13px]">
               <thead className="sticky top-0 bg-surface">
-                <tr className="border-b border-border text-left text-[12px] uppercase tracking-wide text-muted">
+                <tr className="border-b border-border text-left text-[12px] text-muted">
                   <th className="px-4 py-3 font-medium">Item</th>
                   <th className="px-4 py-3 font-medium">Notes</th>
                   <th className="px-4 py-3 font-medium">Logged by</th>

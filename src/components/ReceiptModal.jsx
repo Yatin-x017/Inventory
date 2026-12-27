@@ -21,7 +21,7 @@ export default function ReceiptModal({ receipt, onClose }) {
   return createPortal(
     <div
       onMouseDown={onClose}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-5 backdrop-blur-sm print:static print:bg-transparent print:p-0"
+      className="print-sheet fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-5 print:static print:bg-transparent print:p-0"
     >
       <div
         onMouseDown={(e) => e.stopPropagation()}

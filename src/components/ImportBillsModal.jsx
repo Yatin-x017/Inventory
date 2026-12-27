@@ -111,7 +111,7 @@ export default function ImportBillsModal({ onClose, onDone }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onMouseDown={stage === 'importing' ? undefined : onClose}
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-5"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:items-center sm:p-5"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 8 }}
@@ -119,7 +119,7 @@ export default function ImportBillsModal({ onClose, onDone }) {
         exit={{ opacity: 0, scale: 0.96 }}
         transition={{ type: 'spring', damping: 24, stiffness: 320 }}
         onMouseDown={(e) => e.stopPropagation()}
-        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover backdrop-blur-xl sm:max-w-[640px] sm:rounded-2xl"
+        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover sm:max-w-[640px] sm:rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-2">

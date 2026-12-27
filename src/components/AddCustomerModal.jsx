@@ -63,7 +63,7 @@ export default function AddCustomerModal({ customer, onClose, onSaved }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onMouseDown={onClose}
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-5"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:items-center sm:p-5"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 8 }}
@@ -71,7 +71,7 @@ export default function AddCustomerModal({ customer, onClose, onSaved }) {
         exit={{ opacity: 0, scale: 0.96 }}
         transition={{ type: 'spring', damping: 24, stiffness: 320 }}
         onMouseDown={(e) => e.stopPropagation()}
-        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover backdrop-blur-xl sm:max-w-[440px] sm:rounded-2xl"
+        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover sm:max-w-[440px] sm:rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="text-[15px] font-semibold">{isEdit ? 'Edit retailer' : 'Add retailer'}</h2>
@@ -108,7 +108,7 @@ export default function AddCustomerModal({ customer, onClose, onSaved }) {
 
             {isTopTierCustomers && (
               <div className="flex flex-col gap-1.5">
-                <span className="text-[11.5px] font-medium uppercase tracking-wide text-muted">
+                <span className="text-[11.5px] font-medium text-muted">
                   Marketing member
                 </span>
                 <select

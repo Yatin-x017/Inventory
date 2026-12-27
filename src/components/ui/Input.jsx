@@ -18,12 +18,12 @@ const Input = forwardRef(function Input(
   return (
     <label className={`flex flex-col gap-1.5 ${containerClassName}`}>
       {label && (
-        <span className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">{label}</span>
+        <span className="text-[11.5px] font-semibold text-muted">{label}</span>
       )}
       <div
         className={[
-          'group relative flex items-center rounded-2xl border bg-bg/70 backdrop-blur-sm transition-all duration-200',
-          'focus-within:border-accent focus-within:bg-surface focus-within:ring-4 focus-within:ring-accent/15',
+          'group relative flex items-center rounded-lg border bg-surface transition-colors',
+          'focus-within:border-accent focus-within:bg-surface focus-within:ring-2 focus-within:ring-accent/20',
           error ? 'border-danger' : 'border-border',
           SIZES[size],
         ].join(' ')}

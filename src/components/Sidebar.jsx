@@ -32,9 +32,6 @@ export default function Sidebar({ onNavigate }) {
     <div className="flex h-full w-full flex-col">
       <div className="flex items-center justify-between px-2 pb-6 pt-2">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-[17px] shadow-sm">
-            📱
-          </div>
           <div className="min-w-0 leading-tight">
             <div className="text-headline truncate text-[15px] font-semibold">{t('sidebar.appName')}</div>
             <div className="truncate text-[11px] font-medium text-muted">{t('sidebar.appTagline')}</div>
@@ -49,7 +46,7 @@ export default function Sidebar({ onNavigate }) {
         </button>
       </div>
 
-      <nav className="flex flex-1 flex-col gap-1">
+      <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto">
         {NAV_ITEMS.filter(
           (item) =>
             (!item.requireManage || canManageInventory) &&
@@ -65,21 +62,13 @@ export default function Sidebar({ onNavigate }) {
               onClick={onNavigate}
               className={({ isActive }) =>
                 [
-                  'group relative flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium transition-colors',
-                  isActive ? 'text-accent' : 'text-muted hover:bg-accent-soft hover:text-text',
+                  'flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] font-medium',
+                  isActive ? 'bg-accent text-white' : 'text-muted hover:bg-accent-soft hover:text-text',
                 ].join(' ')
               }
             >
-              {({ isActive }) => (
-                <>
-                  {isActive && <span className="absolute inset-0 -z-10 rounded-xl bg-accent-soft" />}
-                  {isActive && (
-                    <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-accent" />
-                  )}
-                  <Icon size={17} strokeWidth={2} />
-                  {t(item.labelKey)}
-                </>
-              )}
+              <Icon size={16} />
+              {t(item.labelKey)}
             </NavLink>
           )
         })}

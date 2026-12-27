@@ -205,7 +205,7 @@ export default function SupplierDetail() {
 
       {/* Today's activity */}
       <div>
-        <h2 className="mb-2.5 text-[12.5px] font-semibold uppercase tracking-wide text-muted">Today</h2>
+        <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">Today</h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
           <StatCard icon={Receipt} label="Today's Transactions" value={todaySummary.count} hint="Entries recorded today" tone="accent" />
           <StatCard icon={Wallet} label="Today's Net Amount" value={formatMoney(todaySummary.netAmount)} hint="After 3% commission, rounded to nearest 10" tone="warning" />
@@ -215,7 +215,7 @@ export default function SupplierDetail() {
 
       {/* All-time overview */}
       <div>
-        <h2 className="mb-2.5 text-[12.5px] font-semibold uppercase tracking-wide text-muted">All time</h2>
+        <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">All time</h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
           <StatCard icon={Wallet} label="Total Net Amount" value={formatMoney(totals.totalNetAmount)} hint="After 3% commission, rounded to nearest 10" tone="warning" />
           <StatCard icon={Receipt} label="Transactions" value={totals.count} hint="Imported + manual entries" tone="accent" />
@@ -256,19 +256,19 @@ export default function SupplierDetail() {
       {showAddTxn && (
         <form onSubmit={handleAddManual} className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-card sm:flex-row sm:items-end sm:flex-wrap">
           <div className="flex flex-col gap-1.5">
-            <span className="text-[11.5px] font-medium uppercase tracking-wide text-muted">Date</span>
+            <span className="text-[11.5px] font-medium text-muted">Date</span>
             <input type="date" value={manual.date} onChange={(e) => setManual({ ...manual, date: e.target.value })} className={inputClass} />
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="text-[11.5px] font-medium uppercase tracking-wide text-muted">Amount</span>
+            <span className="text-[11.5px] font-medium text-muted">Amount</span>
             <input type="number" step="0.01" placeholder="0.00" value={manual.amount} onChange={(e) => setManual({ ...manual, amount: e.target.value })} className={inputClass} />
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="text-[11.5px] font-medium uppercase tracking-wide text-muted">Reference</span>
+            <span className="text-[11.5px] font-medium text-muted">Reference</span>
             <input placeholder="Optional" value={manual.reference} onChange={(e) => setManual({ ...manual, reference: e.target.value })} className={inputClass} />
           </div>
           <div className="flex flex-1 flex-col gap-1.5">
-            <span className="text-[11.5px] font-medium uppercase tracking-wide text-muted">Description</span>
+            <span className="text-[11.5px] font-medium text-muted">Description</span>
             <input placeholder="Optional" value={manual.description} onChange={(e) => setManual({ ...manual, description: e.target.value })} className={inputClass} />
           </div>
           <div className="flex gap-2">
@@ -279,7 +279,7 @@ export default function SupplierDetail() {
       )}
 
       <div>
-        <h2 className="mb-2.5 text-[12.5px] font-semibold uppercase tracking-wide text-muted">
+        <h2 className="mb-2.5 text-[12.5px] font-semibold text-muted">
           Daily transactions{hasDateFilter ? ' (filtered)' : ''}
         </h2>
 

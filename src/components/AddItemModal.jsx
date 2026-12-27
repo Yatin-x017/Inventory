@@ -209,7 +209,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onMouseDown={onClose}
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-5"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:items-center sm:p-5"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 8 }}
@@ -217,7 +217,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
         exit={{ opacity: 0, scale: 0.96 }}
         transition={{ type: 'spring', damping: 24, stiffness: 320 }}
         onMouseDown={(e) => e.stopPropagation()}
-        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover backdrop-blur-xl sm:max-w-[560px] sm:rounded-2xl"
+        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover sm:max-w-[560px] sm:rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="text-[15px] font-semibold">{isEdit ? 'Edit item' : 'Add item'}</h2>
@@ -236,7 +236,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
             {/* ── Category ── */}
             {!isEdit && (
               <section className="flex flex-col gap-2">
-                <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">Category</label>
+                <label className="text-[11.5px] font-semibold text-muted">Category</label>
                 <div className="flex flex-wrap gap-1.5">
                   {CATEGORIES.map((c) => (
                     <button
@@ -263,7 +263,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
 
             {/* ── Details ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">Details</label>
+              <label className="text-[11.5px] font-semibold text-muted">Details</label>
               {serialized ? (
                 <>
                   <div className="flex gap-2">
@@ -401,7 +401,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
             {serialized && (
               <section className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+                  <label className="text-[11.5px] font-semibold text-muted">
                     Scan units ({units.length})
                   </label>
                   <span className="flex items-center gap-1 text-[11.5px] text-muted">
@@ -490,7 +490,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
 
             {/* ── Product Image ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+              <label className="text-[11.5px] font-semibold text-muted">
                 {serialized ? 'Product Image' : 'Phone Image'}
               </label>
               <PhoneImagePicker
@@ -508,7 +508,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
             ) : (
               <>
                 <section className="flex flex-col gap-2">
-                  <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+                  <label className="text-[11.5px] font-semibold text-muted">
                     {serialized ? 'Location (applies to every unit above)' : 'Location'}
                   </label>
                   <div className="flex gap-2">
@@ -548,7 +548,7 @@ export default function AddItemModal({ item, onClose, onAdded }) {
 
                 {!serialized && (
                   <section className="flex flex-col gap-2">
-                    <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">Tags</label>
+                    <label className="text-[11.5px] font-semibold text-muted">Tags</label>
                     <input
                       list="tag-suggestions"
                       placeholder="e.g. iPhone, Samsung, Android — comma separated"

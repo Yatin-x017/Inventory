@@ -180,7 +180,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onMouseDown={onClose}
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-5"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:items-center sm:p-5"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 8 }}
@@ -188,7 +188,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
         exit={{ opacity: 0, scale: 0.96 }}
         transition={{ type: 'spring', damping: 24, stiffness: 320 }}
         onMouseDown={(e) => e.stopPropagation()}
-        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover backdrop-blur-xl sm:max-w-[680px] sm:rounded-2xl"
+        className="max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card-hover sm:max-w-[680px] sm:rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-2">
@@ -213,7 +213,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
 
             {/* ── Category ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">Category</label>
+              <label className="text-[11.5px] font-semibold text-muted">Category</label>
               <div className="flex flex-wrap gap-1.5">
                 {CATEGORIES.map((c) => (
                   <button
@@ -234,7 +234,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
 
             {/* ── Base model details ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+              <label className="text-[11.5px] font-semibold text-muted">
                 Model (shared across every variant below)
               </label>
               <div className="flex gap-2">
@@ -306,7 +306,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
             {/* ── Rows: per-unit color/config + identifiers ── */}
             <section className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+                <label className="text-[11.5px] font-semibold text-muted">
                   Units ({rows.length})
                 </label>
                 <span className="flex items-center gap-1 text-[11.5px] text-muted">
@@ -416,7 +416,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
             {/* ── Variant preview ── */}
             {variantGroups.length > 0 && (
               <section className="flex flex-col gap-1.5 rounded-lg border border-border bg-bg/60 p-3">
-                <p className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+                <p className="text-[11.5px] font-semibold text-muted">
                   Will create {variantGroups.length} variant{variantGroups.length > 1 ? 's' : ''} · {totalUnits} unit{totalUnits > 1 ? 's' : ''} total
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -435,7 +435,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
 
             {/* ── Shared image ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+              <label className="text-[11.5px] font-semibold text-muted">
                 Product image (shared across every variant)
               </label>
               <PhoneImagePicker value={imageUrl} onChange={setImageUrl} />
@@ -443,7 +443,7 @@ export default function BulkAddItemModal({ onClose, onAdded }) {
 
             {/* ── Location ── */}
             <section className="flex flex-col gap-2">
-              <label className="text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+              <label className="text-[11.5px] font-semibold text-muted">
                 Location (applies to every unit above)
               </label>
               <div className="flex gap-2">

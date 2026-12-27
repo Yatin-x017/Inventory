@@ -36,7 +36,7 @@ function Shell({ onClose, children }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onMouseDown={onClose}
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-5"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:items-center sm:p-5"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 8 }}
@@ -102,7 +102,7 @@ function LegacyItemDetail({ item, onClose, onEdit }) {
         </section>
 
         <section>
-          <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+          <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-muted">
             <MapPin size={12} /> Where it lives
           </h3>
           {locations.length === 0 ? (
@@ -132,7 +132,7 @@ function LegacyItemDetail({ item, onClose, onEdit }) {
 
         {tags.length > 0 && (
           <section>
-            <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+            <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-muted">
               <TagIcon size={12} /> Tags
             </h3>
             <div className="flex flex-wrap gap-1.5">
@@ -196,16 +196,16 @@ function SerializedProductDetail({ product, units, onClose }) {
       <div className="flex flex-col gap-5 px-5 py-5">
         <section className="flex items-center justify-between gap-3 rounded-xl border border-border bg-bg/60 px-3.5 py-3">
           <div>
-            <div className="text-[11px] uppercase tracking-wide text-muted">Selling price</div>
+            <div className="text-[11px] text-muted">Selling price</div>
             <div className="text-[18px] font-semibold">{formatMoney(product.price)}</div>
           </div>
           <div className="flex gap-4 text-right">
             <div>
-              <div className="text-[11px] uppercase tracking-wide text-muted">In stock</div>
+              <div className="text-[11px] text-muted">In stock</div>
               <div className="text-[15px] font-semibold text-success">{inStock.length}</div>
             </div>
             <div>
-              <div className="text-[11px] uppercase tracking-wide text-muted">Sold</div>
+              <div className="text-[11px] text-muted">Sold</div>
               <div className="text-[15px] font-semibold text-muted">{sold.length}</div>
             </div>
           </div>
@@ -213,7 +213,7 @@ function SerializedProductDetail({ product, units, onClose }) {
 
         {(specs.length > 0 || product.warranty_months) && (
           <section>
-            <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+            <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-muted">
               <ShieldCheck size={12} /> Specs & warranty
             </h3>
             <div className="flex flex-wrap gap-1.5">
@@ -232,7 +232,7 @@ function SerializedProductDetail({ product, units, onClose }) {
         )}
 
         <section>
-          <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+          <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-muted">
             <Hash size={12} /> Units ({units.length})
           </h3>
           {units.length === 0 ? (

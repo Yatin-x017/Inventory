@@ -5,6 +5,7 @@ import { useStore } from '../store/useStore'
 import AddItemModal from '../components/AddItemModal'
 import BulkAddItemModal from '../components/BulkAddItemModal'
 import EditUnitModal from '../components/EditUnitModal'
+import { useBrandFilter } from '../hooks/useBrandFilter'
 import Button from '../components/ui/Button'
 import EmptyState from '../components/ui/EmptyState'
 
@@ -69,6 +70,13 @@ export default function ManageInventory() {
       sold: units.filter((u) => u.status === 'sold').length,
     }
   })
+
+  const { brands, active, setActive, matchesBrand } = useBrandFilter(
+    [...products, ...items],
+    showModal || showBulkModal || Boolean(editingItem) || Boolean(editingUnit)
+  )
+  const shownGroups = productGroups.filter((g) => matchesBrand(g.product.brand))
+  const shownItems = items.filter((i) => matchesBrand(i.brand))
 
   async function handleDeleteProduct(group) {
     // Sold units are allowed to be deleted too — their bill_items rows
@@ -197,7 +205,27 @@ export default function ManageInventory() {
 
       {loading && <p className="text-[13px] text-muted">Loading…</p>}
 
-      {!loading && productGroups.length > 0 && (
+      {brands.length > 0 && (
+        <div className="mb-5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by brand">
+          {[{ key: null, label: 'All brands' }, ...brands].map((b) => (
+            <button
+              key={b.key ?? 'all'}
+              type="button"
+              aria-pressed={active === b.key}
+              onClick={() => setActive(b.key)}
+              title={b.key ? `Ctrl or Alt + ${b.label[0].toUpperCase()}` : 'Esc'}
+              className={`rounded-md border px-3 py-1.5 text-[12.5px] font-medium ${
+                active === b.key ? 'border-text bg-text text-surface' : 'border-border bg-surface text-muted hover:text-text'
+              }`}
+            >
+              {b.label}
+            </button>
+          ))}
+          <span className="ml-2 hidden text-[12px] text-muted lg:inline">Ctrl + first letter picks a brand, Esc shows all</span>
+        </div>
+      )}
+
+      {!loading && shownGroups.length > 0 && (
         <div className="mb-8">
           <h2 className="mb-3 text-[13.5px] font-semibold text-muted">Serialized products (IMEI / Serial tracked)</h2>
 
@@ -205,7 +233,7 @@ export default function ManageInventory() {
           <div className="hidden overflow-hidden rounded-2xl border border-border bg-surface shadow-card md:block">
             <table className="w-full border-collapse text-[13px]">
               <thead>
-                <tr className="border-b border-border text-left text-[12px] uppercase tracking-wide text-muted">
+                <tr className="border-b border-border text-left text-[12px] text-muted">
                   <th className="px-4 py-3 font-medium" />
                   <th className="px-4 py-3 font-medium">Product</th>
                   <th className="px-4 py-3 font-medium">Category</th>
@@ -216,7 +244,7 @@ export default function ManageInventory() {
                 </tr>
               </thead>
               <tbody>
-                {productGroups.map((group, idx) => {
+                {shownGroups.map((group, idx) => {
                   const { product, units, inStock, sold } = group
                   const isOpen = expandedProduct === product.id
                   return (
@@ -304,7 +332,7 @@ export default function ManageInventory() {
 
           {/* Mobile cards */}
           <div className="flex flex-col gap-3 md:hidden">
-            {productGroups.map((group) => {
+            {shownGroups.map((group) => {
               const { product, units, inStock, sold } = group
               const isOpen = expandedProduct === product.id
               return (
@@ -388,14 +416,14 @@ export default function ManageInventory() {
         />
       )}
 
-      {items.length > 0 && (
+      {shownItems.length > 0 && (
         <>
           {/* Desktop table */}
           <div className="hidden overflow-hidden rounded-2xl border border-border bg-surface shadow-card md:block">
             <div className="max-h-[640px] overflow-auto">
               <table className="w-full border-collapse text-[13px]">
                 <thead className="sticky top-0 z-10 bg-surface">
-                  <tr className="border-b border-border text-left text-[12px] uppercase tracking-wide text-muted">
+                  <tr className="border-b border-border text-left text-[12px] text-muted">
                     <th className="px-4 py-3 font-medium">Name</th>
                     <th className="px-4 py-3 font-medium">Brand</th>
                     <th className="px-4 py-3 font-medium">SKU</th>
@@ -405,7 +433,7 @@ export default function ManageInventory() {
                   </tr>
                 </thead>
                 <tbody>
-                  {items.map((item, idx) => (
+                  {shownItems.map((item, idx) => (
                     <Fragment key={item.id}>
                       <tr
                         className={`border-b border-border/70 transition-colors hover:bg-accent-soft/40 ${
@@ -612,7 +640,7 @@ export default function ManageInventory() {
 
           {/* Mobile cards */}
           <div className="flex flex-col gap-3 md:hidden">
-            {items.map((item) => (
+            {shownItems.map((item) => (
               <div key={item.id} className="rounded-2xl border border-border bg-surface p-4 shadow-card">
                 <div className="flex items-start justify-between gap-2">
                   <div>

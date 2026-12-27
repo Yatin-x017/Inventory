@@ -2,7 +2,7 @@
 // single primitive so "button" never has to be reinvented per screen.
 const VARIANTS = {
   primary:
-    'bg-gradient-to-b from-accent to-[#1d4ed8] text-white shadow-button hover:shadow-button-hover hover:brightness-[1.04]',
+    'bg-accent border border-accent text-white hover:brightness-90',
   secondary:
     'bg-surface border border-border text-text shadow-card hover:border-accent/40 hover:text-accent',
   ghost:
@@ -31,9 +31,9 @@ export default function Button({
     <button
       type={type}
       className={[
-        'btn-shine inline-flex shrink-0 items-center justify-center rounded-full font-semibold tracking-tight',
-        'transition-all duration-200 ease-out active:scale-[0.97] hover:-translate-y-px',
-        'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:active:scale-100 disabled:shadow-none',
+        'inline-flex shrink-0 items-center justify-center rounded-lg font-semibold',
+        'transition-colors',
+        'disabled:cursor-not-allowed disabled:opacity-50',
         VARIANTS[variant],
         SIZES[size],
         className,

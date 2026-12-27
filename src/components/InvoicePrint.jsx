@@ -86,7 +86,7 @@ export default function InvoicePrint({ receipt, forCapture = false }) {
       className={
         forCapture
           ? 'flex w-[794px] flex-col overflow-hidden bg-white font-bold text-black'
-          : 'hidden bg-white font-bold text-black print:flex print:h-[281mm] print:max-h-[281mm] print:flex-col print:overflow-hidden'
+          : 'hidden bg-white font-bold text-black print:flex print:min-h-[258mm] print:flex-col'
       }
       style={printColors}
     >
@@ -191,7 +191,7 @@ export default function InvoicePrint({ receipt, forCapture = false }) {
         </table>
 
         {/* Totals */}
-        <div className="mt-4 flex justify-end pt-3">
+        <div className="print-keep mt-4 flex justify-end pt-3">
           <div className="w-64 text-[13px]">
             <div className="flex justify-between py-1">
               <span className="text-black">Subtotal</span>
@@ -259,7 +259,7 @@ export default function InvoicePrint({ receipt, forCapture = false }) {
         </div>
 
         {/* Footer: terms, QR placeholder, signature \u2014 pinned to the bottom of the sheet */}
-        <div className="mt-auto flex items-end justify-between gap-6 border-t-2 pt-4" style={{ borderColor: BRAND_TINT_2 }}>
+        <div className="print-keep mt-auto flex items-end justify-between gap-6 border-t-2 pt-4" style={{ borderColor: BRAND_TINT_2 }}>
           <div className="max-w-[60%] text-[10.5px] leading-relaxed text-black">
             <div className="mb-1.5 text-[11px] font-bold uppercase" style={{ color: BRAND }}>
               Terms &amp; Conditions

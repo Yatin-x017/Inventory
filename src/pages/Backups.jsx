@@ -29,7 +29,7 @@ function RestoreConfirmModal({ summary, onCancel, onConfirm, restoring }) {
   return (
     <div
       onMouseDown={onCancel}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-5 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-5"
     >
       <div
         onMouseDown={(e) => e.stopPropagation()}
@@ -185,7 +185,7 @@ export default function Backups() {
       </div>
 
       <div className="mt-6 flex items-center justify-between">
-        <h2 className="text-[13px] font-semibold uppercase tracking-wide text-muted">Weekly snapshots</h2>
+        <h2 className="text-[13px] font-semibold text-muted">Weekly snapshots</h2>
         <button
           onClick={() => fetchBackupsList().catch((err) => toast.error(err.message))}
           className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] text-muted hover:bg-accent-soft hover:text-accent"
