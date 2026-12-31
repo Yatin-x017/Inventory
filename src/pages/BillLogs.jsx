@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
@@ -87,7 +88,7 @@ export default function BillLogs() {
     if (filterMonth) {
       results = results.filter((b) => {
         if (!b.created_at) return false
-        const billDate = new Date(b.created_at).toISOString().slice(0, 7)
+        const billDate = localDate(new Date(b.created_at)).slice(0, 7)
         return billDate === filterMonth
       })
     }
@@ -96,7 +97,7 @@ export default function BillLogs() {
     if (filterDate) {
       results = results.filter((b) => {
         if (!b.created_at) return false
-        const billDate = new Date(b.created_at).toISOString().slice(0, 10)
+        const billDate = localDate(new Date(b.created_at))
         return billDate === filterDate
       })
     }
@@ -200,7 +201,7 @@ export default function BillLogs() {
             icon={Download}
             iconPosition="leading"
             disabled={filtered.length === 0}
-            onClick={() => exportBillsToExcel(filtered, `bill-logs-${new Date().toISOString().slice(0, 10)}.xlsx`)}
+            onClick={() => exportBillsToExcel(filtered, `bill-logs-${localDate()}.xlsx`)}
           >
             Export
           </Button>

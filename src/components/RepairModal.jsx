@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
@@ -37,7 +38,7 @@ export default function RepairModal({ repair, onClose, onSaved }) {
   const [finalCost, setFinalCost] = useState(repair?.final_cost ?? '')
   const [technicianNotes, setTechnicianNotes] = useState(repair?.technician_notes ?? '')
   const [receivedDate, setReceivedDate] = useState(
-    repair?.received_date ?? new Date().toISOString().slice(0, 10)
+    repair?.received_date ?? localDate()
   )
   const [completedDate, setCompletedDate] = useState(repair?.completed_date ?? '')
   const [parts, setParts] = useState(

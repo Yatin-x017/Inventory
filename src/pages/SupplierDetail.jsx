@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -33,7 +34,7 @@ function formatDate(d) {
 }
 
 function todayStr() {
-  return new Date().toISOString().slice(0, 10)
+  return localDate()
 }
 
 export default function SupplierDetail() {
@@ -45,7 +46,7 @@ export default function SupplierDetail() {
   const [importing, setImporting] = useState(false)
   const [expandedDates, setExpandedDates] = useState(() => new Set())
   const [showAddTxn, setShowAddTxn] = useState(false)
-  const [manual, setManual] = useState({ date: new Date().toISOString().slice(0, 10), amount: '', reference: '', description: '' })
+  const [manual, setManual] = useState({ date: localDate(), amount: '', reference: '', description: '' })
   const [savingManual, setSavingManual] = useState(false)
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
@@ -117,7 +118,7 @@ export default function SupplierDetail() {
       })
       await fetchSuppliers()
       setShowAddTxn(false)
-      setManual({ date: new Date().toISOString().slice(0, 10), amount: '', reference: '', description: '' })
+      setManual({ date: localDate(), amount: '', reference: '', description: '' })
       toast.success('Transaction added.')
     } catch (err) {
       toast.error(err.message)

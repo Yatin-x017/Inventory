@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
@@ -55,7 +56,7 @@ export default function CreateBillModal({ onClose, onCreated, initialQuery = '' 
   const [emiCompany, setEmiCompany] = useState('')
   const [paidAmount, setPaidAmount] = useState('')
   const [paidAmountTouched, setPaidAmountTouched] = useState(false)
-  const [purchaseDate, setPurchaseDate] = useState(() => new Date().toISOString().slice(0, 10))
+  const [purchaseDate, setPurchaseDate] = useState(() => localDate())
   const [notes, setNotes] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -692,7 +693,7 @@ function CustomerFields({
           <input
             type="date"
             value={purchaseDate}
-            max={new Date().toISOString().slice(0, 10)}
+            max={localDate()}
             onChange={(e) => setPurchaseDate(e.target.value)}
             required
             className={inputClass}

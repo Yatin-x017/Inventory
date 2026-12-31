@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import * as XLSX from 'xlsx'
 
 // ── Shared column headers for the import template / parser ──
@@ -104,7 +105,7 @@ export function exportBillsToExcel(bills, filename) {
   ws['!cols'] = Object.keys(rows[0] ?? {}).map((h) => ({ wch: Math.max(12, h.length + 2) }))
   const wb = XLSX.utils.book_new()
   XLSX.utils.book_append_sheet(wb, ws, 'Bills')
-  XLSX.writeFile(wb, filename || `bill-logs-${new Date().toISOString().slice(0, 10)}.xlsx`)
+  XLSX.writeFile(wb, filename || `bill-logs-${localDate()}.xlsx`)
 }
 
 // Lets a user fix just the rows that failed and re-upload only those,
@@ -114,7 +115,7 @@ export function exportFailedRows(failedRows) {
   const ws = XLSX.utils.json_to_sheet(rows)
   const wb = XLSX.utils.book_new()
   XLSX.utils.book_append_sheet(wb, ws, 'Failed rows')
-  XLSX.writeFile(wb, `bills-import-errors-${new Date().toISOString().slice(0, 10)}.xlsx`)
+  XLSX.writeFile(wb, `bills-import-errors-${localDate()}.xlsx`)
 }
 
 // --- Parse ---

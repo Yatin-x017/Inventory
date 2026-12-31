@@ -28,13 +28,13 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
-        headline: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
-        metric: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter", "IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        headline: ['"Inter", "IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        metric: ['"Inter", "IBM Plex Sans"', 'system-ui', 'sans-serif'],
       },
-      borderRadius: { lg: '5px', xl: '6px', '2xl': '8px', '3xl': '8px' },
+      borderRadius: { lg: '10px', xl: '12px', '2xl': '14px', '3xl': '18px' },
       boxShadow: {
-        card: 'none', button: 'none', 'button-hover': 'none', float: 'none',
+        card: '0 1px 3px rgb(31 60 140 / 0.06)', button: 'none', 'button-hover': 'none', float: 'none',
         'card-hover': '0 12px 32px -8px rgb(16 24 40 / 0.22)',
       },
       keyframes: {

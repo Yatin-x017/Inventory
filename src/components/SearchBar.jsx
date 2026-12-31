@@ -148,6 +148,7 @@ export default function SearchBar({ items, products = [], inventoryUnits = [], q
     <div className="relative">
       <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
       <input
+        id="global-find"
         type="text"
         placeholder={voiceState === 'listening' ? 'सुन रहा हूँ…' : 'Search inventory by name, SKU, brand, or IMEI…'}
         value={query}

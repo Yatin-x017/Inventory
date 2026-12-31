@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
@@ -10,7 +11,7 @@ export default function AddTransactionModal({ customerId, defaultType = 'udhar',
   const [type, setType] = useState(defaultType)
   const [amount, setAmount] = useState('')
   const [description, setDescription] = useState('')
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10))
+  const [date, setDate] = useState(localDate())
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 

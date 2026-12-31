@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import * as XLSX from 'xlsx'
 
 // Column-name candidates we auto-detect to populate the normalized
@@ -33,7 +34,7 @@ function findValue(row, candidates) {
 // string if nothing is recognizable, so an import never hard-fails on a
 // single bad row.
 function parseDateValue(value) {
-  if (value == null || value === '') return new Date().toISOString().slice(0, 10)
+  if (value == null || value === '') return localDate()
   if (typeof value === 'number') {
     // Excel serial date
     const parsed = XLSX.SSF.parse_date_code(value)
@@ -56,7 +57,7 @@ function parseDateValue(value) {
   }
   const parsed = new Date(str)
   if (!Number.isNaN(parsed.getTime())) return parsed.toISOString().slice(0, 10)
-  return new Date().toISOString().slice(0, 10)
+  return localDate()
 }
 
 function parseAmountValue(value) {

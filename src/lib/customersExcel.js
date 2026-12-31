@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import * as XLSX from 'xlsx'
 
 // ── Export ──
@@ -29,7 +30,7 @@ export function exportCustomersToExcel(customers, filename) {
   ws['!cols'] = Object.keys(rows[0] ?? { Name: '' }).map((h) => ({ wch: Math.max(12, h.length + 2) }))
   const wb = XLSX.utils.book_new()
   XLSX.utils.book_append_sheet(wb, ws, 'Retailers')
-  XLSX.writeFile(wb, filename || `retailers-${new Date().toISOString().slice(0, 10)}.xlsx`)
+  XLSX.writeFile(wb, filename || `retailers-${localDate()}.xlsx`)
 }
 
 export function exportFailedCustomerRows(failedRows) {
@@ -37,7 +38,7 @@ export function exportFailedCustomerRows(failedRows) {
   const ws = XLSX.utils.json_to_sheet(rows)
   const wb = XLSX.utils.book_new()
   XLSX.utils.book_append_sheet(wb, ws, 'Failed rows')
-  XLSX.writeFile(wb, `retailers-import-errors-${new Date().toISOString().slice(0, 10)}.xlsx`)
+  XLSX.writeFile(wb, `retailers-import-errors-${localDate()}.xlsx`)
 }
 
 // ── Import — no fixed template ──

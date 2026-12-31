@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import { create } from 'zustand'
 import { supabase } from '../lib/supabase'
 
@@ -53,7 +54,7 @@ export const useRepairStore = create((set, get) => ({
         estimated_cost: estimatedCost === '' || estimatedCost == null ? null : Number(estimatedCost),
         parts_used: partsUsed ?? [],
         technician_notes: technicianNotes?.trim() || null,
-        received_date: receivedDate || new Date().toISOString().slice(0, 10),
+        received_date: receivedDate || localDate(),
         created_by: user?.id,
       })
       .select()
@@ -109,7 +110,7 @@ export const useRepairStore = create((set, get) => ({
     const repair = get().repairs.find((r) => r.id === id)
     const patch = { status }
     if (['completed', 'delivered'].includes(status) && !repair?.completed_date) {
-      patch.completed_date = new Date().toISOString().slice(0, 10)
+      patch.completed_date = localDate()
     }
     const { error } = await supabase.from('repairs').update(patch).eq('id', id)
     if (error) throw error

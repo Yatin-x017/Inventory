@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate, Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { toast } from 'sonner'
+import { Search, Bell } from 'lucide-react'
+import { LANGUAGES } from '../context/LanguageContext'
 import Sidebar from './Sidebar'
 import MobileTabBar from './MobileTabBar'
 import CreateBillModal from './CreateBillModal'
@@ -15,7 +17,22 @@ export default function Layout({ children }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [receipt, setReceipt] = useState(null)
   const location = useLocation()
-  const { t } = useLanguage()
+  const { t, language, setLanguage } = useLanguage()
+  const navigate = useNavigate()
+  const findItem = () => {
+    navigate('/')
+    setTimeout(() => document.getElementById('global-find')?.focus(), 150)
+  }
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        findItem()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   const { quickBillOpen, quickBillQuery, quickBillNonce, openQuickBill, closeQuickBill } = useStore()
 
   // A scan anywhere in the app — dashboard, inventory, wherever, as long as
@@ -94,6 +111,22 @@ export default function Layout({ children }) {
           </>
         )}
       </AnimatePresence>
+
+      <div className="sticky top-0 z-20 hidden items-center gap-4 border-b border-border bg-bg/95 px-8 py-4 lg:ml-[256px] lg:flex">
+        <button type="button" onClick={findItem} className="flex w-full max-w-md items-center gap-3 rounded-full border border-border bg-surface px-4 py-2.5 text-left text-muted hover:border-accent">
+          <Search size={18} />
+          <span className="flex-1">{language === 'hi' ? 'सामान खोजें…' : 'Search products…'}</span>
+          <kbd className="text-xs">Ctrl K</kbd>
+        </button>
+        <div className="ml-auto flex rounded-full border border-border bg-surface p-0.5 text-sm font-semibold">
+          {LANGUAGES.map((l) => (
+            <button key={l.code} onClick={() => setLanguage(l.code)} className={`rounded-full px-4 py-1.5 ${language === l.code ? 'bg-accent text-white' : 'text-muted'}`}>
+              {l.code.toUpperCase()}
+            </button>
+          ))}
+        </div>
+        <Link to="/missing" aria-label={t('nav.missingItems')} className="rounded-full p-2 hover:bg-accent-soft"><Bell size={20} /></Link>
+      </div>
 
       <main className="px-4 py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:ml-[256px] lg:px-8 lg:py-8 lg:pb-8">
         <div className="mx-auto max-w-6xl"><ConnectionBanner />

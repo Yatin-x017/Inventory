@@ -1,3 +1,5 @@
+import heroDevices from '../assets/hero-devices.png'
+import MoneyListModal from '../components/MoneyListModal'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Package, Users as UsersIcon, AlertTriangle, Boxes, Wallet, Receipt, PlusCircle, FilePlus, ClipboardList, ChevronRight, CircleCheck, Tag as TagIcon } from 'lucide-react'
@@ -19,19 +21,26 @@ import { CategoryPieChart, LocationBarChart } from '../components/charts/Charts'
 const PALETTE = ['#0071E3', '#10B981', '#F97316', '#8B5CF6', '#06B6D4', '#EC4899', '#EF4444', '#84CC16']
 const LOW_STOCK_THRESHOLD = 2
 
-const PANEL = 'rounded-lg border border-border bg-surface p-5'
-const ACTION = 'flex min-h-[64px] items-center gap-3 rounded-lg border px-4 text-left text-[17px] font-semibold'
+const PANEL = 'rounded-2xl border border-border bg-surface p-5 shadow-card'
+const ACTION = 'flex min-h-[84px] items-center gap-3 rounded-xl border px-4 text-left text-[16px] font-semibold shadow-card'
 const ACTION_PLAIN = `${ACTION} border-border bg-surface hover:border-accent`
 
-function Attention({ to, icon: Icon, title, note }) {
+const TONES = {
+  plain: { card: 'border-border bg-surface', ink: 'text-warning', note: 'text-muted' },
+  red: { card: 'border-danger bg-danger-soft', ink: 'text-danger', note: 'font-semibold text-danger' },
+  green: { card: 'border-success bg-success-soft', ink: 'text-success', note: 'font-semibold text-success' },
+}
+
+function Attention({ to, icon: Icon, title, note, tone = 'plain' }) {
+  const look = TONES[tone]
   const Row = to ? Link : 'div'
   return (
     <li>
-      <Row {...(to ? { to } : {})} className="flex min-h-[52px] items-center gap-3 py-2">
-        <Icon size={20} className="shrink-0 text-warning" />
+      <Row {...(to ? { to } : {})} className={`flex min-h-[64px] items-center gap-3 rounded-xl border px-3 py-2 ${look.card}`}>
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-warning-soft ${look.ink}`}><Icon size={20} /></span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium">{title}</span>
-          {note && <span className="block text-[16px] text-muted">{note}</span>}
+          {note && <span className={`block text-[16px] ${look.note}`}>{note}</span>}
         </span>
         {to && <ChevronRight size={20} className="shrink-0 text-muted" />}
       </Row>
@@ -47,6 +56,7 @@ export default function Dashboard() {
   const { canManageInventory, canManageCustomers } = useAuth()
   const openQuickBill = useStore((st) => st.openQuickBill)
   const [adding, setAdding] = useState(false)
+  const [showUdhar, setShowUdhar] = useState(false)
   const [query, setQuery] = useState('')
   const [tagFilter, setTagFilter] = useState(null)
   const [staffCount, setStaffCount] = useState(null)
@@ -172,10 +182,14 @@ export default function Dashboard() {
       .sort((a, b) => a.qty - b.qty)
   }, [items, products, inStockUnits])
 
-  const topDebtors = useMemo(
-    () => customers.filter((c) => c.balance > 0).sort((a, b) => b.balance - a.balance).slice(0, 3),
-    [customers]
-  )
+  // balance > 0: they owe the shop (red). balance < 0: the shop owes them (green).
+  const moneyCards = useMemo(() => {
+    const biggest = (list) => list.sort((a, b) => Math.abs(b.balance) - Math.abs(a.balance)).slice(0, 3)
+    return [
+      ...biggest(customers.filter((c) => c.balance > 0)),
+      ...biggest(customers.filter((c) => c.balance < 0)),
+    ]
+  }, [customers])
 
   const tagChartData = useMemo(() => {
     const counts = new Map()
@@ -240,21 +254,25 @@ export default function Dashboard() {
   const firstName = profile?.full_name?.split(' ')[0] || t('greeting.there')
 
   const locale = language === 'hi' ? 'hi-IN' : 'en-IN'
+  const L = (en, hi) => (language === 'hi' ? hi : en)
   const money = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`
   const today = new Date().toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })
   const stamp = (at) => new Date(at).toLocaleString(locale, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <header className="relative flex min-h-[170px] flex-col justify-center gap-4 overflow-hidden rounded-3xl bg-gradient-to-r from-surface to-accent-soft p-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-[26px] font-semibold sm:text-[30px]">{t(getGreetingKey())}, {firstName}</h1>
-          <p className="mt-1 text-[17px] text-muted">{today}</p>
+          <h1 className="text-[28px] font-bold tracking-tight xl:text-[36px]">{t(getGreetingKey())}, {firstName}!</h1>
+          <p className="mt-1 text-[16px] text-muted">{L('Here’s what’s happening at your shop today.', 'आज आपकी दुकान का हाल।')}</p>
+          <p className="mt-1 text-sm text-muted">{today}</p>
+          <div className="mt-3 h-1 w-14 rounded-full bg-accent" />
         </div>
-        <div className="sm:text-right">
-          <div className="text-[17px] text-muted">{t('home.revenue')}</div>
-          <div className="text-[40px] font-bold leading-tight tabular-nums">{money(todayRevenue)}</div>
+        <div className="relative z-10 min-w-[220px] rounded-2xl border border-border bg-surface/90 p-5 shadow-card md:ml-auto xl:mr-[230px]">
+          <div className="text-muted">{t('home.revenue')}</div>
+          <div className="text-[36px] font-bold leading-tight tabular-nums">{money(todayRevenue)}</div>
         </div>
+        <img src={heroDevices} alt="" className="absolute bottom-0 right-0 hidden w-[240px] [mask-image:linear-gradient(to_right,transparent,black_25%)] xl:block" />
       </header>
 
       <section aria-label={t('home.quick')} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -282,9 +300,9 @@ export default function Dashboard() {
         <>
           <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard icon={Boxes} label={t('home.value')} value={money(inventoryValue)} hint={t('home.valueHint')} />
-            <StatCard icon={Package} label={t('dashboard.totalStock')} value={totalStock} hint={t('dashboard.totalStockHint')} />
-            <StatCard icon={Wallet} label={t('home.outstanding')} value={money(outstandingTotal)} hint={t('home.outstandingHint')} tone="warning" />
-            <StatCard icon={AlertTriangle} label={t('home.low')} value={lowStock.length} hint={t('home.lowHint')} tone="warning" />
+            <StatCard icon={Package} label={t('dashboard.totalStock')} tone="success" value={totalStock} hint={t('dashboard.totalStockHint')} />
+            <StatCard icon={Wallet} label={t('home.outstanding')} onClick={canManageCustomers ? () => setShowUdhar(true) : undefined} value={money(outstandingTotal)} hint={t('home.outstandingHint')} tone="warning" />
+            <StatCard icon={AlertTriangle} label={t('home.low')} value={lowStock.length} hint={t('home.lowHint')} tone="danger" />
           </section>
 
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-lg border border-border bg-surface px-4 py-3 sm:grid-cols-3 xl:grid-cols-6">
@@ -308,15 +326,22 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <section className={PANEL}>
           <h2 className="mb-2 text-[18px] font-semibold">{t('home.attention')}</h2>
-          {lowStock.length === 0 && topDebtors.length === 0 && !pendingMissing ? (
+          {lowStock.length === 0 && moneyCards.length === 0 && !pendingMissing ? (
             <p className="flex items-center gap-2 py-6 text-muted"><CircleCheck size={20} className="text-success" /> {t('home.allGood')}</p>
           ) : (
-            <ul className="divide-y divide-border">
+            <ul className="flex flex-col gap-2">
               {pendingMissing > 0 && (
                 <Attention to="/missing" icon={ClipboardList} title={t('home.pending', { count: pendingMissing })} />
               )}
-              {canManageCustomers && topDebtors.map((c) => (
-                <Attention key={c.id} to={`/customers/${c.id}`} icon={Wallet} title={c.name} note={t('home.owes', { amount: money(c.balance) })} />
+              {canManageCustomers && moneyCards.map((c) => (
+                <Attention
+                  key={c.id}
+                  to={`/customers/${c.id}`}
+                  icon={Wallet}
+                  tone={c.balance > 0 ? 'red' : 'green'}
+                  title={c.name}
+                  note={t(c.balance > 0 ? 'home.owes' : 'home.due', { amount: money(Math.abs(c.balance)) })}
+                />
               ))}
               {lowStock.slice(0, 4).map((r) => (
                 <Attention key={r.key} to={canManageInventory ? '/manage' : undefined} icon={AlertTriangle} title={r.name} note={t('home.left', { count: r.qty })} />
@@ -327,15 +352,19 @@ export default function Dashboard() {
         </section>
 
         <section className={PANEL}>
-          <h2 className="mb-2 text-[18px] font-semibold">{t('dashboard.recentActivity')}</h2>
+          <div className="mb-2 flex items-center justify-between">
+            <h2 className="text-[18px] font-semibold">{t('dashboard.recentActivity')}</h2>
+            <Link to="/bill-logs" className="text-sm font-semibold text-accent">{L('View all', 'सभी देखें')}</Link>
+          </div>
           {activity.length === 0 ? (
             <p className="py-6 text-muted">{t('dashboard.nothingYet')}</p>
           ) : (
             <ul className="divide-y divide-border">
               {activity.map((a) => (
-                <li key={a.key} className="py-3">
-                  <p>{a.text}</p>
-                  <time dateTime={a.at} className="text-[16px] text-muted">{stamp(a.at)}</time>
+                <li key={a.key} className="flex items-center gap-3 py-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent"><Receipt size={18} /></span>
+                  <p className="min-w-0 flex-1">{a.text}</p>
+                  <time dateTime={a.at} className="shrink-0 text-[13px] text-muted">{stamp(a.at)}</time>
                 </li>
               ))}
             </ul>
@@ -450,6 +479,8 @@ export default function Dashboard() {
           onClose={() => setSelectedResult(null)}
         />
       )}
+
+      {showUdhar && <MoneyListModal kind="udhar" customers={customers} onClose={() => setShowUdhar(false)} />}
 
       {adding && <AddItemModal onClose={() => setAdding(false)} />}
 

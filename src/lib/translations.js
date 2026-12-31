@@ -12,6 +12,17 @@
 
 export const translations = {
   en: {
+    lists: {
+      collected: 'Collection received',
+      udhar: 'Outstanding udhar',
+      today: 'Today',
+      allTime: 'All time',
+      all: 'All',
+      unassigned: 'No member',
+      none: 'No entries to show.',
+      total: 'Total',
+      failed: 'Could not load the list. Close and try again.',
+    },
     navGroups: {
       overview: 'Overview',
       sales: 'Sales',
@@ -57,7 +68,8 @@ export const translations = {
       attention: 'Needs your attention',
       allGood: 'Nothing needs attention right now.',
       left: '{{count}} left',
-      owes: 'owes {{amount}}',
+      owes: 'Owes you {{amount}}',
+      due: 'Due to them {{amount}}',
       pending: 'Missing items waiting to be sourced: {{count}}',
       moreLow: 'Low stock items in total: {{count}}',
       invoice: 'Invoice created for {{name}}',
@@ -152,6 +164,17 @@ export const translations = {
     },
   },
   hi: {
+    lists: {
+      collected: 'आया हुआ पैसा',
+      udhar: 'बाकी उधार',
+      today: 'आज',
+      allTime: 'अब तक',
+      all: 'सभी',
+      unassigned: 'कोई मेंबर नहीं',
+      none: 'दिखाने के लिए कुछ नहीं।',
+      total: 'कुल',
+      failed: 'सूची लोड नहीं हुई। बंद करके फिर खोलें।',
+    },
     navGroups: {
       overview: 'सारांश',
       sales: 'बिक्री',
@@ -197,7 +220,8 @@ export const translations = {
       attention: 'इन पर ध्यान दें',
       allGood: 'अभी किसी चीज़ पर ध्यान देने की ज़रूरत नहीं।',
       left: '{{count}} बचे',
-      owes: '{{amount}} बाकी',
+      owes: 'उनसे {{amount}} लेने हैं',
+      due: 'उन्हें {{amount}} देने हैं',
       pending: 'मंगवाने बाकी सामान: {{count}}',
       moreLow: 'कम स्टॉक वाले कुल सामान: {{count}}',
       invoice: '{{name}} का बिल बना',

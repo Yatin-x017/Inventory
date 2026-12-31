@@ -1,8 +1,9 @@
+import { localDate } from '../lib/localDate'
 import { create } from 'zustand'
 import { supabase } from '../lib/supabase'
 
 function todayStr() {
-  return new Date().toISOString().slice(0, 10)
+  return localDate()
 }
 
 export const useCustomerStore = create((set, get) => ({
@@ -146,7 +147,7 @@ export const useCustomerStore = create((set, get) => ({
       type,
       amount: Number(amount),
       description: description?.trim() || null,
-      transaction_date: transactionDate || new Date().toISOString().slice(0, 10),
+      transaction_date: transactionDate || localDate(),
       created_by: user?.id,
     })
     if (error) throw error

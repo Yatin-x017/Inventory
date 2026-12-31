@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
@@ -14,11 +15,11 @@ function formatMoney(n) {
 
 function firstOfMonth() {
   const d = new Date()
-  return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().slice(0, 10)
+  return localDate(new Date(d.getFullYear(), d.getMonth(), 1))
 }
 
 function today() {
-  return new Date().toISOString().slice(0, 10)
+  return localDate()
 }
 
 // The okCredit-style "send statement" feature: pick a period, preview the

@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -45,7 +46,7 @@ export default function Billing() {
   const [emiCompany, setEmiCompany] = useState('')
   const [paidAmount, setPaidAmount] = useState('')
   const [paidAmountTouched, setPaidAmountTouched] = useState(false)
-  const [purchaseDate, setPurchaseDate] = useState(() => new Date().toISOString().slice(0, 10))
+  const [purchaseDate, setPurchaseDate] = useState(() => localDate())
   const [resendingId, setResendingId] = useState(null)
   const [notes, setNotes] = useState('')
   const [checkingOut, setCheckingOut] = useState(false)
@@ -227,7 +228,7 @@ export default function Billing() {
       setPaidAmount('')
       setPaidAmountTouched(false)
       setNotes('')
-      setPurchaseDate(new Date().toISOString().slice(0, 10))
+      setPurchaseDate(localDate())
     } catch (err) {
       setError(err.message)
     } finally {
@@ -539,7 +540,7 @@ export default function Billing() {
                   <input
                     type="date"
                     value={purchaseDate}
-                    max={new Date().toISOString().slice(0, 10)}
+                    max={localDate()}
                     onChange={(e) => setPurchaseDate(e.target.value)}
                     required
                     className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-[15px] outline-none placeholder:text-muted focus:border-accent"

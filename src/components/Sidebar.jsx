@@ -41,9 +41,9 @@ export default function Sidebar({ onNavigate }) {
       <div className="flex items-center justify-between px-2 pb-3 pt-1">
         <div className="flex items-center gap-2.5">
           <div className="min-w-0 leading-tight">
+            <div className="text-[34px] font-bold italic leading-none tracking-tighter">D<span className="text-blue-400">R</span></div>
             <div className="text-headline truncate text-[17px] font-semibold">{t('sidebar.appName')}</div>
-            <div className="truncate text-[14px] font-medium text-muted">{t('sidebar.appTagline')}</div>
-          </div>
+                      </div>
         </div>
         <button
           onClick={onNavigate}
@@ -66,7 +66,7 @@ export default function Sidebar({ onNavigate }) {
           if (links.length === 0) return null
           return (
             <div key={group} role="group" aria-label={t(`navGroups.${group}`)} className="mb-1 flex flex-col">
-              <div className="px-3 pb-1 text-[16px] text-muted">{t(`navGroups.${group}`)}</div>
+              <div className="px-3 pb-1 pt-2 text-[13px] text-muted">{t(`navGroups.${group}`)}</div>
               {links.map((item) => {
                 const Icon = item.icon
                 return (
@@ -76,7 +76,7 @@ export default function Sidebar({ onNavigate }) {
                     end={item.end}
                     onClick={onNavigate}
                     className={({ isActive }) =>
-                      `flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-[17px] font-medium ${
+                      `flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-[15px] lg:min-h-[40px] font-medium ${
                         isActive ? 'bg-accent text-white' : 'text-text hover:bg-accent-soft'
                       }`
                     }
@@ -93,7 +93,7 @@ export default function Sidebar({ onNavigate }) {
 
       <div className="mt-2 flex flex-col border-t border-border pt-2">
 
-        <div className="flex items-center justify-between rounded-lg px-3 text-[15px] font-medium text-muted">
+        <div className="flex items-center justify-between rounded-lg px-3 text-[15px] font-medium text-muted lg:hidden">
           <span className="flex items-center gap-2.5">
             <Languages size={16} />
             {t('sidebar.language')}

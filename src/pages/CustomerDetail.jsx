@@ -1,3 +1,4 @@
+import { localDate } from '../lib/localDate'
 import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -34,7 +35,7 @@ function formatDate(d) {
 }
 
 function todayStr() {
-  return new Date().toISOString().slice(0, 10)
+  return localDate()
 }
 
 const TYPE_META = {

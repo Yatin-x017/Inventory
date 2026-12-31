@@ -1,3 +1,4 @@
+import MoneyListModal from '../components/MoneyListModal'
 import Skeleton from '../components/ui/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -64,6 +65,7 @@ export default function Customers() {
   const [showAdd, setShowAdd] = useState(false)
   const [showImport, setShowImport] = useState(false)
   const navigate = useNavigate()
+  const [list, setList] = useState(null) // 'collected' | 'udhar'
 
   useEffect(() => {
     fetchCustomers()
@@ -153,6 +155,7 @@ export default function Customers() {
           <StatCard
             icon={Wallet}
             label="Collected Today"
+            onClick={() => setList('collected')}
             value={formatMoney(todaySummary.paymentsCollected)}
             hint="Payments received today"
             tone="success"
@@ -182,6 +185,7 @@ export default function Customers() {
           <StatCard
             icon={Wallet}
             label="Outstanding Udhar"
+            onClick={() => setList('udhar')}
             value={formatMoney(totals.outstanding)}
             hint={`${totals.withDues} retailer${totals.withDues === 1 ? '' : 's'} with dues`}
             tone="danger"
@@ -193,9 +197,18 @@ export default function Customers() {
             hint={`${totals.owedTo} retailer${totals.owedTo === 1 ? '' : 's'} owed`}
             tone="warning"
           />
-          <StatCard icon={TrendingUp} label="Total Collected" value={formatMoney(totals.collected)} hint="All-time payments received" tone="success" />
+          <StatCard icon={TrendingUp} label="Total Collected" onClick={() => setList('collected')} value={formatMoney(totals.collected)} hint="All-time payments received" tone="success" />
         </div>
       </div>
+
+      {list && (
+        <MoneyListModal
+          kind={list}
+          // Each list matches the card it was opened from.
+          customers={list === 'udhar' ? manualCustomers : customers}
+          onClose={() => setList(null)}
+        />
+      )}
 
       {/* Filters */}
       <div className="flex flex-col gap-2.5">
