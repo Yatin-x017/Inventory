@@ -1,3 +1,4 @@
+import Banners, { BannerVideo } from '../components/Banners'
 import heroDevices from '../assets/hero-devices.png'
 import MoneyListModal from '../components/MoneyListModal'
 import { useEffect, useMemo, useState } from 'react'
@@ -273,6 +274,7 @@ export default function Dashboard() {
           <div className="text-[36px] font-bold leading-tight tabular-nums">{money(todayRevenue)}</div>
         </div>
         <img src={heroDevices} alt="" className="absolute bottom-0 right-0 hidden w-[240px] [mask-image:linear-gradient(to_right,transparent,black_25%)] xl:block" />
+        <div className="absolute inset-y-0 right-0 hidden w-[240px] [mask-image:linear-gradient(to_right,transparent,black_25%)] xl:block"><BannerVideo name="hero" /></div>
       </header>
 
       <section aria-label={t('home.quick')} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -293,6 +295,8 @@ export default function Dashboard() {
           <ClipboardList size={24} className="text-accent" /> {t('home.missing')}
         </Link>
       </section>
+
+      <Banners canCustomers={canManageCustomers} outstanding={money(outstandingTotal)} hindi={language === 'hi'} />
 
       {loading && items.length === 0 ? (
         <Skeleton rows={3} />

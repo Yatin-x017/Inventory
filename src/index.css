@@ -133,3 +133,11 @@ input, select, textarea, button {
   }
 
 }
+
+/* Dashboard banners */
+.orb { position: absolute; border-radius: 999px; background: rgb(255 255 255 / 0.14); animation: drift 7s ease-in-out infinite alternate; }
+.float { animation: drift 4s ease-in-out infinite alternate; }
+.banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.22) 50%, transparent 60%); transform: translateX(-100%); transition: transform 0.7s ease; }
+.banner:hover::after { transform: translateX(100%); }
+@keyframes drift { to { transform: translateY(10px) scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .orb, .float { animation: none; } .banner::after { display: none; } }
